@@ -28,6 +28,8 @@ import Link from 'next/link'
 import YTCHomePage from './ytc-home'
 import LidoHomePage from './lido-home'
 import WWTHomeV2 from './wwt-home-v2'
+import RelaxuryHome from './relaxury-home'
+import { isRelaxury } from '@/lib/sites/relaxury'
 
 interface PageProps {
   params: Promise<{ agentId: string }>
@@ -37,6 +39,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { agentId } = await params
   const agent = await getAgentProfile(agentId)
   if (!agent) return {}
+  if (isRelaxury(agent)) {
+    return buildMetadata({
+      agent,
+      title: 'Luxury Travel Advisor in Washington, D.C.',
+      description:
+        'Josie Schiavone plans luxury honeymoons, family trips, and group travel. A SmartFlyer affiliate and Virtuoso member, with room upgrades, breakfast, and resort credits.',
+    })
+  }
   return buildMetadata({
     agent,
     title: 'Luxury Travel, Personally Planned',
@@ -231,6 +241,15 @@ export default async function T2HomePage({ params }: PageProps) {
       <>
         {homeJsonLd}
         <WWTHomeV2 params={params} />
+      </>
+    )
+  }
+  // Relaxury Travel by Josie: its own home page, selected the same way.
+  if (agent && isRelaxury(agent)) {
+    return (
+      <>
+        {homeJsonLd}
+        <RelaxuryHome agent={agent} agentId={agentId} />
       </>
     )
   }

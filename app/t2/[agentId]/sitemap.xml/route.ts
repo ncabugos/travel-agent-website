@@ -6,6 +6,7 @@ import { getCruiseCollections } from '@/lib/cruise-itineraries'
 import { getPrivateJourneys } from '@/lib/private-journeys'
 import { featureAllowed, tierAllows, type Tier } from '@/lib/tier-features'
 import { canonicalUrl } from '@/lib/seo'
+import { bespokeBlocksSection } from '@/lib/sites/relaxury'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 3600
@@ -120,10 +121,17 @@ export async function GET(_req: Request, { params }: RouteContext) {
     })
   }
 
+  // Leave out sections this advisor's site has switched off (they return 404).
+  const home = canonicalUrl(agent)
+  const listed = urls.filter((u) => {
+    const section = u.loc.slice(home.length).replace(/^\//, '').split('/')[0]
+    return !bespokeBlocksSection(agent, section)
+  })
+
   const xml =
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls
+    listed
       .map(
         (u) =>
           `  <url><loc>${escapeXml(u.loc)}</loc>` +

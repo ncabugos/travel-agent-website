@@ -4,6 +4,8 @@ import type { Metadata } from 'next'
 import { T2ContactForm } from '@/components/t2/T2ContactForm'
 import { JsonLd, contactPageSchema } from '@/components/seo/JsonLd'
 import Image from 'next/image'
+import RelaxuryContact from './relaxury-contact'
+import { RELAXURY, isRelaxury } from '@/lib/sites/relaxury'
 
 interface PageProps {
   params: Promise<{ agentId: string }>
@@ -20,7 +22,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildMetadata({
     agent,
     title: 'Contact',
-    description:
+    description: isRelaxury(agent)
+      ? `Contact ${RELAXURY.advisor.name} at ${agent.agency_name} to plan a luxury trip. ${RELAXURY.planningFee}`
+      :
       'Start planning your next luxury journey. Reach your travel advisor to design a bespoke trip with exclusive Virtuoso perks and white-glove service.',
     path: 'contact',
   })
@@ -31,6 +35,15 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
   const { hotel, intent } = (await searchParams) ?? {}
   const advisorIntent = intent === 'advisor'
   const agent = await getAgentProfile(agentId)
+
+  if (agent && isRelaxury(agent)) {
+    return (
+      <>
+        <JsonLd data={contactPageSchema(agent)} />
+        <RelaxuryContact agent={agent} hotel={hotel} />
+      </>
+    )
+  }
 
   return (
     <>

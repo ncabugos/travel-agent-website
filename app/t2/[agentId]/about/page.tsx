@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import YTCAboutPage from './ytc-about'
+import RelaxuryAbout from './relaxury-about'
+import { RELAXURY, isRelaxury } from '@/lib/sites/relaxury'
 import { getAgentProfile } from '@/lib/suppliers'
 import { buildMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
@@ -80,8 +82,10 @@ export async function generateMetadata(
   if (!agent) return {}
   return buildMetadata({
     agent,
-    title: 'About',
-    description:
+    title: isRelaxury(agent) ? `About ${RELAXURY.advisor.name}` : 'About',
+    description: isRelaxury(agent)
+      ? `${RELAXURY.advisor.name} is a luxury travel advisor in ${RELAXURY.advisor.city}, a SmartFlyer affiliate and Virtuoso member with more than a decade planning honeymoons, family trips, and group travel.`
+      :
       'Meet the advisors behind our bespoke luxury travel planning, a Virtuoso member agency crafting personalized journeys with exclusive VIP hotel and cruise perks.',
     path: 'about',
   })
@@ -92,6 +96,11 @@ export default async function AboutPage({ params }: { params: Promise<{ agentId:
 
   if (agentId === 'ytc-demo') {
     return <YTCAboutPage params={{ agentId }} />
+  }
+
+  const rlxAgent = await getAgentProfile(agentId)
+  if (rlxAgent && isRelaxury(rlxAgent)) {
+    return <RelaxuryAbout agent={rlxAgent} />
   }
 
   return (

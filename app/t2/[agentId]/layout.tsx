@@ -9,11 +9,16 @@ import { LidoMobileNav } from '@/components/t2/LidoMobileNav'
 import { T2Footer } from '@/components/t2/T2Footer'
 import { WWT2Nav } from '@/components/t2/wwt2/WWT2Nav'
 import { WWT2Footer } from '@/components/t2/wwt2/WWT2Footer'
+import { RelaxuryNav } from '@/components/t2/relaxury/RelaxuryNav'
+import { RelaxuryFooter } from '@/components/t2/relaxury/RelaxuryFooter'
+import { RELAXURY, isRelaxury } from '@/lib/sites/relaxury'
+import { getBlogPosts } from '@/lib/blog'
 import { T2PersonaProvider } from '@/components/t2/T2Persona'
 import { DemoSignupBanner } from '@/components/ui/DemoSignupBanner'
 import { isDemoSlug, isIndexableTenantSlug } from '@/lib/demo-agents'
 import '@/app/t2/globals-t2.css'
 import '@/app/t2/wwt2.css'
+import '@/app/t2/relaxury.css'
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -71,7 +76,12 @@ export function generateStaticParams() {
 // Real tenant sites get no robots override here and stay indexable.
 export async function generateMetadata({ params }: { params: Promise<{ agentId: string }> }) {
   const { agentId } = await params
-  return isIndexableTenantSlug(agentId) ? {} : { robots: { index: false, follow: false } }
+  if (!isIndexableTenantSlug(agentId)) return { robots: { index: false, follow: false } }
+  // Relaxury is previewed on the platform URL before launch. Keep that preview
+  // out of search until her domain is attached.
+  const agent = await getAgentProfile(agentId)
+  if (isRelaxury(agent) && !agent?.custom_domain) return { robots: { index: false, follow: false } }
+  return {}
 }
 
 export default async function T2Layout({ children, params }: LayoutProps) {
@@ -83,7 +93,10 @@ export default async function T2Layout({ children, params }: LayoutProps) {
   const isLido = agentId === 'lido-collective'
   // Wine & Wellness flagship (v2) — its own scoped design system + bespoke nav.
   const isWwt2 = agent?.bespoke_layout === 'wwt'
-  const pageClass = isWwt2 ? 'wwt2-page' : isLido ? 't2-page lido-page' : 't2-page'
+  // Relaxury Travel by Josie: light theme, own nav and footer.
+  const isRlx = isRelaxury(agent)
+  const rlxShowJournal = isRlx ? (await getBlogPosts(agentId)).length > 0 : false
+  const pageClass = isWwt2 ? 'wwt2-page' : isLido ? 't2-page lido-page' : isRlx ? 't2-page rlx-page' : 't2-page'
 
   return (
     <div className={`${playfair.variable} ${inter.variable} ${bodoniModa.variable} ${cormorant.variable} ${pageClass}`}>
@@ -124,6 +137,14 @@ export default async function T2Layout({ children, params }: LayoutProps) {
       {/* WWT flagship — bespoke nav on every page (home + subpages). */}
       {isWwt2 ? (
         <WWT2Nav base={`/t2/${agentId}`} agencyName={agent?.agency_name ?? 'Wine & Wellness Travel'} />
+      ) : isRlx ? (
+        <RelaxuryNav
+          base={`/t2/${agentId}`}
+          agencyName={agent?.agency_name ?? 'Relaxury Travel'}
+          logoUrl={RELAXURY.images.logo}
+          inquiryUrl={RELAXURY.inquiryUrl}
+          showJournal={rlxShowJournal}
+        />
       ) : isLido ? (
         <>
           <LidoNav agentId={agentId} />
@@ -141,7 +162,7 @@ export default async function T2Layout({ children, params }: LayoutProps) {
           modules={agent?.active_modules ?? null}
         />
       )}
-      <T2PersonaProvider value={{ lightLeadForm: isWwt2 || agentId === 'coast-compass-demo' }}>
+      <T2PersonaProvider value={{ lightLeadForm: isWwt2 || isRlx || agentId === 'coast-compass-demo' }}>
         <main>{children}</main>
       </T2PersonaProvider>
       {isWwt2 ? (
@@ -151,6 +172,16 @@ export default async function T2Layout({ children, params }: LayoutProps) {
           instagram={agent?.instagram_url}
           facebook={agent?.facebook_url}
           heroImage="/media/hotel-programs/four-seasons/fs-lanai_wellness-1500.jpg"
+        />
+      ) : isRlx ? (
+        <RelaxuryFooter
+          base={`/t2/${agentId}`}
+          agencyName={agent?.agency_name ?? 'Relaxury Travel'}
+          logoUrl={RELAXURY.images.logo}
+          email={agent?.email}
+          phone={agent?.phone}
+          instagram={agent?.instagram_url}
+          showJournal={rlxShowJournal}
         />
       ) : (
       <T2Footer

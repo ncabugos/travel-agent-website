@@ -3,6 +3,7 @@ import type { NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { createClient } from '@supabase/supabase-js'
 import { isPlatformHost } from '@/lib/platform-hosts'
+import { RELAXURY, RELAXURY_AGENT_ID } from '@/lib/sites/relaxury'
 
 // ── Custom domain → agentId cache ─────────────────────────────────────────
 // In-memory map refreshed every 5 minutes so we don't hit Supabase on every request.
@@ -102,6 +103,17 @@ export async function middleware(request: NextRequest) {
         const url = request.nextUrl.clone()
         url.pathname = tenantPath.rest || '/'
         return NextResponse.redirect(url, 301)
+      }
+
+      // Relaxury moved here from Squarespace. Send her old page URLs to their
+      // new homes so existing links and search results keep working.
+      if (match.agentId === RELAXURY_AGENT_ID) {
+        const to = RELAXURY.legacyRedirects[pathname.replace(/\/+$/, '').toLowerCase()]
+        if (to) {
+          const url = request.nextUrl.clone()
+          url.pathname = to
+          return NextResponse.redirect(url, 301)
+        }
       }
 
       // Rewrite / → /frontend/{agentId}, /journal/slug → /frontend/{agentId}/journal/slug, etc.
