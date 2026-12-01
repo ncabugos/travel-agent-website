@@ -12,6 +12,7 @@
  */
 
 import type { Metadata } from 'next'
+import { RELAXURY, RELAXURY_AGENT_ID, isRelaxury } from '@/lib/sites/relaxury'
 import type { AgentProfile } from '@/lib/suppliers'
 import { isDemoSlug, isPublishedDemoSlug } from '@/lib/demo-agents'
 
@@ -112,12 +113,38 @@ const WWT_FACTS: AgentSeoFacts = {
   identifier: 'CST #2019108-10',
 }
 
+const RELAXURY_FACTS: AgentSeoFacts = {
+  brandTagline: RELAXURY.tagline,
+  brandDescriptionLong:
+    'Relaxury Travel by Josie plans luxury honeymoons, family trips, and group travel. A SmartFlyer affiliate and Virtuoso member in Washington, D.C., with VIP hotel perks.',
+  awards: [],
+  defaultOgImage: RELAXURY.images.og,
+  defaultOgImageAlt: 'Relaxury Travel by Josie, luxury travel advisor in Washington, D.C.',
+  sameAs: [
+    'https://www.instagram.com/relaxury.travel',
+    RELAXURY.social.linkedin,
+    RELAXURY.social.smartflyer,
+  ],
+  memberOf: [
+    { name: 'Virtuoso', url: 'https://www.virtuoso.com' },
+    { name: 'SmartFlyer', url: 'https://www.smartflyer.com' },
+  ],
+  leadAdvisor: {
+    name: RELAXURY.advisor.name,
+    jobTitle: RELAXURY.advisor.title,
+    awards: [],
+    knowsAbout: ['Luxury Travel', 'Honeymoons', 'Family Travel', 'Group and Incentive Travel', 'Virtuoso'],
+  },
+  identifier: `IATA ${RELAXURY.advisor.iata}`,
+}
+
 /** Wine & Wellness Travel — live tenant on wineandwellnesstravel.com (t2, bespoke_layout 'wwt'). */
 export const WWT_AGENT_ID = '14385e4b-7dbe-4642-88b8-1a1a0279f5d2'
 
 const AGENT_SEO_DATA: Record<string, AgentSeoFacts> = {
   '2e18df43-171a-4565-b840-aade259cab69': EDEN_FACTS,
   [WWT_AGENT_ID]: WWT_FACTS,
+  [RELAXURY_AGENT_ID]: RELAXURY_FACTS,
 }
 
 /** Look up SEO facts for a tenant; returns sensible defaults if none. */
@@ -283,8 +310,11 @@ export function buildMetadata({
   // Demo fixtures are not real businesses — keep them out of the index unless a
   // caller explicitly opts in. Real tenants (and published demos like Wine &
   // Wellness Travel) default to indexable.
+  // Relaxury is previewed on the platform URL before launch: no index until
+  // her domain is attached.
+  const prelaunchPreview = isRelaxury(agent) && !agent.custom_domain
   const shouldIndex =
-    index ?? (!isDemoSlug(agent.id) || isPublishedDemoSlug(agent.id))
+    index ?? (!prelaunchPreview && (!isDemoSlug(agent.id) || isPublishedDemoSlug(agent.id)))
   const url = canonicalUrl(agent, path)
   const origin = canonicalOrigin(agent)
   const ogImagePath = image ?? facts.defaultOgImage

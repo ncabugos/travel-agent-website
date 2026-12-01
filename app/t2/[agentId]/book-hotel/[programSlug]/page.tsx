@@ -2,6 +2,7 @@ import { getHotelProgram, getHotelPrograms , applyAgencyTokens } from '@/lib/hot
 import { getProgramFeaturedHotels } from '@/lib/hotels'
 import { getSupplierPromo } from '@/lib/supplier-promos'
 import { getAgentProfile } from '@/lib/suppliers'
+import { bespokeBlocksSection } from '@/lib/sites/relaxury'
 import { getBlogPostsBySupplier } from '@/lib/blog'
 import { buildMetadata } from '@/lib/seo'
 import { JsonLd, programServiceSchema, breadcrumbSchema } from '@/components/seo/JsonLd'
@@ -250,7 +251,7 @@ export default async function HotelProgramDetailPage({ params }: PageProps) {
             <Link href={`${base}/contact`} className="t2-btn t2-btn-accent">
               Start Planning
             </Link>
-            <Link href={`${base}/experiences`} className="t2-btn t2-btn-ghost-white">
+            <Link href={`${base}/${bespokeBlocksSection(agent, 'experiences') ? 'book-hotel' : 'experiences'}`} className="t2-btn t2-btn-ghost-white">
               Browse All Hotels
             </Link>
           </div>

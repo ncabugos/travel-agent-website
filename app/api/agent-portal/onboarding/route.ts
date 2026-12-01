@@ -18,7 +18,7 @@ export async function PUT(request: Request) {
     // Look up agent by email
     const { data: agent } = await (supabase
       .from('agents') as any)
-      .select('id, email, agency_name, full_name')
+      .select('id, email, agency_name, full_name, template, bespoke_layout')
       .eq('email', session.user.email ?? '')
       .single()
 
@@ -35,7 +35,8 @@ export async function PUT(request: Request) {
         phone: body.phone || null,
         avatar_url: body.avatar_url || null,
         tagline: body.tagline || null,
-        template: body.template || 'frontend',
+        // A site the operator has already built keeps its template.
+        template: agent.bespoke_layout ? agent.template : body.template || 'frontend',
         bio: body.bio || null,
         travel_specialties: body.travel_specialties || [],
         destination_specialties: body.destination_specialties || [],
