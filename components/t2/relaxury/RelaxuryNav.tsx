@@ -9,7 +9,7 @@ interface RelaxuryNavProps {
   agencyName: string
   /** Logo PNG. When absent the name renders as a wordmark. */
   logoUrl?: string | null
-  inquiryUrl: string
+  profileCta: string
   /** The Journal link shows only once a post is published. */
   showJournal: boolean
 }
@@ -29,7 +29,7 @@ export function RelaxuryBrand({ agencyName, logoUrl }: { agencyName: string; log
   )
 }
 
-export function RelaxuryNav({ base, agencyName, logoUrl, inquiryUrl, showJournal }: RelaxuryNavProps) {
+export function RelaxuryNav({ base, agencyName, logoUrl, profileCta, showJournal }: RelaxuryNavProps) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -60,9 +60,9 @@ export function RelaxuryNav({ base, agencyName, logoUrl, inquiryUrl, showJournal
                 {l.label}
               </Link>
             ))}
-            <a className="rlx-btn" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
-              Start planning
-            </a>
+            <Link className="rlx-btn" href={`${base}/plan-a-trip`}>
+              {profileCta}
+            </Link>
           </nav>
 
           <button
@@ -84,9 +84,9 @@ export function RelaxuryNav({ base, agencyName, logoUrl, inquiryUrl, showJournal
             {l.label}
           </Link>
         ))}
-        <a className="rlx-btn" href={inquiryUrl} target="_blank" rel="noopener noreferrer">
-          Start planning
-        </a>
+        <Link className="rlx-btn" href={`${base}/plan-a-trip`} onClick={() => setOpen(false)}>
+          {profileCta}
+        </Link>
       </nav>
     </>
   )
