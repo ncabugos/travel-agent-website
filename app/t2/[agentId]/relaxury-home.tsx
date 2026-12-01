@@ -30,7 +30,14 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
             </div>
           </div>
           <div className="rlx-img rlx-hero-img">
-            <Image src={c.images.hero} alt={c.images.heroAlt} fill priority sizes="(max-width: 720px) 100vw, 55vw" />
+            <Image
+              src={c.images.hero}
+              alt={c.images.heroAlt}
+              fill
+              priority
+              sizes="(max-width: 720px) 100vw, 55vw"
+              style={{ objectPosition: c.images.heroPosition }}
+            />
           </div>
         </div>
       </section>

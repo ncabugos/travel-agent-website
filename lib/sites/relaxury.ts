@@ -59,22 +59,26 @@ export const RELAXURY = {
    */
   legalPages: false as boolean,
 
-  // Stand-in supplier photography until the client's own images are added to
-  // public/assets/relaxury/. Swap the paths here; nothing else changes.
+  // Her own photos and logo are in public/assets/relaxury/. The travel styles
+  // and contact images are still supplier photography.
   images: {
-    hero: '/media/hero images/four-seasons-CapFerrat-pool-hero.jpg',
-    heroAlt: 'Sea-view pool terrace with white umbrellas',
+    hero: '/assets/relaxury/relaxury-josie-3.jpg',
+    heroAlt: 'Josie Schiavone walking beside an oceanfront pool at sunset',
+    /** Keeps her in frame when the wide photo is cropped to the tall hero panel. */
+    heroPosition: '38% center',
     styles: '/media/hero images/four-seasons-taormina-pool-hero.jpg',
     stylesAlt: 'Hotel pool above the Sicilian coast',
     about: '/media/hero images/four-seasons-CapFerrat_garden-hero.jpg',
     aboutAlt: 'Hotel garden on the French Riviera',
     contact: '/media/hero images/four-seasons-taormina-suite-hero.jpg',
     contactAlt: 'Suite terrace with a view of Taormina',
-    /** Portrait of Josie. Null until supplied; the advisor photo then comes from agents.avatar_url. */
-    headshot: null as string | null,
+    /** Portrait of Josie on the home page. Null falls back to agents.avatar_url. */
+    headshot: '/assets/relaxury/relaxury-josie-1.jpg' as string | null,
+    /** Portrait of Josie on the about page. Null falls back to `headshot`. */
+    aboutPortrait: '/assets/relaxury/relaxury-josie-2.jpg' as string | null,
     /** Logo PNG. Null renders the name as a wordmark. */
-    logo: null as string | null,
-    og: '/media/hero images/four-seasons-CapFerrat-pool-hero.jpg',
+    logo: '/assets/relaxury/logo/relaxury-color-no_sub.png' as string | null,
+    og: '/assets/relaxury/relaxury-josie-3.jpg',
   },
 
   hero: {

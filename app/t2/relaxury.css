@@ -179,7 +179,7 @@
   text-transform: uppercase;
   color: var(--rlx-muted);
 }
-.rlx-brand img { height: 44px; width: auto; display: block; }
+.rlx-brand img { height: 42px; width: auto; display: block; align-self: center; }
 .rlx-nav-links { display: flex; align-items: center; gap: 2.2rem; }
 .rlx-nav-links a:not(.rlx-btn), .rlx-menu a:not(.rlx-btn) {
   font-size: 0.72rem;
@@ -233,6 +233,7 @@
   .rlx-page { --rlx-nav-h: 64px; }
   .rlx-brand { font-size: 1.25rem; }
   .rlx-brand small { display: none; }
+  .rlx-brand img { height: 34px; }
 }
 
 /* ── Hero ───────────────────────────────────────────────────────────────── */
@@ -373,6 +374,7 @@
 .rlx-footer li a, .rlx-footer li span { display: inline-flex; align-items: center; min-height: 36px; font-size: 0.95rem; color: var(--rlx-ink); text-decoration: none; overflow-wrap: anywhere; }
 .rlx-footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .rlx-footer .rlx-brand { font-size: 1.6rem; }
+.rlx-footer .rlx-brand img { height: 48px; }
 .rlx-footer-about p { margin: 1rem 0 0; font-size: 0.95rem; line-height: 1.7; color: var(--rlx-muted); max-width: 26em; }
 .rlx-footer-about img.virtuoso { height: 34px; width: auto; margin-top: 1.5rem; display: block; }
 .rlx-footer-base {

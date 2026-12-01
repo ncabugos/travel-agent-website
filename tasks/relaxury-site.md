@@ -166,7 +166,8 @@ Built as a new site on t2, selected by `bespoke_layout = 'relaxury'`. No demo fi
 - Virtuoso award and Facebook link are in the config with `confirmed: false` and do not render until she confirms them.
 
 **Still open**
-- [ ] Her images: add to `public/assets/relaxury/`, then set the paths in `lib/sites/relaxury.ts` (hero, headshot, logo). Stand-ins are supplier photos.
+- [x] Her images are in: logo (colour, no subline) in nav and footer, the pool photo as hero and share image, the coconut portrait on home, the boat portrait on About. Travel styles and Contact still use supplier photos.
+- [ ] Her colour logo is pale aqua and reads faintly on white. Ask whether she has a darker version.
 - [ ] Row update (step 4) after the code is deployed. Until then her preview URL shows nothing new.
 - [ ] Legal pages: `/privacy-policy` and `/terms-of-service` return 404 for her because `public/legal/tenants/<her id>/` has no files. Footer legal links are off (`legalPages: false`) until both documents exist. She needs a privacy policy before GA goes on.
 - [ ] Decision for Nick: `/book-hotel` shows the searchable hotel directory and `/hotels/<slug>` pages, which the pricing page lists under Boutique Agency. Leave on or gate for her tier?

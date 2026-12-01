@@ -6,7 +6,7 @@ import { RelaxuryPress } from '@/components/t2/relaxury/RelaxuryPress'
 /** Relaxury Travel by Josie: about page. */
 export default function RelaxuryAbout({ agent }: { agent: MockAgent }) {
   const c = RELAXURY
-  const headshot = c.images.headshot ?? agent.avatar_url ?? null
+  const headshot = c.images.aboutPortrait ?? c.images.headshot ?? agent.avatar_url ?? null
 
   return (
     <>
