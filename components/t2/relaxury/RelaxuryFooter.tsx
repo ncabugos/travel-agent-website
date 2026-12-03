@@ -15,7 +15,7 @@ interface RelaxuryFooterProps {
 const absolute = (url: string) => (/^https?:\/\//i.test(url) ? url : `https://${url}`)
 
 export function RelaxuryFooter({ base, agencyName, logoUrl, email, phone, instagram, showJournal }: RelaxuryFooterProps) {
-  const { advisor, affiliationLine, social, inquiryUrl } = RELAXURY
+  const { advisor, affiliationLine, social, profileCta } = RELAXURY
   const year = new Date().getFullYear()
 
   return (
@@ -39,7 +39,7 @@ export function RelaxuryFooter({ base, agencyName, logoUrl, email, phone, instag
               {showJournal && <li><Link href={`${base}/journal`}>Journal</Link></li>}
               <li><Link href={`${base}/contact`}>Contact</Link></li>
               <li>
-                <a href={inquiryUrl} target="_blank" rel="noopener noreferrer">Start planning</a>
+                <Link href={`${base}/plan-a-trip`}>{profileCta}</Link>
               </li>
             </ul>
           </div>

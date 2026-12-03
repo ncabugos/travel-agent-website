@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import type { MockAgent } from '@/lib/mock-data'
 import { RELAXURY } from '@/lib/sites/relaxury'
 import { RelaxuryPress } from '@/components/t2/relaxury/RelaxuryPress'
@@ -6,6 +7,7 @@ import { RelaxuryPress } from '@/components/t2/relaxury/RelaxuryPress'
 /** Relaxury Travel by Josie: about page. */
 export default function RelaxuryAbout({ agent }: { agent: MockAgent }) {
   const c = RELAXURY
+  const base = `/t2/${agent.id}`
   const headshot = c.images.aboutPortrait ?? c.images.headshot ?? agent.avatar_url ?? null
 
   return (
@@ -96,9 +98,9 @@ export default function RelaxuryAbout({ agent }: { agent: MockAgent }) {
           <h2 className="rlx-h2">Start planning your trip</h2>
           <p className="rlx-lead">{c.planningFee}</p>
           <div className="rlx-actions">
-            <a className="rlx-btn" href={c.inquiryUrl} target="_blank" rel="noopener noreferrer">
-              Start planning
-            </a>
+            <Link className="rlx-btn" href={`${base}/plan-a-trip`}>
+              {c.profileCta}
+            </Link>
           </div>
         </div>
       </section>

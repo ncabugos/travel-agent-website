@@ -168,9 +168,23 @@ Built as a new site on t2, selected by `bespoke_layout = 'relaxury'`. No demo fi
 **Still open**
 - [x] Her images are in: logo (colour, no subline) in nav and footer, the pool photo as hero and share image, the coconut portrait on home, the boat portrait on About. Travel styles and Contact still use supplier photos.
 - [ ] Her colour logo is pale aqua and reads faintly on white. Ask whether she has a darker version.
-- [ ] Row update (step 4) after the code is deployed. Until then her preview URL shows nothing new.
+- [x] PR 27 merged and deployed 2026-11-30. Row updated by direct SQL (no migration, so no ledger entry): first_name, agency_name, tagline, bio, phone, avatar_url, logo_url, instagram_url, travel_specialties, host_agency SmartFlyer, network_affiliations {Virtuoso}, template t2, bespoke_layout relaxury, onboarding_completed_at. Preview verified live and noindex: https://www.eliteadvisorhub.com/t2/e0beccda-862c-413d-a988-757344261ea7
 - [ ] Legal pages: `/privacy-policy` and `/terms-of-service` return 404 for her because `public/legal/tenants/<her id>/` has no files. Footer legal links are off (`legalPages: false`) until both documents exist. She needs a privacy policy before GA goes on.
 - [ ] Decision for Nick: `/book-hotel` shows the searchable hotel directory and `/hotels/<slug>` pages, which the pricing page lists under Boutique Agency. Leave on or gate for her tier?
 - [ ] Journal page heading is the generic t2 one ("Dispatches from the road."). The nav link stays hidden until she publishes; reword before then.
 - [ ] Next.js 16.4.3 reports a known security advisory at build time. Upgrade separately.
 - [ ] Launch steps (section 7), plus add relaxury.travel to the Turnstile hostnames.
+
+## Traveler profile form (2026-11-30, branch relaxury-traveler-profile, not committed)
+
+- [x] Native form replacing the TravelJoy questionnaire: `lib/sites/relaxury-traveler-profile.ts` (questions), `lib/actions/traveler-profile.ts` (saves to `inquiries`, emails Josie, BCC operator), `components/t2/relaxury/RelaxuryTravelerProfileForm.tsx`
+- [x] Page at `/plan-a-trip` (section unblocked, Relaxury branch only)
+- [x] Every "Start planning" link now reads "Fill out your traveler profile" and goes to `/plan-a-trip`
+- [x] Hotel program logos: 4 columns, larger logos
+- [x] tsc and eslint clean; checked at 375, 1040, 1280
+- [ ] Not tested: a real submission (it would write to production and email Josie)
+
+Open points
+- Leads no longer land in TravelJoy. They arrive by email and are saved to the `inquiries` table.
+- Not carried over: the drawn signature and the hotel loyalty program picker. The three agreements are required checkboxes.
+- The form collects passport names and birthdates, stored in `inquiries` and sent by email.

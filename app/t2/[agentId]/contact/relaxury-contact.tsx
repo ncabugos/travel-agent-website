@@ -1,15 +1,17 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import type { MockAgent } from '@/lib/mock-data'
 import { RELAXURY } from '@/lib/sites/relaxury'
 
 const absolute = (url: string) => (/^https?:\/\//i.test(url) ? url : `https://${url}`)
 
 /**
- * Relaxury Travel by Josie: contact page. Inquiries go to her TravelJoy
- * questionnaire, so there is no native form here.
+ * Relaxury Travel by Josie: contact page. Inquiries go through the
+ * traveler profile form on /plan-a-trip, so there is no second form here.
  */
 export default function RelaxuryContact({ agent, hotel }: { agent: MockAgent; hotel?: string }) {
   const c = RELAXURY
+  const base = `/t2/${agent.id}`
 
   return (
     <>
@@ -18,13 +20,13 @@ export default function RelaxuryContact({ agent, hotel }: { agent: MockAgent; ho
           <h1 className="rlx-h1">Contact</h1>
           <p className="rlx-lead">
             {hotel
-              ? `Interested in ${hotel}? Complete the trip questionnaire and Josie will be in touch.`
-              : 'Complete the trip questionnaire and Josie will be in touch.'}
+              ? `Interested in ${hotel}? Fill out your traveler profile and Josie will be in touch.`
+              : 'Fill out your traveler profile and Josie will be in touch.'}
           </p>
           <div className="rlx-actions">
-            <a className="rlx-btn" href={c.inquiryUrl} target="_blank" rel="noopener noreferrer">
-              Start planning
-            </a>
+            <Link className="rlx-btn" href={`${base}/plan-a-trip`}>
+              {c.profileCta}
+            </Link>
           </div>
         </div>
       </section>

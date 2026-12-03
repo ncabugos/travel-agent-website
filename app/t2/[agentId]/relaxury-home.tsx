@@ -21,9 +21,9 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
             <h1 className="rlx-h1">{c.hero.title}</h1>
             <p className="rlx-lead">{c.hero.lead}</p>
             <div className="rlx-actions">
-              <a className="rlx-btn" href={c.inquiryUrl} target="_blank" rel="noopener noreferrer">
-                Start planning
-              </a>
+              <Link className="rlx-btn" href={`${base}/plan-a-trip`}>
+                {c.profileCta}
+              </Link>
               <Link className="rlx-btn rlx-btn-outline" href={`${base}/about`}>
                 About Josie
               </Link>
@@ -178,9 +178,9 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
           <h2 className="rlx-h2">Start planning your trip</h2>
           <p className="rlx-lead">Share a few details and Josie will be in touch.</p>
           <div className="rlx-actions">
-            <a className="rlx-btn" href={c.inquiryUrl} target="_blank" rel="noopener noreferrer">
-              Start planning
-            </a>
+            <Link className="rlx-btn" href={`${base}/plan-a-trip`}>
+              {c.profileCta}
+            </Link>
             <Link className="rlx-btn rlx-btn-outline" href={`${base}/contact`}>
               Contact
             </Link>

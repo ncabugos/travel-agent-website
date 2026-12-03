@@ -7,6 +7,8 @@ import { buildMetadata } from '@/lib/seo'
 import { encodeContact } from '@/lib/obfuscate'
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import RelaxuryPlanATrip from './relaxury-plan-a-trip'
+import { RELAXURY, isRelaxury } from '@/lib/sites/relaxury'
 
 interface PageProps {
   params: Promise<{ agentId: string }>
@@ -16,6 +18,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { agentId } = await params
   const agent = await getAgentProfile(agentId)
   if (!agent) return {}
+  if (isRelaxury(agent)) {
+    return buildMetadata({
+      agent,
+      title: 'Traveler Profile',
+      description: `Fill out your traveler profile to start planning a trip with ${RELAXURY.advisor.name}. ${RELAXURY.planningFee}`,
+      path: 'plan-a-trip',
+    })
+  }
   return buildMetadata({
     agent,
     title: 'Plan a Trip',
@@ -35,6 +45,11 @@ const LIDO_LOCATIONS: LidoLocation[] = [
 export default async function PlanATripPage({ params }: PageProps) {
   const { agentId } = await params
   const isLido = agentId === 'lido-collective'
+
+  if (!isLido) {
+    const rlxAgent = await getAgentProfile(agentId)
+    if (rlxAgent && isRelaxury(rlxAgent)) return <RelaxuryPlanATrip agent={rlxAgent} />
+  }
 
   if (isLido) {
     const agent = await getAgentProfile(agentId)
