@@ -13,7 +13,7 @@ Elite Advisor Hub is invitation-worthy infrastructure for advisors who treat the
 
 ## Why this works with a $59 entry tier (three tiers, September 2026)
 
-> Pricing is governed by `docs/business-model-v2.md` (September 2026 update): Starter $1,499 +
+> Pricing is governed by `docs/business-model-v2.md` (September 2026 update): Single Agent (formerly Starter) $499 +
 > $59/mo, Boutique Agency $2,500 + $79/mo, Agency $4,999 setup with the monthly quoted on the
 > number of sites. Modules and studio services stay in the portal, supplier partnerships remain
 > the long-term profit engine. The voice rules below are unchanged and apply to all of it.
@@ -34,7 +34,7 @@ never "30-DAY FREE TRIAL" badges. "Complimentary" is the house word.
 
 **Acknowledge the work advisors actually do.** They source experiences, negotiate upgrades, manage clients through crises mid-trip, and build referral networks over years. Copy that respects this earns trust. Copy that pretends advisors "just need a website" insults the buyer.
 
-**Pricing language matters.** Use "investment" only sparingly — most luxury buyers find it slightly precious. "$59/month" is fine. "$1,499 one-time setup" is fine. Phrases to avoid: "affordable," "easy on the budget," "won't break the bank." These are not the cues a top-1% buyer responds to.
+**Pricing language matters.** Use "investment" only sparingly — most luxury buyers find it slightly precious. "$59/month" is fine. "$499 one-time setup" is fine. Phrases to avoid: "affordable," "easy on the budget," "won't break the bank." These are not the cues a top-1% buyer responds to.
 
 ## Forbidden phrases
 

@@ -6,13 +6,13 @@
 >
 > | Tier | Setup | Monthly | Internal key |
 > |---|---|---|---|
-> | Starter | $1,499 | $59 | `starter` |
+> | Single Agent (formerly Starter; setup was $1,499 until 2026-10-13) | $499 | $59 | `starter` |
 > | Boutique Agency (highlighted, "Most popular") | $2,500 | $79 | `growth` |
 > | Agency | $4,999 | Quoted on number of sites, never shown | `agency` |
 >
 > Positioning: "The site your CRM doesn't give you." Rationale: Starter sits above CRM tools
 > (TravelJoy, Tern) but those are not sites; against a freelance build ($800 to $6,500 upfront
-> plus $20 to $5,000/mo maintenance) $1,499 to launch is cheap and $59/mo replaces an open-ended
+> plus $20 to $5,000/mo maintenance) $499 to launch is cheap and $59/mo replaces an open-ended
 > bill. Boutique Agency undercuts a custom agency build by half. Agency beats a ten-advisor
 > shop's Travefy bill before they have paid for a single website; use that math in outreach,
 > not on the site. Feature lists live in `CLAUDE.md` §3.
@@ -62,7 +62,7 @@ marketed as public tiers.
 |---|---|---|
 | Curated editorial stream (1 post/week) | $49/mo | Growth |
 | Editorial+ (2/week + topic requests) | $99/mo | Custom |
-| Searchable hotel + cruise directories (1,795+ properties) | $39/mo | Growth |
+| Searchable hotel + cruise directories (1,805 properties) | $39/mo | Growth |
 | Instagram feed | $19/mo | Growth |
 | Villa catalog | $29/mo | Custom |
 

@@ -63,7 +63,7 @@ export const MODULES: ExpansionModule[] = [
     key: 'directories',
     name: 'Hotel & cruise directories',
     monthly: 39,
-    description: 'Searchable directories — 1,795+ properties and the preferred cruise lines.',
+    description: 'Searchable directories — 1,805 properties and the preferred cruise lines.',
     legacyTier: 'growth',
   },
   {
@@ -186,7 +186,7 @@ export const PUBLIC_TIERS: PublicTier[] = [
     highlight: true,
     includes: 'Everything in Single Agent, plus',
     features: [
-      'Hotel directory: 1,795+ properties with lead routing',
+      'Hotel directory: 1,805 properties with lead routing',
       'Cruise directory',
       'Curated editorial: one written post a week',
       'YouTube integration',

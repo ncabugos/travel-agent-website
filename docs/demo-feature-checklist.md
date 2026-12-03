@@ -26,7 +26,7 @@ A module is "must render" if a prospect would reasonably expect to see it after 
 
 ---
 
-## Tier 1 — Starter · $59/mo · $1,499 setup
+## Tier 1 — Single Agent (Starter) · $59/mo · $499 setup
 
 **Templates eligible:** `frontend` only.
 **Why locked to frontend:** Removes the t2/t3-curated-grid build dependency from launch. Curated t2/t3 Starter variants follow in Month 2–3 (Feature Matrix sheet 7, P2).

@@ -96,7 +96,7 @@ The result is a network that behaves like one portfolio. Advisors present their 
 
 ## Building it on Elite Advisor Hub
 
-The Agency plan on Elite Advisor Hub is built for exactly this structure: multiple advisors under one agency brand, an advisor directory with a profile page per advisor, per-advisor lead routing, every affiliate site managed in one place, co-authored editorial with two posts a week per advisor, white-label branding, and unified billing. Setup is $4,999, and the monthly fee is quoted on the number of advisor sites. Every site runs on the same maintained catalog of 1,795+ luxury hotels, preferred hotel programs, and cruise lines, and advisors who want their own brand can run it on their own domain while drawing from the same catalog and editorial as the rest of the agency.
+The Agency plan on Elite Advisor Hub is built for exactly this structure: multiple advisors under one agency brand, an advisor directory with a profile page per advisor, per-advisor lead routing, every affiliate site managed in one place, co-authored editorial with two posts a week per advisor, white-label branding, and unified billing. Setup is $4,999, and the monthly fee is quoted on the number of advisor sites. Every site runs on the same maintained catalog of 1,805 luxury hotels, preferred hotel programs, and cruise lines, and advisors who want their own brand can run it on their own domain while drawing from the same catalog and editorial as the rest of the agency.
 
 ## Frequently Asked Questions
 
