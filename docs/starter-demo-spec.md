@@ -1,6 +1,6 @@
 # Starter Demo — Outline & Sitemap
 
-**Tier:** Starter · $59/mo · $1,499 setup
+**Tier:** Single Agent (Starter) · $59/mo · $499 setup
 **Template:** `frontend` (only template eligible at this tier)
 **Demo slug:** `starter-demo` (replaces colliding `demo-agent` slug)
 **Persona used in this spec:** Aspen Alpine Travel — alpine & mountain luxury specialist. _Swap the persona freely; the structure stays the same._

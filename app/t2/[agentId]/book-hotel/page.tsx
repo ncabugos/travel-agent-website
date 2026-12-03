@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     agent,
     title: 'Luxury Hotels & Preferred Programs',
     description:
-      'Browse preferred hotel programs and 1,795 luxury hotels with Virtuoso perks: room upgrades, daily breakfast, and resort credits, booked through your advisor.',
+      'Browse preferred hotel programs and 1,805 luxury hotels with Virtuoso perks: room upgrades, daily breakfast, and resort credits, booked through your advisor.',
     path: 'book-hotel',
   })
 }
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
  *   1. Hotel Programs grid — the curated partner-brand list (Aman, Belmond,
  *      Four Seasons…) with per-program detail pages for benefits/details.
  *   2. Hotel Directory — searchable individual-property finder backed by the
- *      luxury_hotels table (1,795 properties). Filters by country/vibe/brand.
+ *      luxury_hotels table (1,805 properties). Filters by country/vibe/brand.
  *
  * Programs land first because the page-down user mental model is "what
  * brands do you book?" before "is the specific hotel I'm thinking of
@@ -69,7 +69,7 @@ export default async function BookHotelPage({ params }: PageProps) {
           <p className="t2-label" style={{ marginBottom: 12, color: 'var(--t2-accent)' }}>Exclusive Access</p>
           <h1 className="t2-heading t2-heading-xl" style={{ color: '#FFFFFF' }}>Hotels</h1>
           <p style={{ fontFamily: 'var(--t2-font-sans)', fontSize: 16, color: 'rgba(255,255,255,0.8)', maxWidth: 560, marginTop: 16 }}>
-            Browse our preferred partner programs or search {`1,795`} luxury hotels worldwide —
+            Browse our preferred partner programs or search {`1,805`} luxury hotels worldwide —
             all bookable with complimentary breakfasts, upgrades, and exclusive Virtuoso benefits.
           </p>
         </div>

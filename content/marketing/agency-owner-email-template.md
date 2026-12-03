@@ -50,7 +50,7 @@ Hi [First Name],
 
 Following up on one point. For agencies, the real cost of separate advisor sites is a client finding two advisors in the same firm describing the same hotel differently, or an advisor quoting a benefit that changed last quarter.
 
-On our Agency plan, every site reads the same maintained catalog of 1,795+ luxury hotels, preferred hotel programs, and cruise lines, so that can't happen. Setup is $4,999, and the monthly fee is based on how many advisor sites you need.
+On our Agency plan, every site reads the same maintained catalog of 1,805 luxury hotels, preferred hotel programs, and cruise lines, so that can't happen. Setup is $4,999, and the monthly fee is based on how many advisor sites you need.
 
 Happy to show you on a call: https://calendly.com/cabugosb3/30min
 
