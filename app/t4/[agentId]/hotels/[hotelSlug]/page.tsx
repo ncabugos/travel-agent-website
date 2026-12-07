@@ -1,3 +1,6 @@
+import { JsonLd, hotelSchema } from '@/components/seo/JsonLd'
+import { getHotelPerks } from '@/lib/hotel-perks'
+import { getAgentProfile } from '@/lib/suppliers'
 import { getHotel, getHotels, type LuxuryHotel } from '@/lib/hotels'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -25,8 +28,9 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function T4HotelDetailPage({ params }: PageProps) {
   const { agentId, hotelSlug } = await params
-  const hotel = await getHotel(hotelSlug)
-  if (!hotel) notFound()
+  const [hotel, agent] = await Promise.all([getHotel(hotelSlug), getAgentProfile(agentId)])
+  if (!hotel || !agent) notFound()
+  const perks = await getHotelPerks(agent, hotel)
 
   let related: LuxuryHotel[] = []
   if (hotel.hotel_company) {
@@ -39,6 +43,7 @@ export default async function T4HotelDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={hotelSchema(agent, 't4', hotel, perks)} />
       {/* Hero */}
       <section style={{ position: 'relative', height: 'clamp(540px, 70vh, 760px)', overflow: 'hidden', background: 'var(--t4-bg-alt)' }}>
         {hotel.cover_image_url && (
@@ -114,6 +119,28 @@ export default async function T4HotelDetailPage({ params }: PageProps) {
                 <Fact label="Best for" value={hotel.experiences.slice(0, 3).join(' · ')} />
               )}
             </div>
+            {perks && (
+              <div style={{ paddingTop: 48, marginTop: 48, borderTop: '1px solid var(--t4-divider)' }}>
+                <h3 className="t4-headline-md" style={{ marginBottom: 12 }}>{perks.program.name} benefits</h3>
+                <p className="t4-body" style={{ color: 'var(--t4-text-muted)', marginBottom: 24 }}>
+                  Included when you book {hotel.name} through {agent.agency_name}.
+                </p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 18 }}>
+                  {perks.benefits.map(b => (
+                    <li key={b.title}>
+                      <p style={{ fontFamily: 'var(--t4-font-display)', fontSize: 17, color: 'var(--t4-text)', margin: '0 0 4px' }}>{b.title}</p>
+                      <p className="t4-body" style={{ fontSize: 14, color: 'var(--t4-text-muted)', margin: 0 }}>{b.description}</p>
+                    </li>
+                  ))}
+                </ul>
+                {perks.bookingNote && (
+                  <p className="t4-body" style={{ fontSize: 13, color: 'var(--t4-text-muted)', fontStyle: 'italic', margin: '24px 0 0' }}>{perks.bookingNote}</p>
+                )}
+                <Link href={`${base}/book-hotel/${perks.program.slug}`} style={{ display: 'inline-block', marginTop: 20, fontFamily: 'var(--t4-font-body)', fontSize: 13, color: 'var(--t4-text)', textDecoration: 'underline', textUnderlineOffset: 4 }}>
+                  More about {perks.program.name}
+                </Link>
+              </div>
+            )}
           </div>
 
           <aside style={{ background: 'var(--t4-bg-alt)', padding: 48, position: 'sticky', top: 100, alignSelf: 'start' }} className="t4-hotel-aside">

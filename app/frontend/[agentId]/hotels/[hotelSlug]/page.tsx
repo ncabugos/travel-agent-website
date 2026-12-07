@@ -1,3 +1,5 @@
+import { JsonLd, hotelSchema } from '@/components/seo/JsonLd'
+import { getHotelPerks } from '@/lib/hotel-perks'
 import { getAgentProfile } from '@/lib/suppliers'
 import { getHotel, getHotels, type LuxuryHotel } from '@/lib/hotels'
 import Image from 'next/image'
@@ -43,6 +45,7 @@ export default async function EdenHotelDetailPage({ params }: PageProps) {
     getHotel(hotelSlug),
   ])
   if (!agent || !hotel) notFound()
+  const perks = await getHotelPerks(agent, hotel)
 
   let related: LuxuryHotel[] = []
   if (hotel.hotel_company) {
@@ -55,6 +58,7 @@ export default async function EdenHotelDetailPage({ params }: PageProps) {
 
   return (
     <main style={{ background: 'var(--cream)' }}>
+      <JsonLd data={hotelSchema(agent, 'frontend', hotel, perks)} />
       {/* Hero */}
       <section style={{ position: 'relative', height: '65vh', minHeight: 480, overflow: 'hidden' }}>
         {hotel.cover_image_url ? (
@@ -133,6 +137,28 @@ export default async function EdenHotelDetailPage({ params }: PageProps) {
                 <Fact label="Best for" value={hotel.experiences.slice(0, 3).join(' · ')} />
               )}
             </div>
+            {perks && (
+              <div style={{ paddingTop: 40, marginTop: 40, borderTop: '1px solid var(--divider)' }}>
+                <h3 style={{ fontFamily: serif, fontSize: 22, fontWeight: 400, color: 'var(--charcoal)', marginBottom: 10 }}>{perks.program.name} benefits</h3>
+                <p style={{ fontFamily: sans, fontSize: 15, lineHeight: 1.8, color: 'var(--warm-gray)', marginBottom: 24 }}>
+                  Included when you book {hotel.name} through {agent.agency_name}.
+                </p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 18 }}>
+                  {perks.benefits.map(b => (
+                    <li key={b.title}>
+                      <p style={{ fontFamily: serif, fontSize: 17, color: 'var(--charcoal)', margin: '0 0 4px' }}>{b.title}</p>
+                      <p style={{ fontFamily: sans, fontSize: 14, lineHeight: 1.7, color: 'var(--warm-gray)', margin: 0 }}>{b.description}</p>
+                    </li>
+                  ))}
+                </ul>
+                {perks.bookingNote && (
+                  <p style={{ fontFamily: sans, fontSize: 13, lineHeight: 1.7, color: 'var(--warm-gray)', fontStyle: 'italic', margin: '24px 0 0' }}>{perks.bookingNote}</p>
+                )}
+                <Link href={`${base}/resources/${perks.program.slug}`} style={{ display: 'inline-block', marginTop: 20, fontFamily: sans, fontSize: 13, color: 'var(--charcoal)', textDecoration: 'underline', textUnderlineOffset: 4 }}>
+                  More about {perks.program.name}
+                </Link>
+              </div>
+            )}
           </div>
 
           <aside style={{ background: '#FFFFFF', padding: 40, border: '1px solid var(--divider)', position: 'sticky', top: 100, alignSelf: 'start' }} className="eden-hotel-aside">

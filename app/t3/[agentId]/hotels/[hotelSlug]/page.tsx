@@ -1,3 +1,6 @@
+import { JsonLd, hotelSchema } from '@/components/seo/JsonLd'
+import { getHotelPerks } from '@/lib/hotel-perks'
+import { getAgentProfile } from '@/lib/suppliers'
 import { getHotel, getHotels, type LuxuryHotel } from '@/lib/hotels'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -34,8 +37,9 @@ export async function generateMetadata({ params }: PageProps) {
  */
 export default async function T3HotelDetailPage({ params }: PageProps) {
   const { agentId, hotelSlug } = await params
-  const hotel = await getHotel(hotelSlug)
-  if (!hotel) notFound()
+  const [hotel, agent] = await Promise.all([getHotel(hotelSlug), getAgentProfile(agentId)])
+  if (!hotel || !agent) notFound()
+  const perks = await getHotelPerks(agent, hotel)
 
   // Related: same brand, capped 3
   let related: LuxuryHotel[] = []
@@ -49,6 +53,7 @@ export default async function T3HotelDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={hotelSchema(agent, 't3', hotel, perks)} />
       {/* ── Hero ──────────────────────────────────────────────────────── */}
       <section
         style={{
@@ -190,6 +195,28 @@ export default async function T3HotelDetailPage({ params }: PageProps) {
                 <Fact label="Best for" value={hotel.experiences.slice(0, 3).join(' · ')} />
               )}
             </div>
+            {perks && (
+              <div style={{ paddingTop: 'var(--t3-gap)', marginTop: 'var(--t3-gap)', borderTop: '1px solid var(--t3-divider)' }}>
+                <h3 className="t3-headline-md" style={{ marginBottom: 12 }}>{perks.program.name} benefits</h3>
+                <p className="t3-body" style={{ color: 'var(--t3-text-muted)', marginBottom: 24 }}>
+                  Included when you book {hotel.name} through {agent.agency_name}.
+                </p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 18 }}>
+                  {perks.benefits.map(b => (
+                    <li key={b.title}>
+                      <p style={{ fontFamily: 'var(--t3-font-sans)', fontSize: 16, fontWeight: 500, color: 'var(--t3-text)', margin: '0 0 4px' }}>{b.title}</p>
+                      <p className="t3-body" style={{ fontSize: 14, color: 'var(--t3-text-muted)', margin: 0 }}>{b.description}</p>
+                    </li>
+                  ))}
+                </ul>
+                {perks.bookingNote && (
+                  <p className="t3-body" style={{ fontSize: 13, color: 'var(--t3-text-muted)', fontStyle: 'italic', margin: '24px 0 0' }}>{perks.bookingNote}</p>
+                )}
+                <Link href={`${base}/book-hotel/${perks.program.slug}`} style={{ display: 'inline-block', marginTop: 20, fontFamily: 'var(--t3-font-sans)', fontSize: 13, color: 'var(--t3-text)', textDecoration: 'underline', textUnderlineOffset: 4 }}>
+                  More about {perks.program.name}
+                </Link>
+              </div>
+            )}
           </div>
 
           {/* Sticky enquire sidebar */}
