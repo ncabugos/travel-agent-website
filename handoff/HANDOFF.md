@@ -76,7 +76,7 @@
 ### Priority 3: custom domain prep
 
 - [x] **RX-05 · Prep for custom domain (probably relaxury.travel)** (364f7c3)
-  - Done: middleware rewrite confirmed. `legacyRedirects` now covers every URL in her Squarespace sitemap (24 added, including old blog posts). Checklist: `handoff/relaxury-launch-checklist.md`. Redirects only run on her domain, so they are untested until `custom_domain` is set.
+  - Done: middleware rewrite confirmed. `legacyRedirects` now covers every URL in her Squarespace sitemap (23 added, including old blog posts). Checklist: `handoff/relaxury-launch-checklist.md`. Redirects only run on her domain, so they are untested until `custom_domain` is set.
   - Nick to Josie: "Your site will be on your own domain, not Elite Advisor Hub. The link you have now is just a preview. Is relaxury.travel the domain you'd like to use, and do you know where it's registered...?"
   - Task (code/docs only, no DNS or DB changes): confirm `middleware.ts` rewrite and `legacyRedirects` cover her old Squarespace URLs; write a short launch checklist in `handoff/` listing: add relaxury.travel + www to Vercel, change only A/CNAME web records (leave MX/SPF/DKIM, her email is on the domain), set `custom_domain`, remove noindex, confirm 301s. Do not set `custom_domain`.
   - Done when: checklist written; no production changes.
@@ -104,9 +104,9 @@
 
 ## 8. Definition of done
 
-- [x] `npx tsc --noEmit` and eslint on changed files pass. `npm run build` compiles and generates all pages, then exits on the Next.js 16.4.3 security advisory check (known, see `sites/relaxury/NOTES.md`).
+- [x] `npx tsc --noEmit`, eslint on changed files and `npm run build` pass. (The first build run stopped on the Next.js 16.4.3 security advisory notice; the retry passed. Upgrade is a separate open item in `sites/relaxury/NOTES.md`.)
 - [ ] Preview deploy for the branch (needs push). Her URL above is production and changes only after merge.
-- [x] Home checked at 375, 768, 1280 (about/contact not touched).
+- [x] Home checked at 375, 768, 1280. About, Contact, Plan a trip and Hotels pick up the warmer cream: checked at 1280 and 375, no page overflow.
 - [x] t2-demo HTML identical before and after apart from a per-request id; no `rlx-` markup on t2-demo.
 - [x] `/destinations` still 404 on her site.
 - [x] Placeholder content clearly marked and hidden on the live domain.
