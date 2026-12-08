@@ -248,6 +248,32 @@ export const RELAXURY = {
     '/group-services': '/',
     '/photo-gallery': '/',
     '/get-started': '/contact',
+    // Added 2026-12-08 from her Squarespace sitemap.
+    '/home': '/',
+    '/home-1': '/',
+    '/our-services': '/',
+    '/our-services-1': '/',
+    '/our-services-2': '/',
+    '/reviews': '/about',
+    '/take-action': '/contact',
+    // Old blog posts. Her journal is hidden until she publishes, so they go home.
+    '/news': '/',
+    '/news/2018/12/4/how-to-make-the-best-out-of-your-trip-to-vancouver-amp-whistler-canada': '/',
+    '/news/2018/12/4/booking-flights-and-air-canada-dreamliner-experience': '/',
+    '/news/2018/12/4/exploring-napa-and-sonoma-the-duvine-way': '/',
+    '/our-services-blog': '/',
+    '/our-services-blog/2018/12/10/corporate-travel': '/',
+    '/our-services-blog/2018/12/13/wedding-clients': '/',
+    '/our-services-blog/2018/12/13/golf-clients': '/',
+    '/our-services-blog/2018/12/13/group-clients': '/',
+    '/our-services-blog-2': '/',
+    '/our-services-blog-2/2019/1/11/ypo': '/',
+    '/our-services-blog-2/2018/12/10/leisure-travel': '/',
+    // Unused Squarespace template pages still in her sitemap.
+    '/home-alt-bedford': '/',
+    '/what-we-do-bedford': '/',
+    '/contact-bedford': '/contact',
+    '/projects-bedford': '/',
   } as Record<string, string>,
 } as const
 
