@@ -2,6 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { MarketingNav } from '@/components/marketing/MarketingNav'
 import { MarketingFooter } from '@/components/marketing/MarketingFooter'
+import { CatalogFlow } from '@/components/marketing/CatalogFlow'
+import { MarketingAudiences } from '@/components/marketing/MarketingAudiences'
 import { MarketingNetworkBar } from '@/components/marketing/MarketingNetworkBar'
 import { PlatformSpecList } from '@/components/marketing/PlatformSpecList'
 import { MarketingSupplierPrograms } from '@/components/marketing/MarketingSupplierPrograms'
@@ -16,8 +18,9 @@ import { MarketingStickyCTA } from '@/components/marketing/MarketingStickyCTA'
 import { Reveal } from '@/components/marketing/Reveal'
 import {
   BODY_FONT, BODY_STYLE, CHARCOAL, DISPLAY_FONT, DIVIDER, H2_STYLE, LABEL_STYLE, NEAR_BLACK,
-  PRIMARY_CTA_LABEL, PRIMARY_CTA_STYLE, SECONDARY_CTA_STYLE, WARM_GRAY,
+  PRIMARY_CTA_STYLE, SECONDARY_CTA_STYLE, WARM_GRAY,
 } from '@/components/marketing/tokens'
+import { DEMOS } from '@/components/marketing/demo-sites'
 
 export const metadata = {
   title: 'Elite Advisor Hub — Websites for Luxury Travel Advisors',
@@ -27,97 +30,12 @@ export const metadata = {
 
 /*
  * Page order: relevance, mechanism, proof, action. One primary button per
- * screen, always "Request a consultation". Secondary links are text-weight.
+ * screen. The hero pairs "Get a demo" (filled) with "Get started for free"
+ * (outlined); further down the house CTA is "Request a consultation".
  *
- *   Hero → Networks → Platform (spec list) → Catalog → Work → Editorial
+ *   Hero → Audiences (advisors / agencies) → Networks → Catalog flow → Platform (spec list) → Catalog → Work → Editorial
  *   → How it works → Studio band → Questions → Insights → Closing
  */
-
-interface Demo {
-  slug: string
-  name: string
-  kind: 'In production' | 'Live' | 'Template' | 'Custom build' | 'Agency'
-  line: string
-  href: string
-  thumbnail: string
-  external?: boolean
-}
-
-const DEMOS: Demo[] = [
-  {
-    slug: 'eden',
-    name: 'Eden For Your World',
-    kind: 'In production',
-    line: 'A Virtuoso advisor site on the platform since April 2026.',
-    href: 'https://www.edenforyourworld.com',
-    thumbnail: '/demos/eden.png',
-    external: true,
-  },
-  {
-    slug: 'wine-and-wellness-travel',
-    name: 'Wine & Wellness Travel',
-    kind: 'Live',
-    line: 'Wine country, wellness retreats, villas, and river cruises with VIP hotel benefits.',
-    href: 'https://wineandwellnesstravel.com',
-    thumbnail: '/demos/wine_and_wellness-v2.jpg',
-    external: true,
-  },
-  {
-    slug: 'vista',
-    name: 'Vista',
-    kind: 'Template',
-    line: 'Cinematic widescreen, serif typography, antique gold accents.',
-    href: '/t2/t2-demo',
-    thumbnail: '/demos/demo-homepage-thumbs-web-optimized/demo-luxuryTravel-homepage-thumbs-1.webp',
-  },
-  {
-    slug: 'meridian',
-    name: 'Meridian',
-    kind: 'Template',
-    line: 'Editorial sans-serif, warm ivory, bronze italics, generous whitespace.',
-    href: '/t3/t3-demo',
-    thumbnail: '/demos/demo-homepage-thumbs-web-optimized/demo-meridian-homepage-thumbs-3.webp',
-  },
-  {
-    slug: 'casa-solis',
-    name: 'Casa Solis',
-    kind: 'Custom build',
-    line: 'Warm ivory and burnt ochre for a boutique Italian specialist.',
-    href: '/t4/casa-solis',
-    thumbnail: '/demos/demo-homepage-thumbs-web-optimized/demo-casaSolis-homepage-thumbs-2.webp',
-  },
-  {
-    slug: 'coast-and-compass',
-    name: 'Coast & Compass Travel',
-    kind: 'Template',
-    line: 'Small-ship voyages and coastal escapes with a slideshow hero.',
-    href: '/t2/coast-compass-demo',
-    thumbnail: '/demos/demo-homepage-thumbs-web-optimized/demo-CoastCompass-homepage-thumbs-4.webp',
-  },
-  {
-    slug: 'ytc',
-    name: 'Your Travel Center',
-    kind: 'Agency',
-    line: 'A Spokane agency on the Vista template with its own identity.',
-    href: '/t2/ytc-demo',
-    thumbnail: '/demos/ytc.png',
-  },
-  {
-    slug: 'lido-collective',
-    name: 'The Lido Collective',
-    kind: 'Agency',
-    line: 'An invitation-only collective with an advisor directory and a searchable cruise catalog.',
-    href: '/t2/lido-collective',
-    thumbnail: '/media/cruises/orient-express-sailing-yacht/Orient-Express-Sailing-Yachts-Corinthian-Exterior-Wind-Luxigon.jpg',
-  },
-]
-
-const HERO_PROOF = [
-  { value: '1,805', label: 'luxury hotels' },
-  { value: '103', label: 'countries' },
-  { value: '28', label: 'cruise lines' },
-  { value: 'Days', label: 'to a live site' },
-]
 
 export default function EliteAdvisorHubHomePage() {
   return (
@@ -159,30 +77,19 @@ export default function EliteAdvisorHubHomePage() {
               A custom-branded site on your own domain, with 24 preferred-partner hotel programs, 28 cruise lines, and a journal that publishes every week. Built for you. Live within days.
             </p>
             <div className="eah-hero-actions" style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-              <Link href="/schedule-consultation" className="eah-cta-primary" style={PRIMARY_CTA_STYLE}>
-                {PRIMARY_CTA_LABEL}
+              <Link href="/demo" className="eah-cta-primary" style={PRIMARY_CTA_STYLE}>
+                Get a demo
               </Link>
-              <a href="#platform" className="eah-cta-secondary" style={{ ...SECONDARY_CTA_STYLE, color: '#fff' }}>
-                See the platform
-              </a>
+              <Link href="/get-started" className="eah-cta-secondary" style={{ ...SECONDARY_CTA_STYLE, color: '#fff' }}>
+                Get started for free
+              </Link>
             </div>
-
-            <ul className="eah-hero-proof" role="list" style={{
-              listStyle: 'none', margin: '72px 0 0', padding: '24px 0 0',
-              borderTop: '1px solid rgba(255,255,255,0.2)',
-              display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '24px',
-            }}>
-              {HERO_PROOF.map((p) => (
-                <li key={p.label}>
-                  <div style={{ fontFamily: DISPLAY_FONT, fontSize: '30px', fontWeight: 300, letterSpacing: '-0.02em', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>{p.value}</div>
-                  <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.68)', marginTop: '8px' }}>{p.label}</div>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
+        <MarketingAudiences />
         <MarketingNetworkBar />
+        <CatalogFlow />
         <PlatformSpecList />
         <MarketingSupplierPrograms />
 
@@ -254,7 +161,6 @@ export default function EliteAdvisorHubHomePage() {
           .eah-hero { padding-top: 120px !important; padding-bottom: 40px !important; }
           .eah-hero-actions { flex-direction: column; align-items: stretch !important; }
           .eah-hero-actions a { width: 100%; }
-          .eah-hero-proof { grid-template-columns: repeat(2, 1fr) !important; margin-top: 48px !important; }
         }
       `}</style>
     </div>
