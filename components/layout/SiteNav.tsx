@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { EDEN } from '@/lib/media-library'
+import { EDEN, EDEN_WHITE_LOGO as WHITE_LOGO } from '@/sites/eden/content'
 
 interface SiteNavProps {
   agentId: string
@@ -28,8 +28,6 @@ const MOBILE_NAV = [
   { label: 'Resources', path: '/resources' },
   { label: 'Contact',   path: '/contact' },
 ]
-
-const WHITE_LOGO = '/assets/eden/logos/eden-new-white-header-350-reduced.png'
 
 export function SiteNav({ agentId, agencyName, base: baseProp }: SiteNavProps) {
   const [scrolled,   setScrolled]  = useState(false)

@@ -1,6 +1,6 @@
 # One folder per client website
 
-Goal: every individual client website lives in its own folder, separate from the Elite Advisor Hub platform code. Asked for 2026-12-07. Status: Relaxury and Wine & Wellness moved (steps 1 and 2). Eden not started.
+Goal: every individual client website lives in its own folder, separate from the Elite Advisor Hub platform code. Asked for 2026-12-07. Status: all three moved. Eden is content only; its images and the shared template stay put.
 
 ## Where things are today
 
@@ -51,14 +51,31 @@ One PR per site, each with no visible change.
 - [x] Move `wwt2/`, `wwt2.css`, `wwt-home-v2.tsx` into `sites/wine-and-wellness/`
 - [x] `wwt/` and `wwt-home.tsx` (the first version) are not imported anywhere. Moved to `sites/wine-and-wellness/v1-unused/` pending a decision to delete.
 - [x] Leave shared photos in `public/media/` where other sites or the catalogue use them (all of its images are shared)
-- [ ] Verify on the live domain after deploy
+- [x] Verify on the live domain after deploy (home, about, contact, hotels and journal load)
 
-### 3. Eden
-- [ ] Needs the "never touch Eden" rule lifted for this move only
-- [ ] Decide first: is `frontend` Eden's site, or a template other advisors get? A second account is on it today.
-- [ ] Move Eden components and hardcoded copy into `sites/eden/`
-- [ ] Before moving any image: find every database row that stores an `/assets/eden/` or `/media/eden/` URL (posts, media library, account row) and update them in the same release, or keep redirects from the old paths
-- [ ] Verify on the live domain after deploy
+### 3. Eden (code only, done 2026-12-07)
+
+What the mapping found:
+- `frontend` is not Eden's private site. It is the platform's default starter template: the Stripe webhook puts every new Single Agent signup on it, onboarding offers it, and the `demo-agent` demo runs on it. The template stays where it is.
+- Eden's own content is hardcoded inside that template: the whole About page (team of seven, story), home page slides and testimonials, logos in the nav, Instagram and YouTube handles, fallback email, SEO text.
+- Because of that, every other account on `frontend` shows Eden's content. Confirmed on the one other account today ("My Agency", starter, no domain): its About page shows John and Kasra. This is a separate finding, not fixed by this move.
+
+Scope: move Eden-only content and page bodies into `sites/eden/`. No image moves. No database writes. No visible change on any site, including the leak above.
+
+- [x] Operator lifts the "never touch Eden" rule for this move
+- [x] Left `lib/seo.ts`, `components/seo/JsonLd.tsx` and `app/frontend/[agentId]/hotels/[hotelSlug]/page.tsx` out of this PR
+- [x] `sites/eden/content.ts`: one `isEden(agent)` helper (replaces 4 hardcoded id checks; reuse `EDEN_AGENT_ID`), team list, about copy, home slides, testimonials, social handles, fallback email, SEO strings, and the `EDEN` image constants from `lib/media-library.ts`
+- [x] `sites/eden/pages/about.tsx`: the About page body. The route file keeps rendering it for every `frontend` account, as it does today
+- [x] Template components (`components/home/*`, `components/layout/*`, `HotelDirectoryEden`) stay in place and read their Eden defaults from `sites/eden/content.ts`
+- [x] Every `/assets/eden/` and `/media/eden/` string stays byte-identical
+- [x] `sites/eden/NOTES.md` and a row in `sites/README.md`
+- [x] Verify: tsc, build, then compare visible text and image lists before and after on three sites: Eden (Host header), the "My Agency" account, and `demo-agent`. They must match exactly
+- [ ] Check edenforyourworld.com after deploy
+
+Follow-ups, not in this PR:
+- Other `frontend` accounts show Eden's team, logo and testimonials. Needs a neutral default before the next Single Agent signup lands on this template.
+- Eden is keyed by account id, not `bespoke_layout`. Switching needs a production write and changes onboarding behaviour.
+- Eden's images stay at `public/assets/eden/` and `public/media/eden/`.
 
 ## Risks
 - Image URLs saved in the database break if files move and rows are not updated. Highest for Eden.
@@ -66,4 +83,7 @@ One PR per site, each with no visible change.
 - Lido and YTC are platform demos, not client sites. They stay with the platform.
 
 ## Review
-(to fill in after each step)
+- Relaxury (PR 32): moved, live preview checked.
+- Wine & Wellness (PR 33): moved, live domain checked. Scroll animations below the first screen not checked.
+- Eden: content and About page moved to `sites/eden/`. The shared `frontend` template stays with the platform. Text, images, links and meta tags compared before and after on six pages (home, about, press, journal, resources, contact) for Eden, the other `frontend` account and `demo-agent`: no differences. One hotel program page compared against the live site: same. Not compared: journal post pages and hotel detail pages, which this change does not touch.
+- Found along the way: other `frontend` accounts show Eden's content. Open item in `sites/eden/NOTES.md`.

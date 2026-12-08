@@ -2,39 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { useSwipe } from '@/hooks/useSwipe'
-
-interface Testimonial {
-  quote: string
-  author: string
-  location?: string
-}
-
-const TESTIMONIALS: Testimonial[] = [
-  {
-    quote:
-      "These are the guys that people are talking about. They have been there, and done that, and they have made lifelong connections on their way. They can accommodate all of your party's needs and wants. They have personally handled many family and large group travels we have participated in and have been nothing short of blown away at all of the adventures they have arranged for us over the years. Thanks Eden!",
-    author: 'Heather Rudy',
-    location: 'Long Beach, CA',
-  },
-  {
-    quote:
-      'Eden For Your World planned a flawless trip for our family to Italy — every detail was considered, and every property was exceptional. They have an unparalleled network and the expertise to match. We will never book travel any other way.',
-    author: 'David & Sarah Whitmore',
-    location: 'Newport Beach, CA',
-  },
-  {
-    quote:
-      "Working with Eden is genuinely transformative. Our Maldives journey exceeded every expectation — the suite upgrade, the spa credits, the private dinner on the sandbank. None of that happens without a trusted advisor who knows exactly where to call.",
-    author: 'Marcus Chen',
-    location: 'San Francisco, CA',
-  },
-  {
-    quote:
-      "I've used luxury travel agencies my entire adult life, and Eden stands alone. Their Virtuoso connections are second to none. The moment we arrived at every property we were treated as VIPs — not just guests. That is the Eden difference.",
-    author: 'Catherine Marlowe',
-    location: 'Los Angeles, CA',
-  },
-]
+import { EDEN_TESTIMONIALS as TESTIMONIALS } from '@/sites/eden/content'
 
 export function TestimonialsCarousel() {
   const [current, setCurrent] = useState(0)

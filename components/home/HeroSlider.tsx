@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { EDEN } from '@/lib/media-library'
+import { EDEN } from '@/sites/eden/content'
 import { useSwipe } from '@/hooks/useSwipe'
 
 export interface HeroSlide {

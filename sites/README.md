@@ -6,8 +6,9 @@ One folder per client website. Everything outside `sites/` and `public/sites/` i
 | --- | --- | --- | --- | --- |
 | `relaxury/` | Relaxury Travel by Josie (Josie Schiavone) | not launched | `e0beccda-862c-413d-a988-757344261ea7` | t2, `bespoke_layout = relaxury` |
 | `wine-and-wellness/` | Wine & Wellness Travel | wineandwellnesstravel.com | `14385e4b-7dbe-4642-88b8-1a1a0279f5d2` | t2, `bespoke_layout = wwt` |
+| `eden/` | Eden For Your World (John Oberacker) | edenforyourworld.com | `2e18df43-171a-4565-b840-aade259cab69` | `frontend` (shared template; folder holds content only) |
 
-Still to move here (see `tasks/site-folders.md`): Eden For Your World.
+Eden's images stay at `public/assets/eden/` and `public/media/eden/`. See `eden/NOTES.md`.
 
 ## What a site folder holds
 

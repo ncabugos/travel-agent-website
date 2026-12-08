@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { EDEN } from '@/lib/media-library'
+import { EDEN } from '@/sites/eden/content'
 
 interface TeamIntroBandProps {
   agentId: string

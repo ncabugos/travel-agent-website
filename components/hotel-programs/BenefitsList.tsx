@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import type { HotelProgramBenefit } from '@/lib/hotel-programs'
-import { EDEN } from '@/lib/media-library'
+import { EDEN } from '@/sites/eden/content'
 
 interface BenefitsListProps {
   benefits: HotelProgramBenefit[]

@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { getAgentProfile } from '@/lib/suppliers'
 import { notFound } from 'next/navigation'
+import { isEden, EDEN_SEO } from '@/sites/eden/content'
 
 interface PageProps {
   params: Promise<{ agentId: string }>
@@ -12,16 +13,16 @@ export async function generateMetadata({ params }: PageProps) {
   const agent = await getAgentProfile(agentId)
   if (!agent) return { title: 'Press' }
   const { buildMetadata } = await import('@/lib/seo')
-  const isEden = agent.id === '2e18df43-171a-4565-b840-aade259cab69'
+  const eden = isEden(agent)
   return buildMetadata({
     agent,
     title: 'Press & Awards',
-    description: isEden
-      ? 'Recognition for Eden For Your World — Condé Nast Traveler Top Travel Specialist 2025 & 2026, Virtuoso Most Innovative Advisor, and editorial press.'
+    description: eden
+      ? EDEN_SEO.media.description
       : `Press, awards and editorial features for ${agent.agency_name}.`,
     path: 'media',
-    ogDescription: isEden
-      ? "Featured in Condé Nast Traveler, Virtuoso Life and the industry's leading luxury travel publications."
+    ogDescription: eden
+      ? EDEN_SEO.media.ogDescription
       : undefined,
   })
 }
