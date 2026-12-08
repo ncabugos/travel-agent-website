@@ -35,7 +35,7 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
               alt={c.images.heroAlt}
               fill
               priority
-              sizes="(max-width: 720px) 100vw, 55vw"
+              sizes="(max-width: 720px) 100vw, 65vw"
               style={{ objectPosition: c.images.heroPosition }}
             />
           </div>
@@ -75,7 +75,7 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
 
       {/* Travel styles */}
       <section className="rlx-section rlx-cream">
-        <div className="rlx-shell rlx-split">
+        <div className="rlx-shell rlx-split rlx-split-media">
           <div>
             <h2 className="rlx-h2">Travel styles</h2>
             <hr className="rlx-rule" />
@@ -86,7 +86,7 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
             </ul>
           </div>
           <div className="rlx-img">
-            <Image src={c.images.styles} alt={c.images.stylesAlt} fill sizes="(max-width: 720px) 100vw, 45vw" />
+            <Image src={c.images.styles} alt={c.images.stylesAlt} fill sizes="(max-width: 720px) 100vw, 60vw" />
           </div>
         </div>
       </section>
@@ -108,6 +108,11 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
           </div>
         </div>
       </section>
+
+      {/* Photo band */}
+      <div className="rlx-img rlx-band">
+        <Image src={c.images.band} alt={c.images.bandAlt} fill sizes="100vw" />
+      </div>
 
       {/* Services */}
       <section className="rlx-section rlx-mist">

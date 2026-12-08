@@ -69,6 +69,9 @@ export const RELAXURY = {
     stylesAlt: 'Hotel pool above the Sicilian coast',
     about: '/media/hero images/four-seasons-CapFerrat_garden-hero.jpg',
     aboutAlt: 'Hotel garden on the French Riviera',
+    /** Full-width photo band between home sections. Supplier photography. */
+    band: '/media/hero images/four-seasons-CapFerrat-pool-hero.jpg',
+    bandAlt: 'Seaside pool on the French Riviera',
     contact: '/media/hero images/four-seasons-taormina-suite-hero.jpg',
     contactAlt: 'Suite terrace with a view of Taormina',
     /** Portrait of Josie on the home page. Null falls back to agents.avatar_url. */

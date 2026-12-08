@@ -245,15 +245,15 @@
 .rlx-hero { background: var(--rlx-cream); }
 .rlx-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  min-height: min(720px, calc(100vh - var(--rlx-nav-h)));
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  min-height: min(880px, calc(100vh - var(--rlx-nav-h)));
 }
 .rlx-hero-copy {
   display: flex; flex-direction: column; justify-content: center;
   padding: clamp(3rem, 6vw, 6rem) clamp(1.25rem, 5vw, 5rem);
 }
 .rlx-hero-copy .rlx-lead { margin-top: 1.5rem; }
-.rlx-hero-img { min-height: 340px; }
+.rlx-hero-img { min-height: 420px; }
 
 /* ── Affiliation strip ──────────────────────────────────────────────────── */
 .rlx-affil {
@@ -280,6 +280,12 @@
 .rlx-split-narrow { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; }
 .rlx-split .rlx-img { aspect-ratio: 4 / 5; }
 .rlx-split .rlx-img.wide { aspect-ratio: 4 / 3; }
+/* Text beside a larger photo. The photo runs to the shell edge. */
+.rlx-split-media { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.rlx-split-media .rlx-img { aspect-ratio: 1 / 1; }
+
+/* ── Full-width photo band ──────────────────────────────────────────────── */
+.rlx-band { height: clamp(320px, 62vh, 680px); }
 
 /* ── Lists ──────────────────────────────────────────────────────────────── */
 .rlx-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rlx-line); }
@@ -442,9 +448,11 @@
 }
 @media (max-width: 720px) {
   .rlx-hero-grid { grid-template-columns: 1fr; min-height: 0; }
-  .rlx-hero-img { order: -1; aspect-ratio: 4 / 3; min-height: 0; }
-  .rlx-split, .rlx-split-narrow { grid-template-columns: 1fr; }
+  .rlx-hero-img { order: -1; aspect-ratio: 4 / 5; min-height: 0; }
+  .rlx-split, .rlx-split-narrow, .rlx-split-media { grid-template-columns: 1fr; }
   .rlx-split .rlx-img { aspect-ratio: 4 / 3; }
+  .rlx-split-media .rlx-img { aspect-ratio: 4 / 5; }
+  .rlx-band { height: 56vw; min-height: 240px; }
   .rlx-grid-5, .rlx-grid-3 { grid-template-columns: 1fr; }
   .rlx-programs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rlx-press li { grid-template-columns: 1fr; gap: 0.3rem; }
