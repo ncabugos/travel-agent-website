@@ -7,19 +7,23 @@
       journal, legal) to the same palette.
    2. `rlx-*` classes style her own nav, footer, home, about and contact.
 
-   Palette: white and warm cream grounds, pale mist tint, one deep ink for all
-   text and buttons, soft clay for hairline details only (never text).
-   Contrast: ink 11.3:1 on white, 10.4 on cream, 9.4 on mist. Muted ink 6.2,
-   5.7, 5.1. All pass WCAG AA.
+   Palette: white and warm cream grounds, a warm sand band, pale mist tint, one
+   deep ink for body text and buttons, a bronze accent for rules, step numbers,
+   link underlines and hover, soft clay for hairline details only (never text).
+   Contrast: ink 11.3:1 on white, 9.9 on cream, 9.2 on sand, 9.4 on mist.
+   Muted ink 6.2, 5.4, 5.0, 5.1. Bronze 5.8, 5.1, 4.7, 4.9, and white on
+   bronze 5.8. All pass WCAG AA.
    ============================================================================= */
 
 .rlx-page {
   --rlx-white:  #FFFFFF;
-  --rlx-cream:  #FAF5F0;
+  --rlx-cream:  #F7EFE6;
+  --rlx-sand:   #F1E6DA;
   --rlx-mist:   #E4ECEE;
   --rlx-ink:    #1F3F47;
   --rlx-muted:  #4F656C;
   --rlx-clay:   #C8A68F;
+  --rlx-accent: #8A5A3B;
   --rlx-line:   #D9E2E4;
 
   --rlx-serif: var(--font-cormorant, 'Cormorant Garamond'), 'Cormorant Garamond', Georgia, serif;
@@ -68,6 +72,7 @@
 }
 .rlx-section { padding-top: var(--rlx-section); padding-bottom: var(--rlx-section); }
 .rlx-cream { background: var(--rlx-cream); }
+.rlx-sand  { background: var(--rlx-sand); }
 .rlx-mist  { background: var(--rlx-mist); }
 
 .rlx-h1, .rlx-h2, .rlx-h3 {
@@ -99,7 +104,7 @@
 }
 .rlx-body + .rlx-body { margin-top: 1.15em; }
 
-.rlx-rule { width: 48px; height: 1px; background: var(--rlx-clay); border: 0; margin: 1.5rem 0; }
+.rlx-rule { width: 56px; height: 2px; background: var(--rlx-accent); border: 0; margin: 1.5rem 0; }
 
 .rlx-btn {
   display: inline-flex;
@@ -119,9 +124,9 @@
   transition: background 200ms ease, color 200ms ease;
   cursor: pointer;
 }
-.rlx-btn:hover { background: #2C5560; border-color: #2C5560; }
+.rlx-btn:hover { background: var(--rlx-accent); border-color: var(--rlx-accent); }
 .rlx-btn-outline { background: transparent; color: var(--rlx-ink); }
-.rlx-btn-outline:hover { background: var(--rlx-ink); color: #FFFFFF; }
+.rlx-btn-outline:hover { background: var(--rlx-accent); border-color: var(--rlx-accent); color: #FFFFFF; }
 .rlx-btn:focus-visible, .rlx-link:focus-visible, .rlx-nav a:focus-visible, .rlx-footer a:focus-visible {
   outline: 2px solid var(--rlx-ink);
   outline-offset: 3px;
@@ -131,11 +136,11 @@
 .rlx-link {
   color: var(--rlx-ink);
   text-decoration: underline;
-  text-decoration-color: var(--rlx-clay);
+  text-decoration-color: var(--rlx-accent);
   text-underline-offset: 5px;
   text-decoration-thickness: 1px;
 }
-.rlx-link:hover { text-decoration-color: var(--rlx-ink); }
+.rlx-link:hover { color: var(--rlx-accent); }
 
 .rlx-img { position: relative; overflow: hidden; background: var(--rlx-mist); }
 .rlx-img img { object-fit: cover; }
@@ -189,7 +194,7 @@
   color: var(--rlx-ink);
   text-decoration: none;
 }
-.rlx-nav-links a:not(.rlx-btn):hover { color: var(--rlx-muted); }
+.rlx-nav-links a:not(.rlx-btn):hover { color: var(--rlx-accent); }
 .rlx-nav-links .rlx-btn { min-height: 42px; padding: 0 1.4rem; }
 .rlx-burger {
   display: none;
@@ -294,10 +299,10 @@
 .rlx-grid { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
 .rlx-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .rlx-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.rlx-item { border-top: 1px solid var(--rlx-clay); padding-top: 1.25rem; }
+.rlx-item { border-top: 2px solid var(--rlx-accent); padding-top: 1.25rem; }
 .rlx-item p { margin: 0.6rem 0 0; font-size: 0.94rem; line-height: 1.7; color: var(--rlx-muted); }
 .rlx-step-num {
-  font-family: var(--rlx-serif); font-size: 1.1rem; color: var(--rlx-muted); display: block; margin-bottom: 0.5rem;
+  font-family: var(--rlx-serif); font-size: 1.6rem; line-height: 1; color: var(--rlx-accent); display: block; margin-bottom: 0.6rem;
 }
 .rlx-fee {
   margin: clamp(2rem, 4vw, 3rem) 0 0;
@@ -336,7 +341,7 @@
   display: block; padding: 0; margin-bottom: 0.5rem;
   font-size: 0.95rem; font-weight: 500; line-height: 1.45; color: var(--rlx-ink);
 }
-.rlx-req { color: var(--rlx-clay); }
+.rlx-req { color: var(--rlx-accent); }
 .rlx-hint { margin: 0 0 0.6rem; font-size: 0.88rem; line-height: 1.55; color: var(--rlx-muted); }
 .rlx-field input:not([type="checkbox"]):not([type="radio"]), .rlx-field select, .rlx-field textarea {
   width: 100%; min-height: 48px; padding: 0.7rem 0.9rem;
@@ -414,7 +419,7 @@
 .rlx-footer ul { list-style: none; margin: 0; padding: 0; }
 .rlx-footer li { margin-bottom: 0.15rem; }
 .rlx-footer li a, .rlx-footer li span { display: inline-flex; align-items: center; min-height: 36px; font-size: 0.95rem; color: var(--rlx-ink); text-decoration: none; overflow-wrap: anywhere; }
-.rlx-footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rlx-footer li a:hover { color: var(--rlx-accent); text-decoration: underline; text-underline-offset: 4px; }
 .rlx-footer .rlx-brand { font-size: 1.6rem; }
 .rlx-footer .rlx-brand img { height: 48px; }
 .rlx-footer-about p { margin: 1rem 0 0; font-size: 0.95rem; line-height: 1.7; color: var(--rlx-muted); max-width: 26em; }

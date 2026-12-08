@@ -173,7 +173,7 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
       <RelaxuryPress />
 
       {/* Closing */}
-      <section className="rlx-section rlx-mist rlx-cta">
+      <section className="rlx-section rlx-sand rlx-cta">
         <div className="rlx-shell">
           <h2 className="rlx-h2">Start planning your trip</h2>
           <p className="rlx-lead">Share a few details and Josie will be in touch.</p>
