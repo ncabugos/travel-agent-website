@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { buildMarketingMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { MarketingNav } from '@/components/marketing/MarketingNav'
 import { MarketingFooter } from '@/components/marketing/MarketingFooter'
@@ -12,12 +13,12 @@ import {
   SECONDARY_CTA_STYLE, WARM_GRAY_DARK,
 } from '@/components/marketing/tokens'
 
-export const metadata = {
+export const metadata = buildMarketingMetadata({
   title: 'For Agencies — Elite Advisor Hub',
   description:
     'Websites for boutique and multi-advisor travel agencies: every advisor under one brand, an advisor directory, per-advisor lead routing, a supplier catalog kept current, and one bill.',
-  alternates: { canonical: '/for-agencies' },
-}
+  path: 'for-agencies',
+})
 
 /* Each answer maps to a feature on the Boutique Agency or Agency card in lib/pricing.ts. */
 const PROBLEMS = [

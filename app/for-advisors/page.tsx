@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { buildMarketingMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { MarketingNav } from '@/components/marketing/MarketingNav'
 import { MarketingFooter } from '@/components/marketing/MarketingFooter'
@@ -12,12 +13,12 @@ import {
   SECONDARY_CTA_STYLE, WARM_GRAY, WARM_GRAY_DARK,
 } from '@/components/marketing/tokens'
 
-export const metadata = {
+export const metadata = buildMarketingMetadata({
   title: 'For Advisors — Elite Advisor Hub',
   description:
     'A custom-branded website for the independent travel advisor: your own domain, preferred-partner hotel programs kept current, a journal, and a private lead inbox. Live within days.',
-  alternates: { canonical: '/for-advisors' },
-}
+  path: 'for-advisors',
+})
 
 /* Mirrors the Single Agent features in lib/pricing.ts, with a line on each. */
 const FEATURES = [

@@ -231,7 +231,7 @@ export function buildMarketingMetadata({
       title,
       description,
       url: canonical,
-      siteName: 'EliteAdvisorHub',
+      siteName: 'Elite Advisor Hub',
       type: 'website',
       locale: 'en_US',
       ...(image ? { images: [{ url: image, alt: imageAlt ?? title }] } : {}),

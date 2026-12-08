@@ -51,7 +51,6 @@ export const metadata: Metadata = {
     title: "Elite Advisor Hub — Websites for Elite Travel Advisors",
     description:
       "Stunning branded websites, curated editorial content, and supplier integrations for luxury travel advisors — with zero tech burden.",
-    url: SITE_URL,
     locale: "en_US",
   },
   twitter: {

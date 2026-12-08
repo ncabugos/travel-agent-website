@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { buildMarketingMetadata } from '@/lib/seo'
 import { MarketingNav } from '@/components/marketing/MarketingNav'
 import { MarketingFooter } from '@/components/marketing/MarketingFooter'
 import { InsightsCard } from '@/components/marketing/InsightsCard'
@@ -9,9 +10,12 @@ import { getPublishedPosts, getFeaturedPost, getCategories } from '@/lib/marketi
 import { BODY_FONT, BODY_STYLE, CHARCOAL, DISPLAY_FONT, DIVIDER, LABEL_STYLE, WARM_GRAY } from '@/components/marketing/tokens'
 
 export const metadata = {
-  title: 'Insights — Elite Advisor Hub',
-  description:
-    'On luxury-travel advising, advisor websites, and building a practice that earns the top 1%. Written by a working advisor and the founder of Elite Advisor Hub.',
+  ...buildMarketingMetadata({
+    title: 'Insights — Elite Advisor Hub',
+    description:
+      'On luxury-travel advising, advisor websites, and building a practice that earns the top 1%. Written by a working advisor and the founder of Elite Advisor Hub.',
+    path: 'insights',
+  }),
   alternates: { canonical: '/insights', types: { 'application/rss+xml': '/insights/rss.xml' } },
 }
 

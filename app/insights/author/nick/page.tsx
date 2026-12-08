@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { buildMarketingMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import { MarketingNav } from '@/components/marketing/MarketingNav'
 import { MarketingFooter } from '@/components/marketing/MarketingFooter'
@@ -10,12 +11,12 @@ import { BODY_FONT, BODY_STYLE, CHARCOAL, DISPLAY_FONT, LABEL_STYLE, WARM_GRAY }
 
 const LINKEDIN = process.env.NEXT_PUBLIC_FOUNDER_LINKEDIN
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMarketingMetadata({
   title: 'Nick Cabugos — Founder, Elite Advisor Hub',
   description:
     'Nick Cabugos is the founder of Elite Advisor Hub and a working luxury travel advisor. He writes Insights on advisor websites, SEO and AI search, and building a top-tier practice.',
-  alternates: { canonical: '/insights/author/nick' },
-}
+  path: 'insights/author/nick',
+})
 
 export const revalidate = 3600
 
