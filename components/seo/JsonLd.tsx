@@ -7,7 +7,11 @@
  */
 
 import type { AgentProfile } from '@/lib/suppliers'
-import { canonicalOrigin, canonicalUrl, getSeoFacts } from '@/lib/seo'
+import { canonicalOrigin, canonicalUrl, getSeoFacts, templateCanonicalUrl } from '@/lib/seo'
+import type { TemplateKey } from '@/lib/tenant-paths'
+import type { LuxuryHotel } from '@/lib/hotels'
+import type { HotelPerks } from '@/lib/hotel-perks'
+import type { CruiseItinerary } from '@/lib/cruise-itineraries'
 
 export function JsonLd({ data }: { data: object | object[] }) {
   const json = Array.isArray(data) ? { '@context': 'https://schema.org', '@graph': data } : data
@@ -289,4 +293,109 @@ export function itemListSchema(
       return item
     }),
   }
+}
+
+/* ── Hotel and cruise detail pages ──────────────────────────────────────── */
+
+function absoluteImage(agent: AgentProfile, src: string | null | undefined): string | undefined {
+  if (!src) return undefined
+  return src.startsWith('http') ? src : `${canonicalOrigin(agent)}${src}`
+}
+
+/** The advisor as the business that arranges a stay or sailing. */
+function bookingProvider(agent: AgentProfile, template: TemplateKey) {
+  return {
+    '@type': 'TravelAgency',
+    name: agent.agency_name,
+    url: templateCanonicalUrl(agent, template),
+  }
+}
+
+/**
+ * Hotel page: a Hotel node with the facts the page shows, plus a Service node
+ * for booking it through the advisor. Perks are listed by title, the same
+ * ones the page shows. No rates, availability or booking action: the next
+ * step is an inquiry, not a reservation.
+ */
+export function hotelSchema(
+  agent: AgentProfile,
+  template: TemplateKey,
+  hotel: LuxuryHotel,
+  perks: HotelPerks | null,
+) {
+  const url = templateCanonicalUrl(agent, template, `hotels/${hotel.slug}`)
+  const hotelNode = {
+    '@context': 'https://schema.org',
+    '@type': 'Hotel',
+    name: hotel.name,
+    url,
+    description: hotel.description ?? undefined,
+    image: absoluteImage(agent, hotel.cover_image_url),
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: hotel.city ?? undefined,
+      addressRegion: hotel.state_region ?? undefined,
+      addressCountry: hotel.country ?? undefined,
+    },
+    brand: hotel.hotel_company ? { '@type': 'Brand', name: hotel.hotel_company } : undefined,
+    numberOfRooms: hotel.room_count ?? undefined,
+  }
+  const bookingNode = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Book ${hotel.name} with ${agent.agency_name}`,
+    serviceType: 'Luxury Hotel Booking',
+    url,
+    provider: bookingProvider(agent, template),
+    description: perks
+      ? `${perks.program.name} benefits when ${hotel.name} is booked through ${agent.agency_name}: ${perks.benefits.map(b => b.title).join('; ')}.`
+      : `${hotel.name} booked through ${agent.agency_name}, a luxury travel advisor.`,
+  }
+  return [hotelNode, bookingNode]
+}
+
+/**
+ * Cruise itinerary page: a Trip node (route, day-by-day ports, cruise line)
+ * plus a Service node for booking it through the advisor. No fares.
+ */
+export function cruiseItinerarySchema(
+  agent: AgentProfile,
+  template: TemplateKey,
+  line: { name: string; slug: string },
+  itinerary: CruiseItinerary,
+  benefits: { title: string }[],
+) {
+  const url = templateCanonicalUrl(agent, template, `find-cruise/${line.slug}/itineraries/${itinerary.slug}`)
+  const tripNode = {
+    '@context': 'https://schema.org',
+    '@type': 'Trip',
+    name: itinerary.name,
+    url,
+    description: itinerary.overview ?? itinerary.blurb ?? undefined,
+    image: absoluteImage(agent, itinerary.image_url),
+    provider: { '@type': 'Organization', name: line.name },
+    itinerary: itinerary.days.length
+      ? {
+          '@type': 'ItemList',
+          numberOfItems: itinerary.days.length,
+          itemListElement: itinerary.days.map((d, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: { '@type': 'Place', name: d.place },
+          })),
+        }
+      : undefined,
+  }
+  const bookingNode = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Book ${itinerary.name} with ${agent.agency_name}`,
+    serviceType: 'Luxury Cruise Booking',
+    url,
+    provider: bookingProvider(agent, template),
+    description: benefits.length
+      ? `Benefits when booked through ${agent.agency_name}: ${benefits.map(b => b.title).join('; ')}.`
+      : `${itinerary.name} by ${line.name}, booked through ${agent.agency_name}.`,
+  }
+  return [tripNode, bookingNode]
 }

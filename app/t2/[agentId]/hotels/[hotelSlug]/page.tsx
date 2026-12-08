@@ -1,3 +1,5 @@
+import { JsonLd, hotelSchema } from '@/components/seo/JsonLd'
+import { getHotelPerks } from '@/lib/hotel-perks'
 import { getHotel, getHotels, type LuxuryHotel } from '@/lib/hotels'
 import { T2LeadForm } from '@/components/t2/T2LeadForm'
 import { HotelCardImage } from '@/components/t2/HotelCardImage'
@@ -45,8 +47,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
  */
 export default async function T2HotelDetailPage({ params }: PageProps) {
   const { agentId, hotelSlug } = await params
-  const hotel = await getHotel(hotelSlug)
-  if (!hotel) notFound()
+  const [hotel, agent] = await Promise.all([getHotel(hotelSlug), getAgentProfile(agentId)])
+  if (!hotel || !agent) notFound()
+  const perks = await getHotelPerks(agent, hotel)
 
   // Related hotels: same brand, different slug, capped at 3.
   let related: LuxuryHotel[] = []
@@ -60,6 +63,7 @@ export default async function T2HotelDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={hotelSchema(agent, 't2', hotel, perks)} />
       {/* ── Hero ──────────────────────────────────────────────────────── */}
       <section style={{ position: 'relative', height: '70vh', minHeight: 520, overflow: 'hidden' }}>
         {hotel.cover_image_url ? (
@@ -162,6 +166,28 @@ export default async function T2HotelDetailPage({ params }: PageProps) {
                 <DetailFact label="Best for" value={hotel.experiences.slice(0, 3).join(' · ')} />
               )}
             </div>
+            {perks && (
+              <div style={{ paddingTop: 32, borderTop: '1px solid var(--t2-border)' }}>
+                <h3 className="t2-heading t2-heading-sm" style={{ marginBottom: 10 }}>{perks.program.name} benefits</h3>
+                <p className="t2-body" style={{ color: 'var(--t2-text-muted)', marginBottom: 24 }}>
+                  Included when you book {hotel.name} through {agent.agency_name}.
+                </p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 18 }}>
+                  {perks.benefits.map(b => (
+                    <li key={b.title}>
+                      <p style={{ fontFamily: 'var(--t2-font-serif)', fontSize: 17, color: 'var(--t2-text)', margin: '0 0 4px' }}>{b.title}</p>
+                      <p style={{ fontFamily: 'var(--t2-font-sans)', fontSize: 14, lineHeight: 1.7, color: 'var(--t2-text-muted)', margin: 0 }}>{b.description}</p>
+                    </li>
+                  ))}
+                </ul>
+                {perks.bookingNote && (
+                  <p style={{ fontFamily: 'var(--t2-font-sans)', fontSize: 13, lineHeight: 1.7, color: 'var(--t2-text-muted)', fontStyle: 'italic', margin: '24px 0 0' }}>{perks.bookingNote}</p>
+                )}
+                <Link href={`${base}/book-hotel/${perks.program.slug}`} style={{ display: 'inline-block', marginTop: 20, fontFamily: 'var(--t2-font-sans)', fontSize: 13, color: 'var(--t2-text)', textDecoration: 'underline', textUnderlineOffset: 4 }}>
+                  More about {perks.program.name}
+                </Link>
+              </div>
+            )}
           </div>
 
           {/* Enquire / contact sidebar */}
