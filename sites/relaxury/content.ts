@@ -35,6 +35,29 @@ export interface RelaxuryPressItem {
   confirmed: boolean
 }
 
+/**
+ * Placeholder items (`placeholder: true`) show only on the preview URL. Once
+ * `custom_domain` is set they are filtered out, and a section with nothing
+ * left is not rendered. Replace them with real content in this file; no code
+ * change is needed.
+ */
+export interface RelaxuryTestimonial {
+  quote: string
+  /** First name only. */
+  author: string
+  trip: string
+  placeholder: boolean
+}
+
+export interface RelaxurySampleTrip {
+  title: string
+  destination: string
+  summary: string
+  image: string
+  imageAlt: string
+  placeholder: boolean
+}
+
 export const RELAXURY = {
   advisor: {
     name: 'Josie Schiavone',
@@ -69,6 +92,9 @@ export const RELAXURY = {
     stylesAlt: 'Hotel pool above the Sicilian coast',
     about: '/media/hero images/four-seasons-CapFerrat_garden-hero.jpg',
     aboutAlt: 'Hotel garden on the French Riviera',
+    /** Full-width photo band between home sections. Supplier photography. */
+    band: '/media/hero images/four-seasons-CapFerrat-pool-hero.jpg',
+    bandAlt: 'Seaside pool on the French Riviera',
     contact: '/media/hero images/four-seasons-taormina-suite-hero.jpg',
     contactAlt: 'Suite terrace with a view of Taormina',
     /** Portrait of Josie on the home page. Null falls back to agents.avatar_url. */
@@ -125,6 +151,42 @@ export const RELAXURY = {
     { title: 'Review your itinerary', text: 'Josie designs the trip and books hotels, flights, guides, and reservations.' },
     { title: 'Travel as a VIP', text: 'Arrive to upgrades and amenities, with Josie on call until final checkout.' },
   ],
+
+  // Waiting on 3 to 5 client quotes from Josie (first name and trip).
+  testimonials: [
+    { quote: '[Placeholder: client quote]', author: '[First name]', trip: '[Trip]', placeholder: true },
+    { quote: '[Placeholder: client quote]', author: '[First name]', trip: '[Trip]', placeholder: true },
+    { quote: '[Placeholder: client quote]', author: '[First name]', trip: '[Trip]', placeholder: true },
+  ] as RelaxuryTestimonial[],
+
+  // Waiting on Josie for the trips she loves selling. Destinations are three of
+  // the favorites in her bio. Photos are supplier photography.
+  sampleTrips: [
+    {
+      title: '[Placeholder: trip name]',
+      destination: 'Italy',
+      summary: '[Placeholder: trip description]',
+      image: '/media/hotel-programs/como-hotels/Como-hero-tuscany-2200.jpg',
+      imageAlt: 'Hilltop estate in the Tuscan countryside',
+      placeholder: true,
+    },
+    {
+      title: '[Placeholder: trip name]',
+      destination: 'South Africa',
+      summary: '[Placeholder: trip description]',
+      image: '/media/hotel-programs/featured/one-and-only-hotels-and-resorts/02-one-only-cape-town.jpg',
+      imageAlt: 'Hotel in Cape Town below Table Mountain',
+      placeholder: true,
+    },
+    {
+      title: '[Placeholder: trip name]',
+      destination: 'Spain',
+      summary: '[Placeholder: trip description]',
+      image: '/media/hotel-programs/jumeirah/jumeirah-mallorca-gallery-2.jpg',
+      imageAlt: 'Rooftop pool above the mountains of Mallorca',
+      placeholder: true,
+    },
+  ] as RelaxurySampleTrip[],
 
   press: [
     {
@@ -186,8 +248,42 @@ export const RELAXURY = {
     '/group-services': '/',
     '/photo-gallery': '/',
     '/get-started': '/contact',
+    // Added 2026-12-08 from her Squarespace sitemap.
+    '/home': '/',
+    '/home-1': '/',
+    '/our-services': '/',
+    '/our-services-1': '/',
+    '/our-services-2': '/',
+    '/reviews': '/about',
+    '/take-action': '/contact',
+    // Old blog posts. Her journal is hidden until she publishes, so they go home.
+    '/news': '/',
+    '/news/2018/12/4/how-to-make-the-best-out-of-your-trip-to-vancouver-amp-whistler-canada': '/',
+    '/news/2018/12/4/booking-flights-and-air-canada-dreamliner-experience': '/',
+    '/news/2018/12/4/exploring-napa-and-sonoma-the-duvine-way': '/',
+    '/our-services-blog': '/',
+    '/our-services-blog/2018/12/10/corporate-travel': '/',
+    '/our-services-blog/2018/12/13/wedding-clients': '/',
+    '/our-services-blog/2018/12/13/golf-clients': '/',
+    '/our-services-blog/2018/12/13/group-clients': '/',
+    '/our-services-blog-2': '/',
+    '/our-services-blog-2/2019/1/11/ypo': '/',
+    '/our-services-blog-2/2018/12/10/leisure-travel': '/',
+    // Unused Squarespace template pages still in her sitemap.
+    '/home-alt-bedford': '/',
+    '/what-we-do-bedford': '/',
+    '/contact-bedford': '/contact',
+    '/projects-bedford': '/',
   } as Record<string, string>,
 } as const
+
+/** Drops placeholder items once the site is on its own domain. */
+export function visibleItems<T extends { placeholder: boolean }>(
+  items: readonly T[],
+  agent: { custom_domain?: string | null },
+): T[] {
+  return agent.custom_domain ? items.filter((i) => !i.placeholder) : [...items]
+}
 
 /** True when this agent's site is the Relaxury build. */
 export const isRelaxury = (agent: { bespoke_layout?: string | null } | null | undefined): boolean =>
