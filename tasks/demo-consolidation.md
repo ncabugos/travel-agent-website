@@ -3,9 +3,9 @@
 Goal: all demo content lives in one folder, `demos/`, the same way client sites live in `sites/`.
 No demo changes what it shows. No URL changes. No live client site changes.
 
-Status: steps 1 to 3 done. Step 4 not started.
+Status: all four steps done.
 
-## Where demo content is today
+## Where demo content was before this work
 
 Seven demos, all rendered from code (none are rows in the `agents` table):
 
@@ -19,7 +19,7 @@ Seven demos, all rendered from code (none are rows in the `agents` table):
 | Meridian | `/t3/t3-demo` | t3 |
 | Casa Solis | `/t4/casa-solis` | t4 |
 
-Their content is spread over:
+Their content was spread over:
 
 - `lib/demo-agents.ts`: the list of demos
 - `lib/mock-data.ts`: each demo's profile (name, bio, contact, images), mixed with fallback data real sites also use
@@ -58,20 +58,23 @@ Rules:
 - [x] 1. Registry and profiles. Create `demos/`, move the demo list to `demos/registry.ts`, split the seven profiles out of `lib/mock-data.ts` into `demos/<slug>/agent.ts`. `lib/demo-agents.ts` stays as a one-line re-export so files another session is editing (`lib/seo.ts`) keep working. `lib/suppliers.ts` picks profiles from one map instead of seven `if` lines. Shared fallback data (`MOCK_SUPPLIERS`, `MOCK_IG_POSTS`) stays in `lib/mock-data.ts` because real sites use it.
 - [x] 2. The Lido Collective. Moved the home page, content, advisor list and the nine `Lido*` components into `demos/lido-collective/`. Also moved the Lido page bodies for destinations, destination detail, advisors, find-cruise and plan-a-trip into `demos/lido-collective/pages/`; the route files keep the metadata and a one-line branch. Left in place: the Lido nav and footer branch in the t2 layout, the style block in `globals-t2.css`, and the logos in `public/demos/`.
 - [x] 3. Your Travel Center and Coast & Compass. Moved the YTC home page, about page, `YTCPartnerTabs` and advisor list into `demos/ytc-demo/`, and the Coast & Compass home content into `demos/coast-compass-demo/content.ts`. Left in place: `app/t2/globals-ytc.css`, the YTC and Coast & Compass theme branches in the t2 layout, and the images in `public/assets/ytc/`.
-- [ ] 4. Docs. Update the old file paths in `docs/lido-collective-plan.md`. Write `demos/README.md` and a `NOTES.md` per demo. Correct CLAUDE.md sections 5 and 10 (they say demos are seeded database rows, which is not true) and add `demos/` to the repo map.
+- [x] 4. Docs. Update the old file paths in `docs/lido-collective-plan.md`. Write `demos/README.md` and a `NOTES.md` per demo. Correct CLAUDE.md sections 5 and 10 (they say demos are seeded database rows, which is not true) and add `demos/` to the repo map.
 
-## Verification (every step)
+## Verification
 
-- [ ] `npx tsc --noEmit` and `npm run build` pass.
-- [ ] Before and after HTML compare, same text, images and links, for: all seven demo home pages; Lido destinations, one destination page, advisors, find-cruise, plan-a-trip; YTC about; a journal page and a hotel program page per template; `/` and `/templates`.
-- [ ] Same compare for Eden, Wine & Wellness and Relaxury through their own domains (Host header).
-- [ ] Steps 2 and 3: screenshots at 375, 768 and 1280 for Lido, YTC and Coast & Compass, before and after, since the HTML compare does not see styles. Step 1 moved data only, so it compared stylesheet file names instead.
-- [ ] Check the three other open branches for overlapping files before each push.
+- [x] `npx tsc --noEmit` and `npm run build` pass (steps 1 to 3).
+- [x] Before and after compare on a local production build for all seven demo home pages, the Lido and Your Travel Center pages, `/` and `/templates` (steps 1 to 3).
+- [x] Same compare for Eden and Wine & Wellness through their own domains, and Relaxury by account id.
+- [x] Steps 2 and 3: screenshots at 375, 768 and 1280 for Lido, Your Travel Center and Coast & Compass. Step 1 moved data only, so it compared stylesheet file names instead.
+- [x] Other open branches and working copies checked for overlapping files before each push.
+- [x] Live pages compared with the before snapshots after each merge.
+- [ ] Not run: a hotel program page per template.
+- [ ] Not run: anything that needs clicking (mobile menus, cruise filter, contact forms) and browser console errors.
 
 ## Not in this plan
 
-- YTC copy in the shared t2 advisors pages (`advisors/page.tsx` and `advisors/[advisorSlug]/page.tsx`). It stays in the template, for the same reason as the Vista, Meridian and Casa Solis copy below.
-- Vista, Meridian and Casa Solis copy. Much of it is written directly into the t2, t3 and t4 templates, so a new client on those templates starts with demo copy. This is the same problem the `frontend` template had before PR 35. It needs its own plan: move the demo copy into `demos/` and give each template neutral defaults.
+- YTC copy in the shared t2 advisors pages (`advisors/page.tsx` and `advisors/[advisorSlug]/page.tsx`). It stays in the template, for the same reason as the Meridian and Casa Solis copy below.
+- Meridian and Casa Solis copy. The t3 and t4 templates show those agency names to every site on them (page titles, About pages, home page bio and testimonial). No client is on t3 or t4 today. This is the same problem the `frontend` template had before PR 35 and needs its own plan. Vista is the plain t2 template; its copy is general, and only the fallback agency name is demo-specific.
 - Moving images out of `public/demos/`. Paths stay as they are, the same choice made for Eden.
 - The homepage thumbnails in `public/demos/`. They are Elite Advisor Hub marketing content, not demo site content.
 - Renaming `demo-agent`.
@@ -87,4 +90,16 @@ The Eden demo (`/frontend/demo-agent`) shows Eden's real content: team, testimon
 
 ## Review
 
-To be filled in after the work.
+Done 2026-12-07 in four pull requests (36, 37, 39, and the docs one).
+
+- All seven demo profiles, the demo list, and the Lido, Your Travel Center and Coast & Compass pages, content and components are in `demos/`.
+- Each code step was compared before and after on a local production build and again on the live site. No text, image or link changed on any demo or client site. Details are in each pull request.
+- Not checked in any step: anything that needs clicking (mobile menus, the cruise filter, contact forms) and browser console errors.
+
+Still outside `demos/`:
+
+- Meridian and Casa Solis copy written into the t3 and t4 templates, and Your Travel Center copy on the shared t2 advisors pages.
+- Theme branches for Lido, Your Travel Center and Coast & Compass in `app/t2/[agentId]/layout.tsx`, `app/t2/globals-t2.css` and `app/t2/globals-ytc.css`.
+- Demo images in `public/demos/` and `public/assets/ytc/`.
+- The Eden demo's content, which is Eden's real content from `sites/eden`.
+- `lib/hotel-programs.ts` keeps its own list of four demo slugs.

@@ -136,6 +136,8 @@ app/
 sites/<name>/        One folder per client website (content, pages, components, styles, notes).
                       Images in public/sites/<name>/. Index and rules: sites/README.md.
                       New client sites start here, not inside a template folder.
+demos/<slug>/        One folder per demo site (profile, content, pages, components, notes).
+                      Demos render from these files, not from the database. Index: demos/README.md.
 components/
   t2/ t3/ t4/         Template-scoped components. Each template owns its own design system.
   admin/ dashboard/   Operator and advisor portal UI
@@ -254,8 +256,9 @@ that `tsc` misses).
   confirming with the operator whether it's being kept or removed.
 - **Magic-link OTP only** — there is no password reset. If a user loses email access, only the
   operator can recover via service-role.
-- **Demo agents** (`t2-demo`, `t3-demo`, `casa-solis`) are seeded fixtures. Don't mutate their rows
-  in dev unless you also update `scripts/seed_*.js`.
+- **Demo agents** (`t2-demo`, `t3-demo`, `casa-solis` and four more) are not database rows. They
+  render from `demos/<slug>/`. Their slugs are public URLs and are stored in
+  `blog_posts.target_demo_slugs`, so renaming one needs a redirect and an update to those rows.
 
 ---
 

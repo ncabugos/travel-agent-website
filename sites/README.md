@@ -1,6 +1,6 @@
 # Client websites
 
-One folder per client website. Everything outside `sites/` and `public/sites/` is the Elite Advisor Hub platform, including the demo sites.
+One folder per client website. Everything outside `sites/` and `public/sites/` is the Elite Advisor Hub platform. Demo sites live in `demos/`; see `demos/README.md`.
 
 | Folder | Client | Domain | Account id | Template |
 | --- | --- | --- | --- | --- |

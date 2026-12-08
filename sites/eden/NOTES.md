@@ -29,6 +29,7 @@ Eden and the `demo-agent` demo, through `showsEdenContent()` in `content.ts`. Ev
 
 ## Open items
 
+- The full hotel directory was removed from Eden's Resources page on 2026-12-07 (PR 38). Individual hotel pages (`/hotels/<slug>`) still load on Eden's domain by direct address. They are not in the sitemap or linked from the site.
 - The default share image for every `frontend` account is still `/assets/eden/overwater-bungalow-hero.jpg`, set in `lib/seo.ts`. Left alone because other work was in flight on that file. It is a generic resort photo, not Eden branding.
 - Sections hidden for other accounts (testimonials, team, press, Instagram) have no way for a client to add their own yet. That needs database tables and portal screens.
 - The contact form on the `t4` template still lists Eden's advisors in its Preferred Advisor menu (`components/contact/ContactForm.tsx` default list).
