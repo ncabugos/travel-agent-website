@@ -1,0 +1,89 @@
+# Demo consolidation
+
+Goal: all demo content lives in one folder, `demos/`, the same way client sites live in `sites/`.
+No demo changes what it shows. No URL changes. No live client site changes.
+
+Status: step 1 done. Steps 2 to 4 not started.
+
+## Where demo content is today
+
+Seven demos, all rendered from code (none are rows in the `agents` table):
+
+| Demo | URL | Template |
+| --- | --- | --- |
+| Eden demo | `/frontend/demo-agent` | frontend |
+| Vista | `/t2/t2-demo` | t2 |
+| Your Travel Center | `/t2/ytc-demo` | t2 |
+| Coast & Compass | `/t2/coast-compass-demo` | t2 |
+| The Lido Collective | `/t2/lido-collective` | t2 |
+| Meridian | `/t3/t3-demo` | t3 |
+| Casa Solis | `/t4/casa-solis` | t4 |
+
+Their content is spread over:
+
+- `lib/demo-agents.ts`: the list of demos
+- `lib/mock-data.ts`: each demo's profile (name, bio, contact, images), mixed with fallback data real sites also use
+- `lib/suppliers.ts`: picks the profile by slug
+- `lib/lido-content.ts`: Lido destinations and journal
+- `lib/agency-advisors.ts`: YTC and Lido advisor lists
+- `lib/hotel-programs.ts`: its own short list of demo slugs
+- `app/t2/[agentId]/`: `ytc-home.tsx`, `lido-home.tsx`, `about/ytc-about.tsx`, Coast & Compass content inside `page.tsx`, Lido branches in six route files
+- `components/t2/`: nine `Lido*` components and `YTCPartnerTabs`
+- `app/t2/globals-t2.css`: a Lido style block
+- `public/demos/`: Lido logos, plus the demo thumbnails used on the EAH homepage
+
+## Target layout
+
+```
+demos/
+  README.md            index of the seven demos, same format as sites/README.md
+  registry.ts          the list of demos (moved from lib/demo-agents.ts)
+  <slug>/
+    agent.ts           the demo's profile
+    content.ts         copy and lists only this demo uses
+    pages/             page bodies only this demo uses
+    components/        parts only this demo uses
+    NOTES.md
+```
+
+Rules:
+
+- Route files stay in `app/`. Each keeps a short branch that loads the page from `demos/<slug>/pages/`.
+- `demos/` may import from the templates and from `sites/eden`. Nothing in `sites/` imports from `demos/`.
+- `demos/registry.ts` imports nothing, because the admin post editor and every layout load it.
+- Slugs do not change. They are public URLs and are stored in `blog_posts.target_demo_slugs`.
+
+## Steps (one small PR each)
+
+- [x] 1. Registry and profiles. Create `demos/`, move the demo list to `demos/registry.ts`, split the seven profiles out of `lib/mock-data.ts` into `demos/<slug>/agent.ts`. `lib/demo-agents.ts` stays as a one-line re-export so files another session is editing (`lib/seo.ts`) keep working. `lib/suppliers.ts` picks profiles from one map instead of seven `if` lines. Shared fallback data (`MOCK_SUPPLIERS`, `MOCK_IG_POSTS`) stays in `lib/mock-data.ts` because real sites use it.
+- [ ] 2. The Lido Collective. Move `lido-home.tsx`, `lib/lido-content.ts`, the Lido advisor list and the nine `Lido*` components into `demos/lido-collective/`. Leave the style block in `globals-t2.css` and the logos in `public/demos/` where they are.
+- [ ] 3. Your Travel Center and Coast & Compass. Move `ytc-home.tsx`, `ytc-about.tsx`, `YTCPartnerTabs`, the YTC advisor list, and the Coast & Compass home content into their folders.
+- [ ] 4. Docs. Write `demos/README.md` and a `NOTES.md` per demo. Correct CLAUDE.md sections 5 and 10 (they say demos are seeded database rows, which is not true) and add `demos/` to the repo map.
+
+## Verification (every step)
+
+- [ ] `npx tsc --noEmit` and `npm run build` pass.
+- [ ] Before and after HTML compare, same text, images and links, for: all seven demo home pages; Lido destinations, one destination page, advisors, find-cruise, plan-a-trip; YTC about; a journal page and a hotel program page per template; `/` and `/templates`.
+- [ ] Same compare for Eden, Wine & Wellness and Relaxury through their own domains (Host header).
+- [ ] Steps 2 and 3: screenshots at 375, 768 and 1280 for Lido, YTC and Coast & Compass, before and after, since the HTML compare does not see styles. Step 1 moved data only, so it compared stylesheet file names instead.
+- [ ] Check the three other open branches for overlapping files before each push.
+
+## Not in this plan
+
+- Vista, Meridian and Casa Solis copy. Much of it is written directly into the t2, t3 and t4 templates, so a new client on those templates starts with demo copy. This is the same problem the `frontend` template had before PR 35. It needs its own plan: move the demo copy into `demos/` and give each template neutral defaults.
+- Moving images out of `public/demos/`. Paths stay as they are, the same choice made for Eden.
+- The homepage thumbnails in `public/demos/`. They are Elite Advisor Hub marketing content, not demo site content.
+- Renaming `demo-agent`.
+- The short demo list in `lib/hotel-programs.ts` (four of seven demos). Left as is, because unifying it changes what three demos show.
+
+## Open question
+
+The Eden demo (`/frontend/demo-agent`) shows Eden's real content: team, testimonials, press, phone number. Options:
+
+1. Keep it as is. `demos/demo-agent/` holds a short file that points at `sites/eden`. (Recommended for this plan, no visible change.)
+2. Retire it and point the homepage card at edenforyourworld.com.
+3. Later, give it its own made-up agency content so no client's details appear on a demo.
+
+## Review
+
+To be filled in after the work.
