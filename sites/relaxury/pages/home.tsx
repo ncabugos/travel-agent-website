@@ -5,6 +5,7 @@ import { getAgentHotelPrograms } from '@/lib/hotel-programs'
 import { RELAXURY, visibleItems } from '@/sites/relaxury/content'
 import { RelaxuryPress } from '@/sites/relaxury/components/RelaxuryPress'
 import { RelaxuryTestimonials } from '@/sites/relaxury/components/RelaxuryTestimonials'
+import { RelaxurySampleTrips } from '@/sites/relaxury/components/RelaxurySampleTrips'
 
 /** Relaxury Travel by Josie: home page. Selected by `bespoke_layout = 'relaxury'`. */
 export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgent; agentId: string }) {
@@ -92,8 +93,10 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
         </div>
       </section>
 
+      <RelaxurySampleTrips items={visibleItems(c.sampleTrips, agent)} />
+
       {/* What you get */}
-      <section className="rlx-section">
+      <section className="rlx-section rlx-cream">
         <div className="rlx-shell">
           <div className="rlx-head">
             <h2 className="rlx-h2">What you get</h2>

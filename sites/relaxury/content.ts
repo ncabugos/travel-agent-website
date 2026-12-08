@@ -49,6 +49,15 @@ export interface RelaxuryTestimonial {
   placeholder: boolean
 }
 
+export interface RelaxurySampleTrip {
+  title: string
+  destination: string
+  summary: string
+  image: string
+  imageAlt: string
+  placeholder: boolean
+}
+
 export const RELAXURY = {
   advisor: {
     name: 'Josie Schiavone',
@@ -149,6 +158,35 @@ export const RELAXURY = {
     { quote: '[Placeholder: client quote]', author: '[First name]', trip: '[Trip]', placeholder: true },
     { quote: '[Placeholder: client quote]', author: '[First name]', trip: '[Trip]', placeholder: true },
   ] as RelaxuryTestimonial[],
+
+  // Waiting on Josie for the trips she loves selling. Destinations are three of
+  // the favorites in her bio. Photos are supplier photography.
+  sampleTrips: [
+    {
+      title: '[Placeholder: trip name]',
+      destination: 'Italy',
+      summary: '[Placeholder: trip description]',
+      image: '/media/hotel-programs/como-hotels/Como-hero-tuscany-2200.jpg',
+      imageAlt: 'Hilltop estate in the Tuscan countryside',
+      placeholder: true,
+    },
+    {
+      title: '[Placeholder: trip name]',
+      destination: 'South Africa',
+      summary: '[Placeholder: trip description]',
+      image: '/media/hotel-programs/featured/one-and-only-hotels-and-resorts/02-one-only-cape-town.jpg',
+      imageAlt: 'Hotel in Cape Town below Table Mountain',
+      placeholder: true,
+    },
+    {
+      title: '[Placeholder: trip name]',
+      destination: 'Spain',
+      summary: '[Placeholder: trip description]',
+      image: '/media/hotel-programs/jumeirah/jumeirah-mallorca-gallery-2.jpg',
+      imageAlt: 'Rooftop pool above the mountains of Mallorca',
+      placeholder: true,
+    },
+  ] as RelaxurySampleTrip[],
 
   press: [
     {

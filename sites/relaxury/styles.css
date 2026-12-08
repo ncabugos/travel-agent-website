@@ -401,6 +401,18 @@
   color: var(--rlx-accent);
 }
 
+/* ── Sample trips ───────────────────────────────────────────────────────── */
+.rlx-trips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
+.rlx-trip { min-width: 0; }
+.rlx-trip-img { aspect-ratio: 4 / 5; margin-bottom: 1.4rem; }
+.rlx-trip .rlx-placeholder-tag { margin-bottom: 0.8rem; }
+.rlx-trip-dest {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--rlx-accent);
+}
+.rlx-trip-text { margin: 0.6rem 0 0; font-size: 0.94rem; line-height: 1.7; color: var(--rlx-muted); }
+
 /* ── Press ──────────────────────────────────────────────────────────────── */
 .rlx-press { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rlx-line); }
 .rlx-press li {
@@ -482,6 +494,16 @@
   .rlx-grid-5, .rlx-grid-3 { grid-template-columns: 1fr; }
   .rlx-programs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rlx-press li { grid-template-columns: 1fr; gap: 0.3rem; }
+  /* Swipe row: cards run to the screen edge so the next one peeks in. */
+  .rlx-trips {
+    display: flex; gap: 1rem;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin: 0 calc(-1 * var(--rlx-gutter)); padding: 0 var(--rlx-gutter) 0.5rem;
+    scroll-padding-left: var(--rlx-gutter);
+    scrollbar-width: none;
+  }
+  .rlx-trips::-webkit-scrollbar { display: none; }
+  .rlx-trip { flex: 0 0 82%; scroll-snap-align: start; }
   .rlx-fields, .rlx-options, .rlx-options-3 { grid-template-columns: 1fr; }
   .rlx-form-submit .rlx-btn { width: 100%; }
   .rlx-details div { grid-template-columns: 1fr; gap: 0.2rem; }
