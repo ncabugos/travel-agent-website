@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { getAgentProfile } from '@/lib/suppliers'
 import { notFound } from 'next/navigation'
-import { isEden, EDEN_SEO } from '@/sites/eden/content'
+import { isEden, showsEdenContent, EDEN_SEO } from '@/sites/eden/content'
 
 interface PageProps {
   params: Promise<{ agentId: string }>
@@ -68,6 +68,8 @@ export default async function MediaPage({ params }: PageProps) {
   const { agentId } = await params
   const agent = await getAgentProfile(agentId)
   if (!agent) notFound()
+  // The accolades below are Eden's. Other accounts have no Press page yet.
+  if (!showsEdenContent(agent)) notFound()
 
   return (
     <main style={{ background: 'var(--cream)' }}>

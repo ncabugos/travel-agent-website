@@ -18,6 +18,15 @@ export const EDEN_AGENT_ID = '2e18df43-171a-4565-b840-aade259cab69'
 
 export const isEden = (agent: { id: string }) => agent.id === EDEN_AGENT_ID
 
+/**
+ * True for the accounts that render Eden's content in the `frontend`
+ * template: Eden itself and the `demo-agent` showcase, which is an Eden-style
+ * demo. Every other account on the template gets neutral content built from
+ * its own account record.
+ */
+export const showsEdenContent = (agent: { id: string }) =>
+  isEden(agent) || agent.id === 'demo-agent'
+
 // ─── Brand images ────────────────────────────────────────────────────────────
 
 export const EDEN = {
@@ -53,6 +62,10 @@ export const EDEN_WHITE_LOGO = '/assets/eden/logos/eden-new-white-header-350-red
 // ─── Contact and social ──────────────────────────────────────────────────────
 
 export const EDEN_FALLBACK_EMAIL = 'info@edenfyw.com'
+export const EDEN_PHONE = '+1 (562) 856-8603'
+export const EDEN_ADDRESS = '5318 E. 2nd St. #520, Long Beach, CA 90803'
+export const EDEN_CST_NUMBER = '2097184-40'
+export const EDEN_AFFILIATION = 'An Affiliate of Montecito Village Travel, A Virtuoso Agency.'
 export const EDEN_INSTAGRAM_HANDLE = 'edenforyourworld'
 export const EDEN_INSTAGRAM_FEED_ID = 'GqPHxF9OJRx0nsJlqM0T'
 export const EDEN_YOUTUBE_HANDLE = 'edenforyourworld'

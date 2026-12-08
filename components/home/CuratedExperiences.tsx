@@ -12,6 +12,8 @@ interface CuratedExperiencesProps {
    * `/frontend/{agentId}` on the platform host.
    */
   base?: string
+  /** Sample posts when the journal is empty. Only the Eden-style demo wants them. */
+  showPlaceholders?: boolean
 }
 
 const PLACEHOLDER: BlogPost[] = [
@@ -71,11 +73,13 @@ const PLACEHOLDER: BlogPost[] = [
   },
 ]
 
-export function CuratedExperiences({ posts, agentId, base }: CuratedExperiencesProps) {
+export function CuratedExperiences({ posts, agentId, base, showPlaceholders = false }: CuratedExperiencesProps) {
   const linkBase = base ?? `/frontend/${agentId}`
   const serif = 'var(--font-serif)'
   const sans = 'var(--font-sans)'
-  const items = posts.length > 0 ? posts.slice(0, 3) : PLACEHOLDER
+  const items = posts.length > 0 ? posts.slice(0, 3) : showPlaceholders ? PLACEHOLDER : []
+  // An empty journal has nothing to preview.
+  if (items.length === 0) return null
 
   return (
     <section style={{ background: '#FFFFFF', padding: '120px 24px' }}>

@@ -42,9 +42,15 @@ interface ContactFormProps {
    * + body sent to the advisor so they know which property triggered it.
    */
   hotel?: string
+  /**
+   * Names for the Preferred Advisor menu. Defaults to the built-in list; pass
+   * an empty list to leave the menu out.
+   */
+  advisors?: string[]
 }
 
-export function ContactForm({ agentId, hotel }: ContactFormProps) {
+export function ContactForm({ agentId, hotel, advisors }: ContactFormProps) {
+  const advisorOptions = advisors ? (advisors.length ? ['No preference', ...advisors] : []) : ADVISOR_PREFS
   const [state, formAction, isPending] = useActionState(submitContactForm, initialState)
 
   if (state.success) {
@@ -133,13 +139,15 @@ export function ContactForm({ agentId, hotel }: ContactFormProps) {
 
         <Field label="Number of Travellers" name="num_travelers" type="number" placeholder="e.g. 2" />
 
+        {advisorOptions.length > 0 && (
         <div className="contact-form-full">
           <SelectField
             label="Preferred Advisor"
             name="advisor_pref"
-            options={ADVISOR_PREFS}
+            options={advisorOptions}
           />
         </div>
+        )}
 
         <div className="contact-form-full">
           <label style={labelStyle}>Message</label>

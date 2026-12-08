@@ -4,9 +4,11 @@ import { EDEN } from '@/sites/eden/content'
 
 interface BenefitsListProps {
   benefits: HotelProgramBenefit[]
+  /** Eden's own site and the Eden-style demo use Eden's wing icon. */
+  edenContent?: boolean
 }
 
-export function BenefitsList({ benefits }: BenefitsListProps) {
+export function BenefitsList({ benefits, edenContent = false }: BenefitsListProps) {
   if (!benefits.length) return null
 
   return (
@@ -75,13 +77,27 @@ export function BenefitsList({ benefits }: BenefitsListProps) {
             >
               {/* Gold wing icon */}
               <div style={{ marginBottom: '24px' }}>
-                <Image
-                  src={EDEN.logoWing}
-                  alt=""
-                  width={36}
-                  height={36}
-                  style={{ objectFit: 'contain', opacity: 0.8 }}
-                />
+                {edenContent ? (
+                  <Image
+                    src={EDEN.logoWing}
+                    alt=""
+                    width={36}
+                    height={36}
+                    style={{ objectFit: 'contain', opacity: 0.8 }}
+                  />
+                ) : (
+                  <span
+                    aria-hidden
+                    style={{
+                      display: 'block',
+                      width: 12,
+                      height: 12,
+                      border: '1px solid #B5945A',
+                      transform: 'rotate(45deg)',
+                      margin: '12px',
+                    }}
+                  />
+                )}
               </div>
 
               {/* Title */}
