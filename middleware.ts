@@ -3,7 +3,7 @@ import type { NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { createClient } from '@supabase/supabase-js'
 import { isPlatformHost } from '@/lib/platform-hosts'
-import { RELAXURY, RELAXURY_AGENT_ID } from '@/lib/sites/relaxury'
+import { RELAXURY, RELAXURY_AGENT_ID } from '@/sites/relaxury/content'
 
 // ── Custom domain → agentId cache ─────────────────────────────────────────
 // In-memory map refreshed every 5 minutes so we don't hit Supabase on every request.

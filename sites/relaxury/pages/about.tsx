@@ -1,8 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { MockAgent } from '@/lib/mock-data'
-import { RELAXURY } from '@/lib/sites/relaxury'
-import { RelaxuryPress } from '@/components/t2/relaxury/RelaxuryPress'
+import { RELAXURY } from '@/sites/relaxury/content'
+import { RelaxuryPress } from '@/sites/relaxury/components/RelaxuryPress'
 
 /** Relaxury Travel by Josie: about page. */
 export default function RelaxuryAbout({ agent }: { agent: MockAgent }) {

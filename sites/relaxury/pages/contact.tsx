@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { MockAgent } from '@/lib/mock-data'
-import { RELAXURY } from '@/lib/sites/relaxury'
+import { RELAXURY } from '@/sites/relaxury/content'
 
 const absolute = (url: string) => (/^https?:\/\//i.test(url) ? url : `https://${url}`)
 

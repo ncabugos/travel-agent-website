@@ -1,9 +1,9 @@
 'use client'
 
 import { startTransition, useActionState, useEffect, useRef, type FormEvent } from 'react'
-import { submitTravelerProfile, type TravelerProfileState } from '@/lib/actions/traveler-profile'
+import { submitTravelerProfile, type TravelerProfileState } from '@/sites/relaxury/actions/traveler-profile'
 import { SpamFields } from '@/components/ui/SpamFields'
-import { PROFILE_SECTIONS, AGREE_LABEL, TERMS_URL, type ProfileField } from '@/lib/sites/relaxury-traveler-profile'
+import { PROFILE_SECTIONS, AGREE_LABEL, TERMS_URL, type ProfileField } from '@/sites/relaxury/traveler-profile'
 
 const initialState: TravelerProfileState = {}
 

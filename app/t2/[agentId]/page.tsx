@@ -28,8 +28,8 @@ import Link from 'next/link'
 import YTCHomePage from './ytc-home'
 import LidoHomePage from './lido-home'
 import WWTHomeV2 from './wwt-home-v2'
-import RelaxuryHome from './relaxury-home'
-import { isRelaxury } from '@/lib/sites/relaxury'
+import RelaxuryHome from '@/sites/relaxury/pages/home'
+import { isRelaxury } from '@/sites/relaxury/content'
 
 interface PageProps {
   params: Promise<{ agentId: string }>

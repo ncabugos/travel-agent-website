@@ -7,8 +7,8 @@ import { buildMetadata } from '@/lib/seo'
 import { encodeContact } from '@/lib/obfuscate'
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import RelaxuryPlanATrip from './relaxury-plan-a-trip'
-import { RELAXURY, isRelaxury } from '@/lib/sites/relaxury'
+import RelaxuryPlanATrip from '@/sites/relaxury/pages/plan-a-trip'
+import { RELAXURY, isRelaxury } from '@/sites/relaxury/content'
 
 interface PageProps {
   params: Promise<{ agentId: string }>

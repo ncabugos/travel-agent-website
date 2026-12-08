@@ -2,8 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { MockAgent } from '@/lib/mock-data'
 import { getAgentHotelPrograms } from '@/lib/hotel-programs'
-import { RELAXURY } from '@/lib/sites/relaxury'
-import { RelaxuryPress } from '@/components/t2/relaxury/RelaxuryPress'
+import { RELAXURY } from '@/sites/relaxury/content'
+import { RelaxuryPress } from '@/sites/relaxury/components/RelaxuryPress'
 
 /** Relaxury Travel by Josie: home page. Selected by `bespoke_layout = 'relaxury'`. */
 export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgent; agentId: string }) {
