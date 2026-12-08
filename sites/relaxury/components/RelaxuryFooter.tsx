@@ -27,8 +27,18 @@ export function RelaxuryFooter({ base, agencyName, logoUrl, email, phone, instag
               <RelaxuryBrand agencyName={agencyName} logoUrl={logoUrl} />
             </Link>
             <p>{affiliationLine}.</p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="virtuoso" src="/assets/network-logos/virtuoso.png" alt="Virtuoso" />
+            <div className="rlx-footer-marks">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="virtuoso" src="/assets/network-logos/virtuoso.png" alt="Virtuoso" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="award"
+                src="/sites/relaxury/awards/virtuoso-wellness-2024.png"
+                alt="Virtuoso 2024 Award Winner: Top Wellness Community Advisor"
+                width={360}
+                height={319}
+              />
+            </div>
           </div>
 
           <div>
