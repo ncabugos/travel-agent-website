@@ -26,6 +26,7 @@ export const metadata = {
   title: 'Elite Advisor Hub — Websites for Luxury Travel Advisors',
   description:
     'A custom-branded advisor website on your own domain, with 24 preferred-partner hotel programs, 1,805 luxury hotels, 28 cruise lines, and a journal that publishes every week. Live within days.',
+  alternates: { canonical: '/' },
 }
 
 /*

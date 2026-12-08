@@ -1,11 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getPublishedPosts, getCategories, postModifiedAt } from '@/lib/marketing-blog'
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_ENV === 'production'
-    ? 'https://eliteadvisorhub.com'
-    : 'http://localhost:3000')
+import { SITE_URL } from '@/lib/platform-hosts'
 
 /**
  * Public marketing sitemap for the platform host (eliteadvisorhub.com).

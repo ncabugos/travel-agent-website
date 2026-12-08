@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter, Inter_Tight } from "next/font/google";
 import { Suspense } from "react";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
+import { SITE_URL } from "@/lib/platform-hosts";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -26,12 +27,6 @@ const interTight = Inter_Tight({
   subsets: ["latin"],
   weight: ["300", "400", "500"],
 });
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_ENV === "production"
-    ? "https://eliteadvisorhub.com"
-    : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
