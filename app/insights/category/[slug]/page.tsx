@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { buildMarketingMetadata } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { MarketingNav } from '@/components/marketing/MarketingNav'
@@ -16,11 +17,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params
   const cat = await getCategoryBySlug(slug)
   if (!cat) return {}
-  return {
+  return buildMarketingMetadata({
     title: `${cat.label} — Insights — Elite Advisor Hub`,
     description: cat.description ?? `Articles on ${cat.label} from Elite Advisor Hub.`,
-    alternates: { canonical: `/insights/category/${slug}` },
-  }
+    path: `insights/category/${slug}`,
+  })
 }
 
 export default async function InsightsCategoryPage({ params }: PageProps) {

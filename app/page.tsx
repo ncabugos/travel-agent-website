@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { buildMarketingMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { MarketingNav } from '@/components/marketing/MarketingNav'
 import { MarketingFooter } from '@/components/marketing/MarketingFooter'
@@ -22,11 +23,11 @@ import {
 } from '@/components/marketing/tokens'
 import { DEMOS } from '@/components/marketing/demo-sites'
 
-export const metadata = {
+export const metadata = buildMarketingMetadata({
   title: 'Elite Advisor Hub — Websites for Luxury Travel Advisors',
   description:
     'A custom-branded advisor website on your own domain, with 24 preferred-partner hotel programs, 1,805 luxury hotels, 28 cruise lines, and a journal that publishes every week. Live within days.',
-}
+})
 
 /*
  * Page order: relevance, mechanism, proof, action. One primary button per

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { buildMarketingMetadata } from '@/lib/seo'
 import { MarketingNav } from '@/components/marketing/MarketingNav'
 import { MarketingFooter } from '@/components/marketing/MarketingFooter'
 import {
@@ -6,12 +7,12 @@ import {
   SECONDARY_CTA_STYLE,
 } from '@/components/marketing/tokens'
 
-export const metadata = {
+export const metadata = buildMarketingMetadata({
   title: 'Get Started — Elite Advisor Hub',
   description:
     'Create your Elite Advisor Hub account. Your first 30 days are with our compliments; your site is built on your brand and live within days.',
-  alternates: { canonical: '/get-started' },
-}
+  path: 'get-started',
+})
 
 const REGISTER_HREF = '/agent-portal/register'
 

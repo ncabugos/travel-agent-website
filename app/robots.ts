@@ -1,10 +1,5 @@
 import type { MetadataRoute } from 'next'
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_ENV === 'production'
-    ? 'https://eliteadvisorhub.com'
-    : 'http://localhost:3000')
+import { SITE_URL } from '@/lib/platform-hosts'
 
 export default function robots(): MetadataRoute.Robots {
   return {

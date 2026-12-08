@@ -1,14 +1,15 @@
 import { MarketingNav } from '@/components/marketing/MarketingNav'
+import { buildMarketingMetadata } from '@/lib/seo'
 import { MarketingFooter } from '@/components/marketing/MarketingFooter'
 import { ConsultationForm } from '@/components/marketing/ConsultationForm'
 import { BODY_FONT, BODY_STYLE, CHARCOAL, DISPLAY_FONT, DIVIDER, LABEL_STYLE } from '@/components/marketing/tokens'
 
-export const metadata = {
+export const metadata = buildMarketingMetadata({
   title: 'Get a Demo — Elite Advisor Hub',
   description:
     'A private walkthrough of Elite Advisor Hub: the templates, the supplier catalog, the journal, and the advisor portal, shown on a live site.',
-  alternates: { canonical: '/demo' },
-}
+  path: 'demo',
+})
 
 const ALLOWED_TIERS = ['starter', 'growth', 'custom', 'agency'] as const
 type TierValue = (typeof ALLOWED_TIERS)[number]
