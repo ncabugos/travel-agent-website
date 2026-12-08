@@ -133,6 +133,9 @@ app/
   t2/[agentId]/       "Vista" template (Growth/Custom) — cinematic, ~30 components
   t3/[agentId]/       "Meridian" template (Growth/Custom) — sans-serif grid, ~20 components
   t4/[agentId]/       "Casa Solis" template (Custom flagship) — quiet-luxury, ~15 components
+sites/<name>/        One folder per client website (content, pages, components, styles, notes).
+                      Images in public/sites/<name>/. Index and rules: sites/README.md.
+                      New client sites start here, not inside a template folder.
 components/
   t2/ t3/ t4/         Template-scoped components. Each template owns its own design system.
   admin/ dashboard/   Operator and advisor portal UI

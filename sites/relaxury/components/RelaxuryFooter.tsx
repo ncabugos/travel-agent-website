@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { RELAXURY } from '@/lib/sites/relaxury'
+import { RELAXURY } from '@/sites/relaxury/content'
 import { RelaxuryBrand } from './RelaxuryNav'
 
 interface RelaxuryFooterProps {

@@ -3,7 +3,7 @@
  *
  * Selected by `agents.bespoke_layout = 'relaxury'`. Everything the schema has no
  * column for lives here: hero, travel styles, services, press, Q&A, planning
- * fee. The traveler profile form is in relaxury-traveler-profile.ts. Name, email, phone and Instagram come from
+ * fee. The traveler profile form is in traveler-profile.ts. Name, email, phone and Instagram come from
  * the agents row.
  *
  * Copy is the client's own, edited for the house rules (no em dashes, plain
@@ -58,10 +58,10 @@ export const RELAXURY = {
    */
   legalPages: false as boolean,
 
-  // Her own photos and logo are in public/assets/relaxury/. The travel styles
+  // Her own photos and logo are in public/sites/relaxury/. The travel styles
   // and contact images are still supplier photography.
   images: {
-    hero: '/assets/relaxury/relaxury-josie-3.jpg',
+    hero: '/sites/relaxury/relaxury-josie-3.jpg',
     heroAlt: 'Josie Schiavone walking beside an oceanfront pool at sunset',
     /** Keeps her in frame when the wide photo is cropped to the tall hero panel. */
     heroPosition: '38% center',
@@ -72,12 +72,12 @@ export const RELAXURY = {
     contact: '/media/hero images/four-seasons-taormina-suite-hero.jpg',
     contactAlt: 'Suite terrace with a view of Taormina',
     /** Portrait of Josie on the home page. Null falls back to agents.avatar_url. */
-    headshot: '/assets/relaxury/relaxury-josie-1.jpg' as string | null,
+    headshot: '/sites/relaxury/relaxury-josie-1.jpg' as string | null,
     /** Portrait of Josie on the about page. Null falls back to `headshot`. */
-    aboutPortrait: '/assets/relaxury/relaxury-josie-2.jpg' as string | null,
+    aboutPortrait: '/sites/relaxury/relaxury-josie-2.jpg' as string | null,
     /** Logo PNG. Null renders the name as a wordmark. */
-    logo: '/assets/relaxury/logo/relaxury-color-no_sub.png' as string | null,
-    og: '/assets/relaxury/relaxury-josie-3.jpg',
+    logo: '/sites/relaxury/logo/relaxury-color-no_sub.png' as string | null,
+    og: '/sites/relaxury/relaxury-josie-3.jpg',
   },
 
   hero: {

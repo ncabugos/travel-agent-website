@@ -2,7 +2,7 @@ import { getHotelProgram, getHotelPrograms , applyAgencyTokens } from '@/lib/hot
 import { getProgramFeaturedHotels } from '@/lib/hotels'
 import { getSupplierPromo } from '@/lib/supplier-promos'
 import { getAgentProfile } from '@/lib/suppliers'
-import { bespokeBlocksSection } from '@/lib/sites/relaxury'
+import { bespokeBlocksSection } from '@/sites/relaxury/content'
 import { getBlogPostsBySupplier } from '@/lib/blog'
 import { buildMetadata } from '@/lib/seo'
 import { JsonLd, programServiceSchema, breadcrumbSchema } from '@/components/seo/JsonLd'

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { notFound } from 'next/navigation'
 import { getAgentProfile } from '@/lib/suppliers'
-import { bespokeBlocksSection } from '@/lib/sites/relaxury'
+import { bespokeBlocksSection } from '@/sites/relaxury/content'
 
 /**
  * Builds a pass-through layout for one t2 route segment. It returns a 404 only

@@ -1,3 +1,3 @@
-import { sectionGate } from '@/components/t2/relaxury/sectionGate'
+import { sectionGate } from '@/sites/relaxury/components/sectionGate'
 
 export default sectionGate('private-jets')

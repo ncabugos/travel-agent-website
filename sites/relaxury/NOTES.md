@@ -1,3 +1,5 @@
+> Moved 2026-12-07: this site's files now live in `sites/relaxury/` and `public/sites/relaxury/`. Older paths below (`lib/sites/`, `components/t2/relaxury/`, `app/t2/relaxury.css`, `public/assets/relaxury/`) are history.
+
 # Relaxury Travel by Josie: starter site plan (2026-11-30)
 
 Client: Josie Schiavone, Single Agent tier (internal key `starter`).

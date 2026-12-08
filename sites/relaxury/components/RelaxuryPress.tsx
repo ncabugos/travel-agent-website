@@ -1,4 +1,4 @@
-import { RELAXURY } from '@/lib/sites/relaxury'
+import { RELAXURY } from '@/sites/relaxury/content'
 
 /** Press and recognition. Lists only the items the client has confirmed. */
 export function RelaxuryPress() {

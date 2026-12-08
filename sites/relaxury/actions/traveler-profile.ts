@@ -4,8 +4,8 @@ import { Resend } from 'resend'
 import { getAgentProfile } from '@/lib/suppliers'
 import { checkForBot, spamContentReason } from '@/lib/spam'
 import { getAdminNotificationEmail } from '@/lib/platform-settings'
-import { isRelaxury } from '@/lib/sites/relaxury'
-import { PROFILE_SECTIONS, PROFILE_FIELDS } from '@/lib/sites/relaxury-traveler-profile'
+import { isRelaxury } from '@/sites/relaxury/content'
+import { PROFILE_SECTIONS, PROFILE_FIELDS } from '@/sites/relaxury/traveler-profile'
 
 export type TravelerProfileState = {
   success?: boolean

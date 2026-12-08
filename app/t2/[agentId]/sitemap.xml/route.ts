@@ -6,7 +6,7 @@ import { getCruiseCollections } from '@/lib/cruise-itineraries'
 import { getPrivateJourneys } from '@/lib/private-journeys'
 import { featureAllowed, tierAllows, type Tier } from '@/lib/tier-features'
 import { canonicalUrl } from '@/lib/seo'
-import { bespokeBlocksSection } from '@/lib/sites/relaxury'
+import { bespokeBlocksSection } from '@/sites/relaxury/content'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 3600

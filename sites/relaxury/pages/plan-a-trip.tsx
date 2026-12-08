@@ -1,6 +1,6 @@
 import type { MockAgent } from '@/lib/mock-data'
-import { RELAXURY } from '@/lib/sites/relaxury'
-import { RelaxuryTravelerProfileForm } from '@/components/t2/relaxury/RelaxuryTravelerProfileForm'
+import { RELAXURY } from '@/sites/relaxury/content'
+import { RelaxuryTravelerProfileForm } from '@/sites/relaxury/components/RelaxuryTravelerProfileForm'
 
 /** Relaxury Travel by Josie: traveler profile (the start planning page). */
 export default function RelaxuryPlanATrip({ agent }: { agent: MockAgent }) {

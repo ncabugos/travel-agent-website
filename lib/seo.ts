@@ -12,7 +12,7 @@
  */
 
 import type { Metadata } from 'next'
-import { RELAXURY, RELAXURY_AGENT_ID, isRelaxury } from '@/lib/sites/relaxury'
+import { RELAXURY, RELAXURY_AGENT_ID, isRelaxury } from '@/sites/relaxury/content'
 import type { AgentProfile } from '@/lib/suppliers'
 import { isDemoSlug, isPublishedDemoSlug } from '@/lib/demo-agents'
 
