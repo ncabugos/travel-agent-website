@@ -17,7 +17,7 @@ interface WWT2HeadlineRevealProps {
 /**
  * Word-by-word mask-rise for display headlines: each word sits in an
  * overflow-hidden slot and rises 110% → 0 when the element first enters the
- * viewport. Under reduced-motion the words render static (CSS in wwt2.css).
+ * viewport. Under reduced-motion the words render static (CSS in styles.css).
  */
 export function WWT2HeadlineReveal({
   text,

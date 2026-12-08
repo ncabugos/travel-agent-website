@@ -4,17 +4,17 @@ import { getCruiseLines } from '@/lib/cruise-lines'
 import { getHotelPrograms } from '@/lib/hotel-programs'
 import { getAllVillas } from '@/lib/villas'
 import { getBlogPosts } from '@/lib/blog'
-import { WWT2Hero } from '@/components/t2/wwt2/WWT2Hero'
-import { WWT2RiverJourney } from '@/components/t2/wwt2/WWT2RiverJourney'
-import { WWT2StaysPanels } from '@/components/t2/wwt2/WWT2StaysPanels'
-import { WWT2Atlas } from '@/components/t2/wwt2/WWT2Atlas'
-import { WWT2Virtuoso } from '@/components/t2/wwt2/WWT2Virtuoso'
-import { WWT2Villas } from '@/components/t2/wwt2/WWT2Villas'
-import { WWT2Journal } from '@/components/t2/wwt2/WWT2Journal'
-import { WWT2ChapterRail } from '@/components/t2/wwt2/WWT2ChapterRail'
-import { WWT2HeadlineReveal } from '@/components/t2/wwt2/WWT2HeadlineReveal'
-import { WWT2Parallax } from '@/components/t2/wwt2/WWT2Parallax'
-import { Reveal } from '@/components/t2/wwt2/Reveal'
+import { WWT2Hero } from '@/sites/wine-and-wellness/components/WWT2Hero'
+import { WWT2RiverJourney } from '@/sites/wine-and-wellness/components/WWT2RiverJourney'
+import { WWT2StaysPanels } from '@/sites/wine-and-wellness/components/WWT2StaysPanels'
+import { WWT2Atlas } from '@/sites/wine-and-wellness/components/WWT2Atlas'
+import { WWT2Virtuoso } from '@/sites/wine-and-wellness/components/WWT2Virtuoso'
+import { WWT2Villas } from '@/sites/wine-and-wellness/components/WWT2Villas'
+import { WWT2Journal } from '@/sites/wine-and-wellness/components/WWT2Journal'
+import { WWT2ChapterRail } from '@/sites/wine-and-wellness/components/WWT2ChapterRail'
+import { WWT2HeadlineReveal } from '@/sites/wine-and-wellness/components/WWT2HeadlineReveal'
+import { WWT2Parallax } from '@/sites/wine-and-wellness/components/WWT2Parallax'
+import { Reveal } from '@/sites/wine-and-wellness/components/Reveal'
 
 interface PageProps {
   params: Promise<{ agentId: string }>
@@ -38,7 +38,7 @@ const CHAPTERS = [
  * line-mask manifesto, spoken-word advisor quote, pinned river scrollytelling,
  * hover-expand stay panels, hover-driven region atlas, counting Virtuoso
  * ledger, parallax villa triptych, journal marquee, curtain finale. All data
- * reads live DB; chrome/tokens live in app/t2/wwt2.css.
+ * reads live DB; chrome/tokens live in sites/wine-and-wellness/styles.css.
  */
 export default async function WWTHomeV2({ params }: PageProps) {
   const { agentId } = await params
