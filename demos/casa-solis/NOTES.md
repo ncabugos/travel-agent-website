@@ -13,4 +13,4 @@
 
 ## Open items
 
-- A new client on t4 starts with this demo's copy. Moving it here and giving t4 neutral defaults is a separate plan.
+- The template shows "Casa Solis" by name to every site on it: page titles, the About page, the journal heading, and the home page founder bio and testimonial. No client is on this template today. Moving that copy here and giving the template neutral defaults is a separate plan.

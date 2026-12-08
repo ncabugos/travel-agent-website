@@ -13,4 +13,4 @@
 
 ## Open items
 
-- A new client on t3 starts with this demo's copy. Moving it here and giving t3 neutral defaults is a separate plan.
+- The template shows "Meridian Travel" by name to every site on it: page titles, the About page story and team, and the hotel program intro. No client is on this template today. Moving that copy here and giving the template neutral defaults is a separate plan.

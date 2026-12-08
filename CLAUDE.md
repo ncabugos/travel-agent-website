@@ -258,7 +258,7 @@ that `tsc` misses).
   operator can recover via service-role.
 - **Demo agents** (`t2-demo`, `t3-demo`, `casa-solis` and four more) are not database rows. They
   render from `demos/<slug>/`. Their slugs are public URLs and are stored in
-  `blog_posts.target_demo_slugs`, so do not rename them.
+  `blog_posts.target_demo_slugs`, so renaming one needs a redirect and an update to those rows.
 
 ---
 

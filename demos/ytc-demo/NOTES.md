@@ -12,7 +12,7 @@
 
 ## What is not here
 
-- **Theme.** Colours are set inline by a `ytc-demo` branch in `app/t2/[agentId]/layout.tsx`. `app/t2/globals-ytc.css` holds an older copy of the theme that nothing imports.
+- **Theme.** Colours are set inline by a `ytc-demo` branch in `app/t2/[agentId]/layout.tsx`. `app/t2/globals-ytc.css` also holds a Your Travel Center theme, but no code file imports it.
 - **Advisors pages.** `app/t2/[agentId]/advisors/` is shared t2 code with Your Travel Center copy in it.
 - **Images.** `public/assets/ytc/`.
 

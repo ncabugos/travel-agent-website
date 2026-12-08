@@ -19,4 +19,4 @@
 - **Logos.** `public/demos/the-lido-collective/`.
 - **The original build plan.** `docs/lido-collective-plan.md`.
 
-Moved here 2026-12-07 from `app/t2/[agentId]/`, `components/t2/`, `lib/lido-content.ts` and `lib/agency-advisors.ts`. No visible change.
+Moved here 2026-12-07 from `app/t2/[agentId]/`, `components/t2/`, the former `lib/lido-content.ts`, and `lib/agency-advisors.ts`. No visible change.

@@ -41,7 +41,7 @@ Most demos have only `agent.ts`. Lido and Your Travel Center have their own page
 
 ## Two things that live elsewhere
 
-- Demo copy for Vista, Meridian and Casa Solis is written into the t2, t3 and t4 templates. Those demos are the template defaults. See "Not in this plan" in `tasks/demo-consolidation.md`.
+- Meridian and Casa Solis copy is written into the t3 and t4 templates, including the agency name in page titles and About pages. Vista is the plain t2 template with general copy. See "Not in this plan" in `tasks/demo-consolidation.md`.
 - The demo thumbnails on the Elite Advisor Hub homepage are in `public/demos/`. They belong to the homepage, not to a demo site.
 
 ## Adding a demo

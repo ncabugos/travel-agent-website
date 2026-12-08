@@ -9,8 +9,8 @@
 
 ## What is not here
 
-- **The copy and pages.** Vista is the t2 template default. Its copy is written into `app/t2/[agentId]/` and `components/t2/`. The home page has one `t2-demo` branch for the hero slider (`app/t2/[agentId]/page.tsx`).
+- **The copy and pages.** This demo is the standard t2 template with no content of its own. The template copy in `app/t2/[agentId]/` and `components/t2/` is general, not written for this agency. The only demo-specific parts are a `t2-demo` branch for the hero slider in `app/t2/[agentId]/page.tsx` and the fallback agency name "Luxury Travel Co." in `app/t2/[agentId]/layout.tsx`.
 
 ## Open items
 
-- A new client on t2 starts with this demo's copy. Moving it here and giving t2 neutral defaults is a separate plan.
+- None for this folder.
