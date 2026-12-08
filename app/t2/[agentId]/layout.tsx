@@ -142,7 +142,7 @@ export default async function T2Layout({ children, params }: LayoutProps) {
           base={`/t2/${agentId}`}
           agencyName={agent?.agency_name ?? 'Relaxury Travel'}
           logoUrl={RELAXURY.images.logo}
-          inquiryUrl={RELAXURY.inquiryUrl}
+          profileCta={RELAXURY.profileCta}
           showJournal={rlxShowJournal}
         />
       ) : isLido ? (

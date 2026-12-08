@@ -3,7 +3,7 @@
  *
  * Selected by `agents.bespoke_layout = 'relaxury'`. Everything the schema has no
  * column for lives here: hero, travel styles, services, press, Q&A, planning
- * fee, the TravelJoy inquiry link. Name, email, phone and Instagram come from
+ * fee. The traveler profile form is in relaxury-traveler-profile.ts. Name, email, phone and Instagram come from
  * the agents row.
  *
  * Copy is the client's own, edited for the house rules (no em dashes, plain
@@ -18,7 +18,6 @@ export const RELAXURY_AGENT_ID = 'e0beccda-862c-413d-a988-757344261ea7'
 /** t2 route segments this site does not offer (Single Agent tier). */
 export const RELAXURY_BLOCKED_SECTIONS = [
   'find-cruise',
-  'plan-a-trip',
   'book-villa',
   'experiences',
   'private-jets',
@@ -47,8 +46,8 @@ export const RELAXURY = {
 
   affiliationLine: 'An affiliate of SmartFlyer, a member of Virtuoso',
 
-  inquiryUrl:
-    'https://traveljoy.com/webforms/Ctym5zPBp5xsqBRtcEYd3ToF/forms/GC5wu35XWudtvKqU6qxixV5a',
+  /** Label for every link to the traveler profile form on /plan-a-trip. */
+  profileCta: 'Fill out your traveler profile',
 
   planningFee: 'Planning fees start at $300 per trip.',
 
@@ -122,7 +121,7 @@ export const RELAXURY = {
   ],
 
   steps: [
-    { title: 'Tell Josie about your trip', text: 'Complete a short questionnaire about where, when, and how you like to travel.' },
+    { title: 'Tell Josie about your trip', text: 'Fill out your traveler profile: where, when, and how you like to travel.' },
     { title: 'Review your itinerary', text: 'Josie designs the trip and books hotels, flights, guides, and reservations.' },
     { title: 'Travel as a VIP', text: 'Arrive to upgrades and amenities, with Josie on call until final checkout.' },
   ],
