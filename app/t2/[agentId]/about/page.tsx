@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import YTCAboutPage from './ytc-about'
+import YTCAboutPage from '@/demos/ytc-demo/pages/about'
 import RelaxuryAbout from '@/sites/relaxury/pages/about'
 import { RELAXURY, isRelaxury } from '@/sites/relaxury/content'
 import { getAgentProfile } from '@/lib/suppliers'
