@@ -3,7 +3,7 @@
 Goal: all demo content lives in one folder, `demos/`, the same way client sites live in `sites/`.
 No demo changes what it shows. No URL changes. No live client site changes.
 
-Status: steps 1 and 2 done. Steps 3 and 4 not started.
+Status: steps 1 to 3 done. Step 4 not started.
 
 ## Where demo content is today
 
@@ -57,7 +57,7 @@ Rules:
 
 - [x] 1. Registry and profiles. Create `demos/`, move the demo list to `demos/registry.ts`, split the seven profiles out of `lib/mock-data.ts` into `demos/<slug>/agent.ts`. `lib/demo-agents.ts` stays as a one-line re-export so files another session is editing (`lib/seo.ts`) keep working. `lib/suppliers.ts` picks profiles from one map instead of seven `if` lines. Shared fallback data (`MOCK_SUPPLIERS`, `MOCK_IG_POSTS`) stays in `lib/mock-data.ts` because real sites use it.
 - [x] 2. The Lido Collective. Moved the home page, content, advisor list and the nine `Lido*` components into `demos/lido-collective/`. Also moved the Lido page bodies for destinations, destination detail, advisors, find-cruise and plan-a-trip into `demos/lido-collective/pages/`; the route files keep the metadata and a one-line branch. Left in place: the Lido nav and footer branch in the t2 layout, the style block in `globals-t2.css`, and the logos in `public/demos/`.
-- [ ] 3. Your Travel Center and Coast & Compass. Move `ytc-home.tsx`, `ytc-about.tsx`, `YTCPartnerTabs`, the YTC advisor list, and the Coast & Compass home content into their folders.
+- [x] 3. Your Travel Center and Coast & Compass. Moved the YTC home page, about page, `YTCPartnerTabs` and advisor list into `demos/ytc-demo/`, and the Coast & Compass home content into `demos/coast-compass-demo/content.ts`. Left in place: `app/t2/globals-ytc.css`, the YTC and Coast & Compass theme branches in the t2 layout, and the images in `public/assets/ytc/`.
 - [ ] 4. Docs. Update the old file paths in `docs/lido-collective-plan.md`. Write `demos/README.md` and a `NOTES.md` per demo. Correct CLAUDE.md sections 5 and 10 (they say demos are seeded database rows, which is not true) and add `demos/` to the repo map.
 
 ## Verification (every step)
@@ -70,6 +70,7 @@ Rules:
 
 ## Not in this plan
 
+- YTC copy in the shared t2 advisors pages (`advisors/page.tsx` and `advisors/[advisorSlug]/page.tsx`). It stays in the template, for the same reason as the Vista, Meridian and Casa Solis copy below.
 - Vista, Meridian and Casa Solis copy. Much of it is written directly into the t2, t3 and t4 templates, so a new client on those templates starts with demo copy. This is the same problem the `frontend` template had before PR 35. It needs its own plan: move the demo copy into `demos/` and give each template neutral defaults.
 - Moving images out of `public/demos/`. Paths stay as they are, the same choice made for Eden.
 - The homepage thumbnails in `public/demos/`. They are Elite Advisor Hub marketing content, not demo site content.
