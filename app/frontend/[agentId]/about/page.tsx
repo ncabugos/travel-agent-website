@@ -1,7 +1,8 @@
 import { getAgentProfile } from '@/lib/suppliers'
 import { getAgentHotelPrograms } from '@/lib/hotel-programs'
 import { notFound } from 'next/navigation'
-import { isEden, EDEN_SEO } from '@/sites/eden/content'
+import { isEden, showsEdenContent, EDEN_SEO } from '@/sites/eden/content'
+import { DefaultAbout } from '@/components/home/DefaultAbout'
 import { EdenAbout } from '@/sites/eden/pages/about'
 import { tenantBase } from '@/lib/tenant-paths'
 
@@ -40,7 +41,21 @@ export default async function AboutPage({ params }: PageProps) {
   if (!agent) notFound()
   const base = tenantBase(agent)
 
-  // The About page body is Eden's content. Every `frontend` account gets it
-  // today, so this renders it for all of them. See sites/eden/NOTES.md.
-  return <EdenAbout agentId={agentId} base={base} programs={programs} />
+  // Eden's About page is Eden's content: Eden and the Eden-style demo only.
+  if (showsEdenContent(agent)) {
+    return <EdenAbout agentId={agentId} base={base} programs={programs} />
+  }
+
+  return (
+    <DefaultAbout
+      agentId={agentId}
+      base={base}
+      agencyName={agent.agency_name}
+      fullName={agent.full_name}
+      bio={agent.bio}
+      tagline={agent.tagline}
+      photoUrl={agent.avatar_url}
+      programs={programs}
+    />
+  )
 }

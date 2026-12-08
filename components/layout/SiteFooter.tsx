@@ -14,6 +14,10 @@ interface SiteFooterProps {
   phoneEncoded?: string
   emailEncoded?: string
   address?: string
+  /** The Press page exists only where there is press to show. */
+  showPress?: boolean
+  /** Host agency line under the Virtuoso logo. Left out when not given. */
+  affiliation?: string
   cstNumber?: string
   instagram?: string
   facebook?: string
@@ -36,6 +40,8 @@ export function SiteFooter({
   phoneEncoded,
   emailEncoded,
   address,
+  showPress = false,
+  affiliation,
   cstNumber,
   instagram,
   facebook,
@@ -118,9 +124,11 @@ export function SiteFooter({
               className="virtuoso-logo"
               style={{ objectFit: 'contain', objectPosition: 'left', opacity: 0.85, display: 'block' }}
             />
+            {affiliation && (
             <p className="virtuoso-caption" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', letterSpacing: '0.08em', color: '#5A5550', lineHeight: '1.7', marginTop: '22px', marginBottom: 0, maxWidth: '220px' }}>
-              An Affiliate of Montecito Village Travel, A Virtuoso Agency.
+              {affiliation}
             </p>
+            )}
           </div>
         </div>
 
@@ -128,7 +136,7 @@ export function SiteFooter({
         <div className="footer-nav">
           <span style={labelStyle}>Navigation</span>
           <div className="footer-nav-links">
-            {NAV_LINKS.map(({ label, path }) => {
+            {NAV_LINKS.filter(l => showPress || l.path !== '/media').map(({ label, path }) => {
               // Home (path='') resolves to base, but on the vanity domain
               // base is '' too — fall back to '/' so the link isn't empty.
               const href = path ? `${base}${path}` : (base || '/')
@@ -193,12 +201,14 @@ export function SiteFooter({
               onMouseLeave={e => (e.currentTarget.style.color = '#9A9590')}
             />
           )}
+          {address && (
           <div style={{ marginTop: '6px' }}>
             <span style={{ ...labelStyle, fontSize: '9px', marginBottom: '8px', color: '#5A5550' }}>Mailing Address</span>
             <p style={{ ...linkStyle, lineHeight: '1.7', cursor: 'default', margin: 0 }}>
-              {address ?? '5318 E. 2nd St. #520, Long Beach, CA 90803'}
+              {address}
             </p>
           </div>
+          )}
         </div>
       </div>
 
@@ -209,7 +219,7 @@ export function SiteFooter({
       >
         <p className="footer-copy" style={{ ...bottomMetaStyle, margin: 0 }}>
           © {new Date().getFullYear()} {agencyName}. All Rights Reserved.
-          {cstNumber ? ` | CST # ${cstNumber}` : ' | CST # 2097184-40'}
+          {cstNumber ? ` | CST # ${cstNumber}` : ''}
         </p>
         <span style={bottomMetaStyle}>A Virtuoso Member Agency</span>
       </div>

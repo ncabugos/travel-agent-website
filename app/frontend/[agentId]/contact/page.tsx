@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { getAgentProfile } from '@/lib/suppliers'
 import { notFound } from 'next/navigation'
-import { EDEN_FALLBACK_EMAIL } from '@/sites/eden/content'
+import { EDEN_ADDRESS, EDEN_FALLBACK_EMAIL, EDEN_PHONE, showsEdenContent } from '@/sites/eden/content'
 import { ContactForm } from '@/components/contact/ContactForm'
 import { JsonLd, contactPageSchema } from '@/components/seo/JsonLd'
 
@@ -48,9 +48,10 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
   const agent = await getAgentProfile(agentId)
   if (!agent) notFound()
 
-  const phone   = agent.phone ?? '+1 (562) 856-8603'
-  const email   = agent.email ?? EDEN_FALLBACK_EMAIL
-  const address = agent.address ?? '5318 E. 2nd St. #520, Long Beach, CA 90803'
+  const eden    = showsEdenContent(agent)
+  const phone   = agent.phone ?? (eden ? EDEN_PHONE : null)
+  const email   = agent.email ?? (eden ? EDEN_FALLBACK_EMAIL : null)
+  const address = agent.address ?? (eden ? EDEN_ADDRESS : null)
 
   return (
     <main style={{ background: 'var(--cream)' }}>
@@ -77,25 +78,33 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
             </h2>
             <div style={{ width: '32px', height: '1px', background: 'var(--gold)', marginBottom: '36px' }} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+              {phone && (
               <InfoItem label="Phone">
                 <a href={`tel:${phone.replace(/\D/g, '')}`} style={{ fontFamily: sans, fontSize: '15px', color: 'var(--charcoal)', textDecoration: 'none' }}>{phone}</a>
               </InfoItem>
+              )}
+              {email && (
               <InfoItem label="Email">
                 <a href={`mailto:${email}`} style={{ fontFamily: sans, fontSize: '15px', color: 'var(--charcoal)', textDecoration: 'none' }}>{email}</a>
               </InfoItem>
+              )}
+              {address && (
               <InfoItem label="Mailing Address">
                 <p style={{ fontFamily: sans, fontSize: '14px', color: 'var(--charcoal)', lineHeight: '1.6', margin: 0 }}>{address}</p>
               </InfoItem>
+              )}
+              {eden && (
               <InfoItem label="Hours">
                 <p style={{ fontFamily: sans, fontSize: '14px', color: 'var(--charcoal)', lineHeight: '1.6', margin: 0 }}>
                   Monday – Friday: 9am – 6pm PT<br />By appointment on weekends
                 </p>
               </InfoItem>
+              )}
             </div>
           </div>
 
           {/* Form */}
-          <ContactForm agentId={agentId} hotel={hotel} />
+          <ContactForm agentId={agentId} hotel={hotel} advisors={eden ? undefined : []} />
         </div>
       </section>
 

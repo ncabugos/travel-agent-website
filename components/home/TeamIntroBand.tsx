@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { EDEN } from '@/sites/eden/content'
 
 interface TeamIntroBandProps {
   agentId: string
@@ -9,14 +8,17 @@ interface TeamIntroBandProps {
   agencyName?: string | null
   tagline?: string | null
   learnMoreHref?: string
+  /** Eden's own site and the Eden-style demo keep Eden's headline and copy. */
+  edenContent?: boolean
 }
 
 export function TeamIntroBand({
   agentId,
-  photoUrl = EDEN.teamCircle,
+  photoUrl,
   agencyName,
   tagline,
   learnMoreHref,
+  edenContent = false,
 }: TeamIntroBandProps) {
   const serif = 'var(--font-serif)'
   const sans = 'var(--font-sans)'
@@ -128,7 +130,7 @@ export function TeamIntroBand({
               letterSpacing: '-0.01em',
             }}
           >
-            Have you found<br />your Eden?
+            {edenContent ? <>Have you found<br />your Eden?</> : <>Meet<br />{agencyName ?? 'our team'}</>}
           </h2>
 
           <p
@@ -142,7 +144,9 @@ export function TeamIntroBand({
             }}
           >
             {tagline ??
-              'Our team will help you find it. For years we have been helping our clients travel and live better — crafting journeys that are as unique as the people taking them.'}
+              (edenContent
+                ? 'Our team will help you find it. For years we have been helping our clients travel and live better — crafting journeys that are as unique as the people taking them.'
+                : 'We plan journeys that are as individual as the people taking them.')}
           </p>
 
           <Link

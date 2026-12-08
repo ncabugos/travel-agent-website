@@ -2,7 +2,6 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { EDEN } from '@/sites/eden/content'
 import { ObfuscatedContact } from '@/components/ui/ObfuscatedContact'
 
 interface ContactSectionProps {
@@ -30,8 +29,8 @@ export function ContactSection({
   address,
   agentId,
   base,
-  imageSrc = EDEN.collageFooter,
-  imageAlt = 'Eden For Your World',
+  imageSrc = '/media/hero images/four-seasons-CapFerrat-pool-hero.jpg',
+  imageAlt = 'Plan your trip',
 }: ContactSectionProps) {
   const linkBase = base ?? `/frontend/${agentId}`
   const serif = 'var(--font-serif)'

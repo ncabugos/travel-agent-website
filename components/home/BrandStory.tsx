@@ -6,6 +6,8 @@ interface BrandStoryProps {
   image1Alt?: string
   image2Src?: string
   image2Alt?: string
+  /** Eden's own site and the Eden-style demo keep Eden's headline and copy. */
+  edenContent?: boolean
 }
 
 const DEFAULT_IMG1 = 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=900&q=85'
@@ -16,6 +18,7 @@ export function BrandStory({
   image1Alt = 'Destination landscape',
   image2Src = DEFAULT_IMG2,
   image2Alt = 'Luxury villa interior',
+  edenContent = false,
 }: BrandStoryProps) {
   const serif = 'var(--font-serif)'
   const sans = 'var(--font-sans)'
@@ -126,9 +129,18 @@ export function BrandStory({
               letterSpacing: '-0.01em',
             }}
           >
-            Offering a bit of&nbsp;<br />
-            <em>&ldquo;Eden&rdquo;</em>&nbsp;to the<br />
-            discerning world traveler
+            {edenContent ? (
+              <>
+                Offering a bit of&nbsp;<br />
+                <em>&ldquo;Eden&rdquo;</em>&nbsp;to the<br />
+                discerning world traveler
+              </>
+            ) : (
+              <>
+                A better way<br />
+                to travel
+              </>
+            )}
           </h2>
 
           {/* Gold rule */}
@@ -165,7 +177,9 @@ export function BrandStory({
               color: 'var(--warm-gray)',
             }}
           >
-            We&rsquo;ll help you find Eden anywhere you want to go — whether
+            {edenContent
+              ? <>We&rsquo;ll help you find Eden anywhere you want to go — whether</>
+              : <>We&rsquo;ll plan it wherever you want to go, whether</>}{' '}
             you&rsquo;re looking to embark on a classic cultural exploration of
             Italy or France, a luxury spa vacation on a tropical resort, or a
             boots-on-the-ground adventure through the Amazon rainforest.

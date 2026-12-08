@@ -73,7 +73,7 @@ Scope: move Eden-only content and page bodies into `sites/eden/`. No image moves
 - [ ] Check edenforyourworld.com after deploy
 
 Follow-ups, not in this PR:
-- Other `frontend` accounts show Eden's team, logo and testimonials. Needs a neutral default before the next Single Agent signup lands on this template.
+- [x] Other `frontend` accounts showed Eden's team, logo and testimonials. Fixed 2026-12-07: they now get neutral content from their own account record. Details in `sites/eden/NOTES.md`.
 - Eden is keyed by account id, not `bespoke_layout`. Switching needs a production write and changes onboarding behaviour.
 - Eden's images stay at `public/assets/eden/` and `public/media/eden/`.
 
@@ -87,3 +87,4 @@ Follow-ups, not in this PR:
 - Wine & Wellness (PR 33): moved, live domain checked. Scroll animations below the first screen not checked.
 - Eden: content and About page moved to `sites/eden/`. The shared `frontend` template stays with the platform. Text, images, links and meta tags compared before and after on six pages (home, about, press, journal, resources, contact) for Eden, the other `frontend` account and `demo-agent`: no differences. One hotel program page compared against the live site: same. Not compared: journal post pages and hotel detail pages, which this change does not touch.
 - Found along the way: other `frontend` accounts show Eden's content. Open item in `sites/eden/NOTES.md`.
+- Template fix: Eden and `demo-agent` compared before and after on six pages each, no differences. The other `frontend` account checked on five pages and one hotel program page for any Eden name, address, phone, licence number, award or image: none left except the default share image set in `lib/seo.ts`. Home, About and a program page viewed across 375, 768 and 1280, with no sideways overflow at any width. The mobile menu was not opened.

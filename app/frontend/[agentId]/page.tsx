@@ -15,7 +15,7 @@ import { ContactSection } from '@/components/home/ContactSection'
 import { getBlogPosts } from '@/lib/blog'
 import { ProgramLogoGrid } from '@/components/hotel-programs/ProgramLogoGrid'
 import { getAgentHotelPrograms } from '@/lib/hotel-programs'
-import { EDEN, EDEN_INSTAGRAM_HANDLE, getEdenHeroSlides } from '@/sites/eden/content'
+import { EDEN, EDEN_INSTAGRAM_HANDLE, getEdenHeroSlides, showsEdenContent } from '@/sites/eden/content'
 import { buildMetadata, getSeoFacts } from '@/lib/seo'
 import { JsonLd, travelAgencySchema, leadAdvisorSchema } from '@/components/seo/JsonLd'
 import { tenantBase } from '@/lib/tenant-paths'
@@ -39,6 +39,34 @@ export async function generateMetadata({ params }: PageProps) {
   })
 }
 
+// Hero slides for every account that is not Eden or the Eden-style demo.
+const getDefaultHeroSlides = (base: string) => [
+  {
+    src: '/media/hero images/four-seasons-yacht-hero.jpg',
+    alt: 'Yacht at sea',
+    headline: 'Where the World\nBecomes Extraordinary',
+    subheadline: 'Bespoke journeys crafted for the discerning traveller.',
+    ctaLabel: 'Start Planning',
+    ctaHref: `${base}/contact`,
+  },
+  {
+    src: '/media/hero images/four-seasons-taormina-pool-hero.jpg',
+    alt: 'Four Seasons Taormina pool overlooking the sea',
+    headline: 'Every Detail.\nPerfectly Curated.',
+    subheadline: 'From overwater villas to private safari concessions.',
+    ctaLabel: 'Explore Programs',
+    ctaHref: `${base}/resources`,
+  },
+  {
+    src: '/media/hero images/four-seasons-sayan-hero.jpg',
+    alt: 'Four Seasons Sayan resort',
+    headline: 'Life is Short.\nTravel Beautifully.',
+    subheadline: 'Preferred benefits at the world\'s finest hotels.',
+    ctaLabel: 'Start Planning',
+    ctaHref: `${base}/contact`,
+  },
+]
+
 export default async function AgentHomePage({ params }: PageProps) {
   const { agentId } = await params
 
@@ -54,6 +82,7 @@ export default async function AgentHomePage({ params }: PageProps) {
   const serif = 'var(--font-serif)'
   const sans = 'var(--font-sans)'
   const base = tenantBase(agent)
+  const eden = showsEdenContent(agent)
 
   const advisorSchema = leadAdvisorSchema(agent)
   const homeSchemas = [travelAgencySchema(agent), advisorSchema].filter(Boolean) as object[]
@@ -66,17 +95,18 @@ export default async function AgentHomePage({ params }: PageProps) {
           1. HERO SLIDER — full-viewport cinematic slider
              CNT badge: bottom-left (luxury editorial standard)
           ───────────────────────────────────────────────────────────────────── */}
-      <HeroSlider slides={getEdenHeroSlides(base)} showBadge={true} />
+      <HeroSlider slides={eden ? getEdenHeroSlides(base) : getDefaultHeroSlides(base)} showBadge={eden} />
 
       {/* ─────────────────────────────────────────────────────────────────────
           2. TEAM INTRO BAND — warm gold section with portrait + tagline
           ───────────────────────────────────────────────────────────────────── */}
       <TeamIntroBand
         agentId={agentId}
-        photoUrl={agent.avatar_url ?? EDEN.teamCircle}
+        photoUrl={agent.avatar_url ?? (eden ? EDEN.teamCircle : null)}
         agencyName={agent.agency_name}
         tagline={agent.tagline}
         learnMoreHref={`${base}/about`}
+        edenContent={eden}
       />
 
       {/* ─────────────────────────────────────────────────────────────────────
@@ -87,17 +117,18 @@ export default async function AgentHomePage({ params }: PageProps) {
         image1Alt="Four Seasons pool"
         image2Src="/media/hotel-programs/four-seasons/fs-taormina-pool-couple-1080x1350.jpg"
         image2Alt="Four Seasons Taormina pool couple"
+        edenContent={eden}
       />
 
       {/* ─────────────────────────────────────────────────────────────────────
           4. WHY TRAVEL WITH US — 3-pillar cream section
           ───────────────────────────────────────────────────────────────────── */}
-      <WhyTravelWithUs agentId={agentId} learnMoreHref={`${base}/about`} />
+      <WhyTravelWithUs agentId={agentId} learnMoreHref={`${base}/about`} edenContent={eden} />
 
       {/* ─────────────────────────────────────────────────────────────────────
           5. CURATED EXPERIENCES — 3-col blog journal grid
           ───────────────────────────────────────────────────────────────────── */}
-      <CuratedExperiences posts={blogPosts} agentId={agentId} base={base} />
+      <CuratedExperiences posts={blogPosts} agentId={agentId} base={base} showPlaceholders={eden} />
 
       {/* ─────────────────────────────────────────────────────────────────────
           6. EXCLUSIVE HOTEL PROGRAMS — logo grid on white
@@ -181,11 +212,12 @@ export default async function AgentHomePage({ params }: PageProps) {
       {/* ─────────────────────────────────────────────────────────────────────
           7. CLIENT TESTIMONIALS — auto-advancing carousel
           ───────────────────────────────────────────────────────────────────── */}
-      <TestimonialsCarousel />
+      {eden && <TestimonialsCarousel />}
 
       {/* ─────────────────────────────────────────────────────────────────────
           8. SOCIAL FEED — 3×2 IG grid + dark panel
           ───────────────────────────────────────────────────────────────────── */}
+      {eden && (
       <SocialFeed
         instagramHandle={
           agent.instagram_url
@@ -196,6 +228,7 @@ export default async function AgentHomePage({ params }: PageProps) {
         youtubeUrl={agent.youtube_url}
         agentId={agentId}
       />
+      )}
 
       {/* ─────────────────────────────────────────────────────────────────────
           9. CONTACT / PLAN YOUR TRIP — 2-col, image + contact info
@@ -206,6 +239,7 @@ export default async function AgentHomePage({ params }: PageProps) {
         address={agent?.address}
         agentId={agentId}
         base={base}
+        {...(eden ? { imageSrc: EDEN.collageFooter, imageAlt: 'Eden For Your World' } : {})}
       />
 
     </main>

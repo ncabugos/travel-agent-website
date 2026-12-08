@@ -13,6 +13,8 @@ interface Pillar {
 interface WhyTravelWithUsProps {
   learnMoreHref?: string
   agentId: string
+  /** Eden's own site and the Eden-style demo keep Eden's icon and copy. */
+  edenContent?: boolean
 }
 
 function EdenWingIcon() {
@@ -27,25 +29,47 @@ function EdenWingIcon() {
   )
 }
 
-const PILLARS: Pillar[] = [
-  {
-    icon: <EdenWingIcon />,
-    title: 'Expert Advisors',
-    body: "We've visited over 90 countries to ensure the best experiences for our clients. Our advisors have been there — and done that.",
-  },
-  {
-    icon: <EdenWingIcon />,
-    title: 'Customized Service',
-    body: "We'll hold your hand through the planning process with personalised travel bookings designed to fit your unique curiosities and needs.",
-  },
-  {
-    icon: <EdenWingIcon />,
-    title: 'Global Connections',
-    body: "We've got friends in high places — ensuring the best perks, exclusive access, and preferential treatment throughout your journey.",
-  },
-]
+/** Plain gold mark for accounts without their own icon. */
+function PillarMark() {
+  return (
+    <span
+      aria-hidden
+      style={{
+        display: 'block',
+        width: 14,
+        height: 14,
+        border: '1px solid #B5945A',
+        transform: 'rotate(45deg)',
+        margin: '17px',
+      }}
+    />
+  )
+}
 
-export function WhyTravelWithUs({ agentId, learnMoreHref }: WhyTravelWithUsProps) {
+const pillars = (edenContent: boolean): Pillar[] => {
+  const icon = edenContent ? <EdenWingIcon /> : <PillarMark />
+  return [
+    {
+      icon,
+      title: 'Expert Advisors',
+      body: edenContent
+        ? "We've visited over 90 countries to ensure the best experiences for our clients. Our advisors have been there — and done that."
+        : 'We know the destinations and the people who run the hotels, so your plans rest on first-hand advice.',
+    },
+    {
+      icon,
+      title: 'Customized Service',
+      body: "We'll hold your hand through the planning process with personalised travel bookings designed to fit your unique curiosities and needs.",
+    },
+    {
+      icon,
+      title: 'Global Connections',
+      body: "We've got friends in high places — ensuring the best perks, exclusive access, and preferential treatment throughout your journey.",
+    },
+  ]
+}
+
+export function WhyTravelWithUs({ agentId, learnMoreHref, edenContent = false }: WhyTravelWithUsProps) {
   const serif = 'var(--font-serif)'
   const sans = 'var(--font-sans)'
   const href = learnMoreHref ?? `/frontend/${agentId}/about`
@@ -96,7 +120,7 @@ export function WhyTravelWithUs({ agentId, learnMoreHref }: WhyTravelWithUsProps
           }}
           className="why-pillars-grid"
         >
-          {PILLARS.map(({ icon, title, body }, i) => (
+          {pillars(edenContent).map(({ icon, title, body }, i) => (
             <div
               key={title}
               style={{
