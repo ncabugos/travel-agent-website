@@ -2,8 +2,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { MockAgent } from '@/lib/mock-data'
 import { getAgentHotelPrograms } from '@/lib/hotel-programs'
-import { RELAXURY } from '@/sites/relaxury/content'
+import { RELAXURY, visibleItems } from '@/sites/relaxury/content'
 import { RelaxuryPress } from '@/sites/relaxury/components/RelaxuryPress'
+import { RelaxuryTestimonials } from '@/sites/relaxury/components/RelaxuryTestimonials'
 
 /** Relaxury Travel by Josie: home page. Selected by `bespoke_layout = 'relaxury'`. */
 export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgent; agentId: string }) {
@@ -108,6 +109,8 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
           </div>
         </div>
       </section>
+
+      <RelaxuryTestimonials items={visibleItems(c.testimonials, agent)} />
 
       {/* Photo band */}
       <div className="rlx-img rlx-band">

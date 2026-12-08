@@ -35,6 +35,20 @@ export interface RelaxuryPressItem {
   confirmed: boolean
 }
 
+/**
+ * Placeholder items (`placeholder: true`) show only on the preview URL. Once
+ * `custom_domain` is set they are filtered out, and a section with nothing
+ * left is not rendered. Replace them with real content in this file; no code
+ * change is needed.
+ */
+export interface RelaxuryTestimonial {
+  quote: string
+  /** First name only. */
+  author: string
+  trip: string
+  placeholder: boolean
+}
+
 export const RELAXURY = {
   advisor: {
     name: 'Josie Schiavone',
@@ -129,6 +143,13 @@ export const RELAXURY = {
     { title: 'Travel as a VIP', text: 'Arrive to upgrades and amenities, with Josie on call until final checkout.' },
   ],
 
+  // Waiting on 3 to 5 client quotes from Josie (first name and trip).
+  testimonials: [
+    { quote: '[Placeholder: client quote]', author: '[First name]', trip: '[Trip]', placeholder: true },
+    { quote: '[Placeholder: client quote]', author: '[First name]', trip: '[Trip]', placeholder: true },
+    { quote: '[Placeholder: client quote]', author: '[First name]', trip: '[Trip]', placeholder: true },
+  ] as RelaxuryTestimonial[],
+
   press: [
     {
       outlet: 'The Washington Post',
@@ -191,6 +212,14 @@ export const RELAXURY = {
     '/get-started': '/contact',
   } as Record<string, string>,
 } as const
+
+/** Drops placeholder items once the site is on its own domain. */
+export function visibleItems<T extends { placeholder: boolean }>(
+  items: readonly T[],
+  agent: { custom_domain?: string | null },
+): T[] {
+  return agent.custom_domain ? items.filter((i) => !i.placeholder) : [...items]
+}
 
 /** True when this agent's site is the Relaxury build. */
 export const isRelaxury = (agent: { bespoke_layout?: string | null } | null | undefined): boolean =>
