@@ -105,7 +105,7 @@
 ## 8. Definition of done
 
 - [x] `npx tsc --noEmit`, eslint on changed files and `npm run build` pass. (The first build run stopped on the Next.js 16.4.3 security advisory notice; the retry passed. Upgrade is a separate open item in `sites/relaxury/NOTES.md`.)
-- [ ] Preview deploy for the branch (needs push). Her URL above is production and changes only after merge.
+- [x] Preview deploy: https://travel-agent-website-ks3m0xnxm-cabugosb3-3616s-projects.vercel.app/t2/e0beccda-862c-413d-a988-757344261ea7 (Vercel login required). Her URL above is production and changes only after merge.
 - [x] Home checked at 375, 768, 1280. About, Contact, Plan a trip and Hotels pick up the warmer cream: checked at 1280 and 375, no page overflow.
 - [x] t2-demo HTML identical before and after apart from a per-request id; no `rlx-` markup on t2-demo.
 - [x] `/destinations` still 404 on her site.
