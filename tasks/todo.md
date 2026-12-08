@@ -31,14 +31,16 @@ Search Console showed "Couldn't fetch" for the sitemap. The Sitemaps API showed 
 - [x] Helper site name corrected to "Elite Advisor Hub"
 - [x] UTM parameters removed from the two blog post CTA links; `withUtm` deleted (clicks still tracked by `insights_cta_click`)
 - [x] `CLAUDE.md` production URL corrected to www
+- [x] Footer and demo banner links point at www
 - [ ] After merge: recheck live `sitemap.xml`, `robots.txt`, canonical and og:url on `www`
 - [ ] Operator, Search Console: delete the `sitemap.xml.` row (typo from May 21)
 - [ ] Operator, Search Console: submit `https://www.eliteadvisorhub.com/sitemap.xml`
 - [ ] Operator, Search Console: request indexing for `/for-advisors`, `/for-agencies`, `/demo`, `/get-started` on `www`
 - [ ] Optional, Vercel: set `NEXT_PUBLIC_SITE_URL` to the www address and make the bare-domain redirect permanent (308)
+- [ ] Decide: unpublish the three posts merged into `ai-search-for-travel-advisors` in July (`geo-for-travel-advisors-get-cited`, `static-website-costs-you-clients`, `is-ai-describing-your-practice-accurately`). They are still `published`, so they sit in the sitemap, RSS, llms.txt and the blog listing, and each one redirects
 - [ ] Decide: discard the uncommitted Nov 30 attempt in `.claude/worktrees/seo-www-internal-links` (superseded by PR 44)
 
-**Review.** Local run with `VERCEL_ENV=production` and the bare-domain env var: robots, all 44 sitemap URLs, canonical and og:url are `www` and match each sitemap entry. tsc and eslint clean. Not proven on the live site until PR 44 deploys.
+**Review.** Local dev-mode run with `VERCEL_ENV=production` and the bare-domain env var: robots and all 44 sitemap URLs are `www`. Of the 44 pages, 41 load, and on each the canonical and og:url equal the sitemap entry. The other three redirect (merged posts, see above; same on the live site). tsc clean. eslint reports one error in `app/schedule-consultation/page.tsx` (`Date.now()` during render), on a line already on main. No production build was run locally. Not proven on the live site until PR 44 deploys.
 
 # Form spam protection (Sept 16, 2026)
 
