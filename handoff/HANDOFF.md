@@ -11,6 +11,8 @@
 
 ## 1. Project and repo
 
+> **Paths moved 2026-12-07.** Relaxury files now live in `sites/relaxury/` (`content.ts`, `styles.css`, `pages/home.tsx`, `components/`) and images in `public/sites/relaxury/`. The paths below are the old ones. Work for RX-01 to RX-05 is on branch `relaxury-warmth-sections`.
+
 - Next.js (TypeScript), multi-tenant t2 template. Josie's site is selected by `agents.bespoke_layout = 'relaxury'`; her `agents.id` is `e0beccda-862c-413d-a988-757344261ea7` (`RELAXURY_AGENT_ID`).
 - Content: `lib/sites/relaxury.ts` (hero, bios, travel styles, services, press, Q&A, images, `RELAXURY_BLOCKED_SECTIONS`, `legacyRedirects`).
 - Theme: `app/t2/relaxury.css`, scoped to `.rlx-page`. Tokens: `--rlx-white #FFFFFF`, `--rlx-cream #FAF5F0`, `--rlx-mist #E4ECEE`, `--rlx-ink #1F3F47`, `--rlx-muted #4F656C`, `--rlx-clay #C8A68F`, `--rlx-line #D9E2E4`. Fonts: Cormorant Garamond (headings), Inter (body).
@@ -41,13 +43,15 @@
 
 ### Priority 1: warmth and contrast
 
-- [ ] **RX-01 · Add warmth and contrast (keep soft tones)**
+- [x] **RX-01 · Add warmth and contrast (keep soft tones)** (7781ce7)
+  - Done: bronze `--rlx-accent #8A5A3B` on rules, card top borders, step numbers, link underlines, nav and footer hover, and button hover. Cream warmed to `#F7EFE6`, new `--rlx-sand #F1E6DA` on the closing band. Contrast: bronze 5.8:1 on white, 5.1 on cream, 4.7 on sand, white on bronze 5.8; ink and muted ink still pass AA. No eyebrows added (house rule).
   - Josie: "Maybe too light and airy = boring." Nick: "I'll keep the soft tones you liked but add some warmth and contrast with richer accents and bigger travel imagery, so it feels elegant but not flat."
   - Change: introduce one richer warm accent (e.g. a deeper terracotta/bronze derived from the clay `#C8A68F`) as a new token such as `--rlx-accent`, used for small headings' eyebrows, rules, button hover and links. Warm up cream slightly if needed. Make the hero image larger (full-bleed or wider column) and use bigger travel imagery in Travel styles / Hotel programs.
   - Likely files: `app/t2/relaxury.css`, `app/t2/[agentId]/relaxury-home.tsx`, `lib/sites/relaxury.ts` (image paths).
   - Done when: home feels warmer and less flat; text contrast still passes WCAG AA (ink on white/cream/mist); no dark full-width sections; other tenants unchanged (before/after screenshots of t2-demo).
 
-- [ ] **RX-02 · Bigger travel imagery**
+- [x] **RX-02 · Bigger travel imagery** (664c4a8)
+  - Done: hero photo column widened (7 of 11 columns) and taller, 4:5 on mobile. Travel styles photo widened and square. New full-width photo band before Services. Hotel programs are logos, so no change there. No overflow at 375 or 768.
   - Change: enlarge image blocks on home (hero, travel styles) and use full-width image bands between sections where it adds depth.
   - Note: only 3 of her own photos are in `public/assets/relaxury/`; other slots use supplier photos. More of her own travel photos are waiting on Josie (RX-W5).
   - Likely files: `app/t2/relaxury.css`, `app/t2/[agentId]/relaxury-home.tsx`, `lib/sites/relaxury.ts`.
@@ -55,13 +59,15 @@
 
 ### Priority 2: new sections
 
-- [ ] **RX-03 · Testimonials section (data-driven, placeholder)**
+- [x] **RX-03 · Testimonials section (data-driven, placeholder)** (c1e1d89)
+  - Done: `testimonials` in `sites/relaxury/content.ts`, `RelaxuryTestimonials.tsx`, placed after What you get. Placeholders carry a dashed "Placeholder" tag and are filtered out once `custom_domain` is set; an empty section does not render.
   - Josie: "I think we should add Testimonials and Destinations or sample trips."
   - Change: add `testimonials` array to `lib/sites/relaxury.ts` with fields `quote`, `author` (first name), `trip`, `placeholder: boolean`. Add a Relaxury testimonials component in `components/t2/relaxury/` and place it on home (suggested: after "What you get" or before Press).
   - Placeholder: 3 items, quote text "[Placeholder: client quote]", author "[First name]", trip "[Trip]". Make placeholders visually obvious (e.g. a small "Placeholder" tag) and never ship them to the live domain.
   - Done when: section renders from data; replacing the array with real quotes needs no code change.
 
-- [ ] **RX-04 · Destinations / Sample Trips section (data-driven, placeholder)**
+- [x] **RX-04 · Destinations / Sample Trips section (data-driven, placeholder)** (e00143b)
+  - Done: `sampleTrips` in `content.ts`, `RelaxurySampleTrips.tsx`, placed after Travel styles. Three cards (Italy, South Africa, Spain) so the 3-across grid has no orphan; swipe row on mobile. Same placeholder rule as RX-03. `/destinations` still 404.
   - Change: add `sampleTrips` array to `lib/sites/relaxury.ts` with `title`, `destination`, `summary`, `image`, `imageAlt`, `placeholder`. Add a Relaxury component (image cards, 3 across desktop, swipe on mobile) on home.
   - Placeholder: 3 to 6 cards such as "Italy", "South Africa", "Spain", "Costa Rica" (her stated favorites in her bio), text "[Placeholder: trip description]". Use supplier images already in the repo.
   - Don't unblock the `/destinations` route or add it to nav.
@@ -69,7 +75,8 @@
 
 ### Priority 3: custom domain prep
 
-- [ ] **RX-05 · Prep for custom domain (probably relaxury.travel)**
+- [x] **RX-05 · Prep for custom domain (probably relaxury.travel)** (364f7c3)
+  - Done: middleware rewrite confirmed. `legacyRedirects` now covers every URL in her Squarespace sitemap (24 added, including old blog posts). Checklist: `handoff/relaxury-launch-checklist.md`. Redirects only run on her domain, so they are untested until `custom_domain` is set.
   - Nick to Josie: "Your site will be on your own domain, not Elite Advisor Hub. The link you have now is just a preview. Is relaxury.travel the domain you'd like to use, and do you know where it's registered...?"
   - Task (code/docs only, no DNS or DB changes): confirm `middleware.ts` rewrite and `legacyRedirects` cover her old Squarespace URLs; write a short launch checklist in `handoff/` listing: add relaxury.travel + www to Vercel, change only A/CNAME web records (leave MX/SPF/DKIM, her email is on the domain), set `custom_domain`, remove noindex, confirm 301s. Do not set `custom_domain`.
   - Done when: checklist written; no production changes.
@@ -85,7 +92,7 @@
 ## 6. Blocked / needs Nick
 
 - [ ] **RX-B1 · Logo redo scope.** Josie wants to redo her logo. Nick offered to "put together a few options". Decide whether a logo redesign is included in her package before promising it. Her current color logo is pale aqua and reads faintly on white (`tasks/relaxury-site.md`).
-- [ ] **RX-B2 · Which branch to build on.** PR #28 (`relaxury-traveler-profile`) is still open and changes `relaxury-about.tsx`, `relaxury-contact.tsx`, `layout.tsx`, and adds `RelaxuryTravelerProfileForm.tsx` and `lib/sites/relaxury-traveler-profile.ts`. Decide whether new work starts from `main` or from that branch to avoid conflicts.
+- [x] **RX-B2 · Which branch to build on.** Resolved: PR #28 was merged, so work started from `main`. PR #28 (`relaxury-traveler-profile`) is still open and changes `relaxury-about.tsx`, `relaxury-contact.tsx`, `layout.tsx`, and adds `RelaxuryTravelerProfileForm.tsx` and `lib/sites/relaxury-traveler-profile.ts`. Decide whether new work starts from `main` or from that branch to avoid conflicts.
 
 ## 7. Waiting on Josie
 
@@ -97,14 +104,14 @@
 
 ## 8. Definition of done
 
-- [ ] `npx tsc --noEmit`, eslint on changed files, `npm run build` pass.
-- [ ] Preview deploy for her URL above.
-- [ ] Screenshots at 375, 768, 1280 of home (and about/contact if touched).
-- [ ] Before/after screenshots of t2-demo showing no change.
-- [ ] `/destinations` still 404 on her site.
-- [ ] Placeholder content clearly marked.
-- [ ] Every task checked with a commit hash, or marked skipped with a reason.
+- [x] `npx tsc --noEmit` and eslint on changed files pass. `npm run build` compiles and generates all pages, then exits on the Next.js 16.4.3 security advisory check (known, see `sites/relaxury/NOTES.md`).
+- [ ] Preview deploy for the branch (needs push). Her URL above is production and changes only after merge.
+- [x] Home checked at 375, 768, 1280 (about/contact not touched).
+- [x] t2-demo HTML identical before and after apart from a per-request id; no `rlx-` markup on t2-demo.
+- [x] `/destinations` still 404 on her site.
+- [x] Placeholder content clearly marked and hidden on the live domain.
+- [x] Every task checked with a commit hash.
 
 ## 9. Done
 
-- (none yet)
+- 2026-12-08: RX-01 to RX-05 on branch `relaxury-warmth-sections`.

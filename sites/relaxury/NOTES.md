@@ -190,3 +190,13 @@ Open points
 - Leads no longer land in TravelJoy. They arrive by email and are saved to the `inquiries` table.
 - Not carried over: the drawn signature and the hotel loyalty program picker. The three agreements are required checkboxes.
 - The form collects passport names and birthdates, stored in `inquiries` and sent by email.
+
+## Warmth and new sections (2026-12-08, branch relaxury-warmth-sections)
+
+From Josie's Dec 2 feedback ("too light and airy = boring"). Brief: `handoff/HANDOFF.md`.
+
+- [x] Bronze accent `--rlx-accent #8A5A3B`, warmer cream, sand closing band (RX-01)
+- [x] Larger hero and travel styles photos, full-width photo band (RX-02)
+- [x] Testimonials and Sample trips from `content.ts`; placeholders show only while `custom_domain` is null (RX-03, RX-04)
+- [x] All old Squarespace URLs redirected; launch checklist in `handoff/relaxury-launch-checklist.md` (RX-05)
+- [ ] Real quotes and trips from Josie replace the placeholders
