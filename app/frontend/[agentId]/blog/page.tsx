@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation'
 import { VideoGrid } from '@/components/journal/VideoGrid'
 import { JsonLd, blogSchema, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { tenantBase } from '@/lib/tenant-paths'
+import { EDEN_YOUTUBE_HANDLE } from '@/sites/eden/content'
 
 interface PageProps {
   params: Promise<{ agentId: string }>
@@ -43,7 +44,7 @@ export default async function BlogPage({ params }: PageProps) {
 
   const [posts, videos] = await Promise.all([
     getBlogPosts(agentId),
-    getChannelVideos('edenforyourworld', 9),
+    getChannelVideos(EDEN_YOUTUBE_HANDLE, 9),
   ])
 
   const base = tenantBase(agent)

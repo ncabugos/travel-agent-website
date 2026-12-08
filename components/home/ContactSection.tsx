@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { EDEN } from '@/lib/media-library'
+import { EDEN } from '@/sites/eden/content'
 import { ObfuscatedContact } from '@/components/ui/ObfuscatedContact'
 
 interface ContactSectionProps {

@@ -205,36 +205,6 @@ export const SUPPLIER_LOGOS = {
   pureGermanyWhite:     m('/media/suppliers/logos/pure-germany-white.png'),
 } as const
 
-// ─── Eden Brand Assets ────────────────────────────────────────────────────────
-
-export const EDEN = {
-  // Logos
-  logoGold:         m('/media/eden/logos/eden-gold-header.png'),
-  logoWing:         m('/media/eden/logos/eden-wing-gold.png'),
-  condeNast2026:    m('/media/eden/logos/conde-nast-2026.png'),
-  virtuoso:         m('/media/eden/logos/virtuoso-new.png'),
-
-  // Home page category cards
-  cruisesCard:      m('/media/eden/cruises-card.jpg'),
-  destinationsCard: m('/media/eden/destinations-card.jpg'),
-  hotelsCard:       m('/media/eden/hotels-card.jpg'),
-  youtubeBg:        m('/media/eden/youtube-bg.jpg'),
-  collageFooter:    m('/media/eden/collage-footer.jpg'),
-
-  // Team
-  teamCircle:       m('/media/eden/team/team-eden-circle.png'),
-
-  // Instagram placeholders (used until real IG API data loads)
-  instagram: [
-    m('/media/eden/instagram/eden-instagram-1.jpeg'),
-    m('/media/eden/instagram/eden-instagram-2.jpeg'),
-    m('/media/eden/instagram/eden-instagram-3.jpeg'),
-    m('/media/eden/instagram/eden-instagram-4.jpeg'),
-    m('/media/eden/instagram/eden-instagram-5.jpeg'),
-    m('/media/eden/instagram/eden-instagram-6.jpeg'),
-  ],
-} as const
-
 // ─── Utility ──────────────────────────────────────────────────────────────────
 
 /**

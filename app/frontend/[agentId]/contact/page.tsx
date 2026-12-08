@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { getAgentProfile } from '@/lib/suppliers'
 import { notFound } from 'next/navigation'
+import { EDEN_FALLBACK_EMAIL } from '@/sites/eden/content'
 import { ContactForm } from '@/components/contact/ContactForm'
 import { JsonLd, contactPageSchema } from '@/components/seo/JsonLd'
 
@@ -48,7 +49,7 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
   if (!agent) notFound()
 
   const phone   = agent.phone ?? '+1 (562) 856-8603'
-  const email   = agent.email ?? 'info@edenfyw.com'
+  const email   = agent.email ?? EDEN_FALLBACK_EMAIL
   const address = agent.address ?? '5318 E. 2nd St. #520, Long Beach, CA 90803'
 
   return (

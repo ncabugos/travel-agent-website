@@ -10,6 +10,7 @@ import { DemoSignupBanner } from '@/components/ui/DemoSignupBanner'
 import { isDemoSlug, isIndexableTenantSlug } from '@/lib/demo-agents'
 import { tenantBase } from '@/lib/tenant-paths'
 import { encodeContact } from '@/lib/obfuscate'
+import { EDEN_FALLBACK_EMAIL } from '@/sites/eden/content'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -88,7 +89,7 @@ export default async function AgentFrontendLayout({ children, params }: LayoutPr
         agencyName={agent?.agency_name ?? 'Luxury Travel'}
         base={base}
         phoneEncoded={encodeContact(agent?.phone ?? '+1 (562) 856-8603')}
-        emailEncoded={encodeContact(agent?.email ?? 'info@edenfyw.com')}
+        emailEncoded={encodeContact(agent?.email ?? EDEN_FALLBACK_EMAIL)}
         address={agent?.address}
         cstNumber={agent?.cst_number}
         instagram={social.instagram}

@@ -7,6 +7,7 @@ import { ProgramLogoGrid } from '@/components/hotel-programs/ProgramLogoGrid'
 import { HotelDirectoryEden } from '@/components/hotel-programs/HotelDirectoryEden'
 import { notFound } from 'next/navigation'
 import { tenantBase } from '@/lib/tenant-paths'
+import { isEden, EDEN_SEO } from '@/sites/eden/content'
 
 interface PageProps {
   params: Promise<{ agentId: string }>
@@ -17,19 +18,19 @@ export async function generateMetadata({ params }: PageProps) {
   const agent = await getAgentProfile(agentId)
   if (!agent) return { title: 'Exclusive Hotel Programs' }
   const { buildMetadata } = await import('@/lib/seo')
-  const isEden = agent.id === '2e18df43-171a-4565-b840-aade259cab69'
+  const eden = isEden(agent)
   return buildMetadata({
     agent,
     title: 'Exclusive Hotel Programs',
-    description: isEden
-      ? 'Four Seasons Preferred, Belmond Bellini, Rosewood Elite, Aman, Mandarin Fan Club & more — invitation-only luxury hotel benefits through Eden For Your World.'
+    description: eden
+      ? EDEN_SEO.resources.description
       : `Unlock VIP benefits at the world's finest hotels — upgrades, breakfast, resort credits — through ${agent.agency_name}.`,
     path: 'resources',
-    ogTitle: isEden
-      ? '18 Invitation-Only Luxury Hotel Programs | Eden For Your World'
+    ogTitle: eden
+      ? EDEN_SEO.resources.ogTitle
       : `Exclusive Hotel Programs | ${agent.agency_name}`,
-    ogDescription: isEden
-      ? 'Access exclusive benefits at Four Seasons, Belmond, Dorchester, Rosewood, Mandarin Oriental, Peninsula, Aman, Rocco Forte and more — only through Virtuoso.'
+    ogDescription: eden
+      ? EDEN_SEO.resources.ogDescription
       : undefined,
   })
 }

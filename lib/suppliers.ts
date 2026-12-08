@@ -13,8 +13,7 @@ const COAST_COMPASS_DEMO_ID = 'coast-compass-demo'
 const LIDO_COLLECTIVE_DEMO_ID = 'lido-collective'
 const CASA_SOLIS_DEMO_ID = 'casa-solis'
 
-/** Eden For Your World — real beta client agent ID (DB record via migration 021) */
-export const EDEN_AGENT_ID = '2e18df43-171a-4565-b840-aade259cab69'
+export { EDEN_AGENT_ID } from '@/sites/eden/content'
 const isDemo    = (agentId: string) =>
   agentId === DEMO_ID || !process.env.NEXT_PUBLIC_SUPABASE_URL
 const isT2Demo  = (agentId: string) => agentId === T2_DEMO_ID

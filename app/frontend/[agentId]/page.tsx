@@ -15,7 +15,7 @@ import { ContactSection } from '@/components/home/ContactSection'
 import { getBlogPosts } from '@/lib/blog'
 import { ProgramLogoGrid } from '@/components/hotel-programs/ProgramLogoGrid'
 import { getAgentHotelPrograms } from '@/lib/hotel-programs'
-import { EDEN } from '@/lib/media-library'
+import { EDEN, EDEN_INSTAGRAM_HANDLE, getEdenHeroSlides } from '@/sites/eden/content'
 import { buildMetadata, getSeoFacts } from '@/lib/seo'
 import { JsonLd, travelAgencySchema, leadAdvisorSchema } from '@/components/seo/JsonLd'
 import { tenantBase } from '@/lib/tenant-paths'
@@ -38,51 +38,6 @@ export async function generateMetadata({ params }: PageProps) {
     ogDescription: facts.brandTagline + (facts.memberOf?.some(m=>m.name==='Virtuoso') ? ' A Virtuoso Member Agency.' : ''),
   })
 }
-
-// ── Hero Slides ─────────────────────────────────────────────────────────────
-const getHeroSlides = (base: string) => [
-  {
-    src: '/assets/eden/overwater-bungalow-hero.jpg',
-    alt: 'Overwater bungalow at sunset',
-    headline: 'Where the World\nBecomes Extraordinary',
-    subheadline: 'Bespoke journeys crafted for the discerning traveller.',
-    ctaLabel: 'Start Planning',
-    ctaHref: `${base}/contact`,
-  },
-  {
-    src: '/media/hero images/four-seasons-taormina-pool-hero.jpg',
-    alt: 'Four Seasons Taormina pool overlooking the sea',
-    headline: 'Every Detail.\nPerfectly Curated.',
-    subheadline: 'From overwater villas to private safari concessions.',
-    ctaLabel: 'Explore Programs',
-    ctaHref: `${base}/resources`,
-  },
-  {
-    src: '/media/hero images/four-seasons-sayan-hero.jpg',
-    alt: 'Four Seasons Sayan resort',
-    headline: 'Life is Short.\nTravel Beautifully.',
-    subheadline: 'As a Virtuoso member, we unlock exclusive benefits at the world\'s finest hotels.',
-    ctaLabel: 'Start Planning',
-    ctaHref: `${base}/contact`,
-  },
-  // Eden-specific slides
-  {
-    src: '/media/hotel-programs/four-seasons/fs-maui-ocean_suite-3840x2160.jpg',
-    alt: 'Four Seasons Maui Ocean Suite',
-    headline: 'A Virtuoso\nTravel Agency',
-    subheadline: 'Preferred access, exclusive amenities, and a team that\'s been where you want to go.',
-    ctaLabel: 'Meet The Team',
-    ctaHref: `${base}/about`,
-  },
-  {
-    src: '/media/hero images/four-seasons-yacht-hero.jpg',
-    alt: 'Four Seasons yacht at sea',
-    headline: 'We\'ve been to\nover 90 countries',
-    subheadline: 'Condé Nast Traveler Top Travel Specialists — for good reason.',
-    ctaLabel: 'Learn About Us',
-    ctaHref: `${base}/about`,
-  },
-]
 
 export default async function AgentHomePage({ params }: PageProps) {
   const { agentId } = await params
@@ -111,7 +66,7 @@ export default async function AgentHomePage({ params }: PageProps) {
           1. HERO SLIDER — full-viewport cinematic slider
              CNT badge: bottom-left (luxury editorial standard)
           ───────────────────────────────────────────────────────────────────── */}
-      <HeroSlider slides={getHeroSlides(base)} showBadge={true} />
+      <HeroSlider slides={getEdenHeroSlides(base)} showBadge={true} />
 
       {/* ─────────────────────────────────────────────────────────────────────
           2. TEAM INTRO BAND — warm gold section with portrait + tagline
@@ -235,7 +190,7 @@ export default async function AgentHomePage({ params }: PageProps) {
         instagramHandle={
           agent.instagram_url
             ? agent.instagram_url.replace(/.*instagram\.com\//, '').replace(/\/$/, '')
-            : 'edenforyourworld'
+            : EDEN_INSTAGRAM_HANDLE
         }
         facebookUrl={agent.facebook_url}
         youtubeUrl={agent.youtube_url}
