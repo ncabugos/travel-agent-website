@@ -1,5 +1,5 @@
 /**
- * lib/lido-content.ts
+ * demos/lido-collective/content.ts
  * Shared placeholder content for The Lido Collective (Agency demo).
  *
  * Single source of truth for destinations + journal teasers so the homepage,
