@@ -5,8 +5,9 @@ One folder per client website. Everything outside `sites/` and `public/sites/` i
 | Folder | Client | Domain | Account id | Template |
 | --- | --- | --- | --- | --- |
 | `relaxury/` | Relaxury Travel by Josie (Josie Schiavone) | not launched | `e0beccda-862c-413d-a988-757344261ea7` | t2, `bespoke_layout = relaxury` |
+| `wine-and-wellness/` | Wine & Wellness Travel | wineandwellnesstravel.com | `14385e4b-7dbe-4642-88b8-1a1a0279f5d2` | t2, `bespoke_layout = wwt` |
 
-Still to move here (see `tasks/site-folders.md`): Wine & Wellness Travel, Eden For Your World.
+Still to move here (see `tasks/site-folders.md`): Eden For Your World.
 
 ## What a site folder holds
 
@@ -17,7 +18,7 @@ sites/<name>/
   components/     nav, footer and other parts only this site uses
   actions/        form submissions
   styles.css
-  NOTES.md        plan, history, open items
+  NOTES.md        plan, history, open items (longer notes go in notes/)
 public/sites/<name>/   photos (JPG) and logos (PNG)
 ```
 

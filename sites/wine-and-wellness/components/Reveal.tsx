@@ -14,7 +14,7 @@ interface RevealProps {
 
 /**
  * Aman-style fade-rise reveal. Adds `data-inview="true"` once the element
- * enters the viewport; the actual animation is CSS (.wwt-reveal in wwt2.css)
+ * enters the viewport; the actual animation is CSS (.wwt-reveal in styles.css)
  * and is fully disabled under prefers-reduced-motion.
  */
 export function Reveal({ children, delay = 0, as, className = '', style }: RevealProps) {

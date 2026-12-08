@@ -1,6 +1,6 @@
 # One folder per client website
 
-Goal: every individual client website lives in its own folder, separate from the Elite Advisor Hub platform code. Asked for 2026-12-07. Status: Relaxury moved (step 1). Wine & Wellness and Eden not started.
+Goal: every individual client website lives in its own folder, separate from the Elite Advisor Hub platform code. Asked for 2026-12-07. Status: Relaxury and Wine & Wellness moved (steps 1 and 2). Eden not started.
 
 ## Where things are today
 
@@ -43,14 +43,14 @@ One PR per site, each with no visible change.
 - [x] Merge PR 28 first (it edits the same files)
 - [x] Move code into `sites/relaxury/`, update imports
 - [x] Move images to `public/sites/relaxury/`, update `content.ts`
-- [ ] After the PR deploys: update her `avatar_url` / `logo_url` in the `agents` row to the new path
+- [x] After the PR deploys: update her `avatar_url` / `logo_url` in the `agents` row to the new path
 - [x] Add `sites/README.md` and the rule to CLAUDE.md so new sites start in `sites/`
 - [x] Verify: tsc, eslint, build; home, about, contact, form and hotels return 200, find-cruise still 404; viewed at 500 / 768 / 1280; images load from the new path
 
 ### 2. Wine & Wellness
-- [ ] Move `wwt/`, `wwt2/`, `wwt2.css`, `wwt-home*.tsx` into `sites/wine-and-wellness/`
-- [ ] Check whether `wwt/` (the first version) is still used; if not, list it for removal instead of moving it
-- [ ] Leave shared photos in `public/media/` where other sites or the catalogue use them
+- [x] Move `wwt2/`, `wwt2.css`, `wwt-home-v2.tsx` into `sites/wine-and-wellness/`
+- [x] `wwt/` and `wwt-home.tsx` (the first version) are not imported anywhere. Moved to `sites/wine-and-wellness/v1-unused/` pending a decision to delete.
+- [x] Leave shared photos in `public/media/` where other sites or the catalogue use them (all of its images are shared)
 - [ ] Verify on the live domain after deploy
 
 ### 3. Eden

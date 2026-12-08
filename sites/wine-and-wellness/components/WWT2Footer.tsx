@@ -57,7 +57,7 @@ export function WWT2Footer({
 
   return (
     <footer className="wwt2-footer">
-      {/* Closing invitation — uncovered curtain-style beneath the page (CSS in wwt2.css) */}
+      {/* Closing invitation — uncovered curtain-style beneath the page (CSS in styles.css) */}
       <section className="wwt2-cta" style={{ backgroundImage: `url("${heroImage}")` }}>
         <div className="wwt2-cta-bg" style={{ backgroundImage: `url("${heroImage}")` }} aria-hidden="true" />
         <div className="wwt2-cta-scrim" />
