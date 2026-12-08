@@ -3,7 +3,7 @@
 Goal: all demo content lives in one folder, `demos/`, the same way client sites live in `sites/`.
 No demo changes what it shows. No URL changes. No live client site changes.
 
-Status: step 1 done. Steps 2 to 4 not started.
+Status: steps 1 and 2 done. Steps 3 and 4 not started.
 
 ## Where demo content is today
 
@@ -56,9 +56,9 @@ Rules:
 ## Steps (one small PR each)
 
 - [x] 1. Registry and profiles. Create `demos/`, move the demo list to `demos/registry.ts`, split the seven profiles out of `lib/mock-data.ts` into `demos/<slug>/agent.ts`. `lib/demo-agents.ts` stays as a one-line re-export so files another session is editing (`lib/seo.ts`) keep working. `lib/suppliers.ts` picks profiles from one map instead of seven `if` lines. Shared fallback data (`MOCK_SUPPLIERS`, `MOCK_IG_POSTS`) stays in `lib/mock-data.ts` because real sites use it.
-- [ ] 2. The Lido Collective. Move `lido-home.tsx`, `lib/lido-content.ts`, the Lido advisor list and the nine `Lido*` components into `demos/lido-collective/`. Leave the style block in `globals-t2.css` and the logos in `public/demos/` where they are.
+- [x] 2. The Lido Collective. Moved the home page, content, advisor list and the nine `Lido*` components into `demos/lido-collective/`. Also moved the Lido page bodies for destinations, destination detail, advisors, find-cruise and plan-a-trip into `demos/lido-collective/pages/`; the route files keep the metadata and a one-line branch. Left in place: the Lido nav and footer branch in the t2 layout, the style block in `globals-t2.css`, and the logos in `public/demos/`.
 - [ ] 3. Your Travel Center and Coast & Compass. Move `ytc-home.tsx`, `ytc-about.tsx`, `YTCPartnerTabs`, the YTC advisor list, and the Coast & Compass home content into their folders.
-- [ ] 4. Docs. Write `demos/README.md` and a `NOTES.md` per demo. Correct CLAUDE.md sections 5 and 10 (they say demos are seeded database rows, which is not true) and add `demos/` to the repo map.
+- [ ] 4. Docs. Update the old file paths in `docs/lido-collective-plan.md`. Write `demos/README.md` and a `NOTES.md` per demo. Correct CLAUDE.md sections 5 and 10 (they say demos are seeded database rows, which is not true) and add `demos/` to the repo map.
 
 ## Verification (every step)
 

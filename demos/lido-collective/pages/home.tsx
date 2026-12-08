@@ -3,12 +3,12 @@ import Link from 'next/link'
 import { getAgencyAdvisors } from '@/lib/agency-advisors'
 import { getAgentHotelPrograms } from '@/lib/hotel-programs'
 import { getCruiseLines } from '@/lib/cruise-lines'
-import { LIDO_DESTINATIONS, LIDO_JOURNAL } from '@/lib/lido-content'
-import { LidoPressBar } from '@/components/t2/LidoPressBar'
-import { LidoPartnerNetwork } from '@/components/t2/LidoPartnerNetwork'
-import { LidoInstagramMosaic } from '@/components/t2/LidoInstagramMosaic'
-import { LidoServices } from '@/components/t2/LidoServices'
-import { LidoReveal } from '@/components/t2/LidoReveal'
+import { LIDO_DESTINATIONS, LIDO_JOURNAL } from '@/demos/lido-collective/content'
+import { LidoPressBar } from '@/demos/lido-collective/components/LidoPressBar'
+import { LidoPartnerNetwork } from '@/demos/lido-collective/components/LidoPartnerNetwork'
+import { LidoInstagramMosaic } from '@/demos/lido-collective/components/LidoInstagramMosaic'
+import { LidoServices } from '@/demos/lido-collective/components/LidoServices'
+import { LidoReveal } from '@/demos/lido-collective/components/LidoReveal'
 
 interface PageProps {
   params: Promise<{ agentId: string }>
