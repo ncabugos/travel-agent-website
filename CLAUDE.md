@@ -118,7 +118,7 @@ forbidden phrases, and example before/after copy.
 | CMS (partial) | Sanity | Scaffolded; **undecided — do not extend without confirming intent** |
 | Hosting | Vercel | Custom domains via middleware rewrite |
 
-Env vars: see `.env.local.example`. Production URL is `https://eliteadvisorhub.com`.
+Env vars: see `.env.local.example`. Production URL is `https://www.eliteadvisorhub.com` (the bare domain redirects to it).
 
 ---
 
