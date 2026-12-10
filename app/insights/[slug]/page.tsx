@@ -15,6 +15,19 @@ import {
 
 interface PageProps { params: Promise<{ slug: string }> }
 
+// Articles about marketing work Studio does for advisors. These get a line
+// pointing to /studio under the main CTA, and /studio links back to them.
+const STUDIO_TOPIC_SLUGS = new Set([
+  'seo-for-travel-advisors',
+  'ai-search-for-travel-advisors',
+  'ai-search-travel-advisors',
+  'geo-for-travel-advisors-get-cited',
+  'is-ai-describing-your-practice-accurately',
+  'how-luxury-travel-advisors-get-clients',
+  'how-clients-vet-a-travel-advisor',
+  'curated-editorial-stream',
+])
+
 export const revalidate = 3600
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -144,6 +157,14 @@ export default async function InsightsPostPage({ params }: PageProps) {
                   Create an advisor account
                 </a>
               </div>
+              {STUDIO_TOPIC_SLUGS.has(post.slug) && (
+                <p style={{ fontSize: '15px', lineHeight: 1.6, color: WARM_GRAY_DARK, margin: '28px 0 0', paddingTop: '20px', borderTop: `1px solid ${DIVIDER}` }}>
+                  Rather have it done for you?{' '}
+                  <Link href="/studio" data-event="insights_cta_click" data-prop-target="studio" data-prop-slug={post.slug} className="eah-link" style={{ color: CHARCOAL }}>
+                    See our marketing services for travel advisors
+                  </Link>
+                </p>
+              )}
             </div>
           </section>
         </article>

@@ -41,14 +41,16 @@ function useInView<T extends HTMLElement>(threshold = 0.25) {
   return [ref, inView] as const
 }
 
+// Starts on the finished frame so the server-rendered HTML (what search and
+// AI crawlers read) and any mock not yet in view show real values, never "0
+// likes" or "0% open rate". The loop only plays while the mock is on screen.
 function useLoop(totalMs: number, inView: boolean, freeze: boolean) {
-  const [elapsed, setElapsed] = useState(0)
+  const [elapsed, setElapsed] = useState(totalMs - 1)
   useEffect(() => {
-    if (freeze) {
+    if (freeze || !inView) {
       setElapsed(totalMs - 1)
       return
     }
-    if (!inView) return
     const start = performance.now()
     let raf = 0
     const tick = (now: number) => {
@@ -373,6 +375,8 @@ interface Service {
   desc: string
   bullets: string[]
   visual: React.ReactNode
+  /** Insights article that covers this service in depth. */
+  read?: { href: string; label: string }
 }
 
 const SERVICES: Service[] = [
@@ -387,12 +391,14 @@ const SERVICES: Service[] = [
     desc: 'Articles about your destinations and specialties, written and published on your site for you. They help new clients find you on Google and ChatGPT.',
     bullets: ['One to four or more articles a month', 'Written in your voice', 'Published to your site for you'],
     visual: <ContentMock />,
+    read: { href: '/insights/seo-for-travel-advisors', label: 'SEO for travel advisors' },
   },
   {
     name: 'AI search',
     desc: 'More travelers now ask ChatGPT and Google to recommend an advisor. We check what they say about you and fix anything wrong or missing.',
     bullets: ['A report on what AI search says about you', 'We correct wrong or outdated details', 'Checked monthly on Full Service'],
     visual: <AiMock />,
+    read: { href: '/insights/ai-search-for-travel-advisors', label: 'What AI search says about you' },
   },
   {
     name: 'Email newsletter',
@@ -428,7 +434,7 @@ export function StudioServices() {
             What you get
           </h2>
           <p style={{ fontSize: '17px', lineHeight: 1.65, color: 'rgba(255,255,255,0.72)', margin: 0 }}>
-            Five things we take off your plate.
+            Elite Advisor Hub Studio is a done-for-you marketing service for independent travel advisors, travel agents, and boutique agencies. We plan and post your social media, write and publish blog articles, send your client newsletter, check what AI search says about you, and design your branded materials. You approve everything before it goes out.
           </p>
         </div>
 
@@ -448,8 +454,16 @@ export function StudioServices() {
                   </li>
                 ))}
               </ul>
+              {s.read && (
+                <a href={s.read.href} className="eah-link" style={{ display: 'inline-block', marginTop: '18px', fontSize: '14px', color: 'rgba(255,255,255,0.86)', textDecorationColor: 'rgba(255,255,255,0.4)' }}>
+                  Read: {s.read.label}
+                </a>
+              )}
             </div>
-            <div className="svc-visual">{s.visual}</div>
+            <div className="svc-visual" style={{ flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+              {s.visual}
+              <span style={{ fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)' }}>Sample</span>
+            </div>
           </div>
         ))}
 
