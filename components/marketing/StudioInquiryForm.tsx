@@ -88,7 +88,9 @@ export function StudioInquiryForm() {
       <div className="sif-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
         <Field label="First name" name="first_name" error={state.fieldErrors?.first_name} />
         <Field label="Last name" name="last_name" error={state.fieldErrors?.last_name} />
-        <Field label="Email" name="email" type="email" error={state.fieldErrors?.email} />
+        <FullRow>
+          <Field label="Email" name="email" type="email" error={state.fieldErrors?.email} />
+        </FullRow>
         <FullRow>
           <Field label="Current website" name="website_url" type="url" placeholder="https://" optional />
         </FullRow>
