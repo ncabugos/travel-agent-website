@@ -291,6 +291,8 @@ export interface StudioInquiryNotificationInput {
   /** Plan slug — essential | professional | full-service | agency | unsure. */
   plan: string
   message: string | null
+  /** Request came from the free AI search snapshot offer, not the plan form. */
+  aiSnapshot?: boolean
 }
 
 const STUDIO_PLAN_LABELS: Record<string, string> = {
@@ -348,7 +350,9 @@ export async function sendStudioInquiryNotification(input: StudioInquiryNotifica
     from: FROM_ADDRESS,
     to: await getAdminNotificationEmail(),
     replyTo: input.email,
-    subject: `Studio inquiry: ${input.businessName ?? fullName}, ${planLabel}`,
+    subject: input.aiSnapshot
+      ? `AI search snapshot request: ${input.businessName ?? fullName}`
+      : `Studio inquiry: ${input.businessName ?? fullName}, ${planLabel}`,
     html: renderStudioInquiryNotificationHtml(input),
   })
 
