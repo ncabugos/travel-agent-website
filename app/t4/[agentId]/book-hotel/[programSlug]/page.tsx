@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps) {
   return { title: `${p.name} | Casa Solis`, description: p.tagline ?? undefined }
 }
 
-export const revalidate = 3600
+export const revalidate = 86400
 
 export default async function T4HotelProgramDetailPage({ params }: PageProps) {
   const { agentId, programSlug } = await params
