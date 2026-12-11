@@ -31,9 +31,11 @@ interface LayoutProps {
 
 // Cache each advisor's pages (ISR). The empty list means nothing is built at
 // deploy: a page renders on its first request, then serves from cache. Saves
-// clear it through lib/revalidate-tenant-sites.ts; the hour is a fallback for
-// edits made outside the app (scripts, Supabase dashboard).
-export const revalidate = 3600
+// clear it through lib/revalidate-tenant-sites.ts; the day is a fallback for
+// edits made outside the app (scripts, Supabase dashboard). A day rather than
+// an hour so crawler sweeps, which arrive hours apart, are served from cache
+// instead of re-rendering every page.
+export const revalidate = 86400
 
 export function generateStaticParams() {
   return []

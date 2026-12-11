@@ -1,5 +1,11 @@
 import { createServiceClient } from '@/lib/supabase/service'
 
+// PostgREST code for "table not in schema cache". Logged once per server
+// instance instead of on every page render, so a missing table can't flood
+// the runtime logs again.
+const TABLE_MISSING = 'PGRST205'
+let warnedTableMissing = false
+
 /**
  * supplier_promos DB row shape.
  * Table: supplier_promos
@@ -43,8 +49,15 @@ export async function getSupplierPromo(
       .maybeSingle()
 
     if (error) {
-      // Table may not exist yet — gracefully degrade
-      console.warn('[PromoBanner] DB error:', error.message)
+      // Degrade to the page's fallback banner.
+      if (error.code === TABLE_MISSING) {
+        if (!warnedTableMissing) {
+          warnedTableMissing = true
+          console.warn('[PromoBanner] supplier_promos table missing; using fallback banners')
+        }
+      } else {
+        console.warn('[PromoBanner] DB error:', error.message)
+      }
       return null
     }
     return data
