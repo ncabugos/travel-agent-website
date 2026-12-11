@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { MarketingNav } from '@/components/marketing/MarketingNav'
 import { MarketingFooter } from '@/components/marketing/MarketingFooter'
 import { StudioPricing } from '@/components/marketing/StudioPricing'
@@ -113,36 +112,6 @@ export default function StudioPage() {
         </section>
 
         <StudioServices />
-
-        {/* ── Founder / proof ──────────────────────────────────────────── */}
-        <section className="eah-section" style={{ padding: '120px 0', background: CREAM }}>
-          <div className="eah-container studio-two-col" style={{ display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '64px', alignItems: 'start' }}>
-            <Reveal>
-              <p style={{ ...LABEL_STYLE, color: GOLD, marginBottom: '20px' }}>Who does the work</p>
-              <h2 style={H2_STYLE}>Run by a working travel advisor.</h2>
-            </Reveal>
-            <Reveal delay={60}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '28px' }}>
-                <Image src="/assets/email/nick-headshot.jpg" alt="Nick Cabugos" width={64} height={64} style={{ borderRadius: '50%' }} />
-                <div>
-                  <div style={{ fontSize: '17px', color: CHARCOAL }}>Nick Cabugos</div>
-                  <div style={{ fontSize: '14px', color: WARM_GRAY_DARK }}>Founder, Elite Advisor Hub · Wine &amp; Wellness Travel</div>
-                </div>
-              </div>
-              <p style={{ ...BODY_STYLE, maxWidth: '58ch', marginBottom: '16px' }}>
-                I am a Virtuoso-affiliated advisor with Montecito Village Travel, and I run my own practice, Wine &amp; Wellness Travel, on this exact system. The posts, articles, and newsletters we make for you are the same work I do for my own clients.
-              </p>
-              <p style={{ ...BODY_STYLE, maxWidth: '58ch', marginBottom: '28px' }}>
-                That means we already know the hotel programs, the supplier rules, and how your clients decide. You do not have to teach us the industry.
-              </p>
-              <div style={{ display: 'flex', gap: '28px', flexWrap: 'wrap' }}>
-                <a href="https://wineandwellnesstravel.com" target="_blank" rel="noopener noreferrer" className="eah-link" style={{ fontSize: '15px', color: CHARCOAL }}>See the Wine &amp; Wellness Travel site</a>
-                <a href="https://wineandwellnesstravel.com/journal" target="_blank" rel="noopener noreferrer" className="eah-link" style={{ fontSize: '15px', color: CHARCOAL }}>Read its journal</a>
-                <Link href="/insights/author/nick" className="eah-link" style={{ fontSize: '15px', color: CHARCOAL }}>About Nick</Link>
-              </div>
-            </Reveal>
-          </div>
-        </section>
 
         {/* ── How it works ─────────────────────────────────────────────── */}
         <section className="eah-section" style={{ padding: '120px 0', background: '#fff' }}>
