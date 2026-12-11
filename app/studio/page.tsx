@@ -30,6 +30,12 @@ const HOW_IT_WORKS: { title: string; body: string }[] = [
   { title: 'You approve, we publish', body: 'Nothing goes out without your OK. Changes are included.' },
 ]
 
+const NEXT_STEPS = [
+  'We read your request and look at your current site and social accounts.',
+  'You get a personal reply, usually within one business day, with a recommended plan.',
+  'If it is a fit, a short call to confirm scope, then we start.',
+]
+
 const FAQS: { q: string; a: string }[] = [
   { q: 'How much does marketing cost for a travel advisor?', a: `Studio plans start at $${STUDIO_FROM_MONTHLY.toLocaleString('en-US')} a month. Your price depends on how many channels we run and how often we publish, and we confirm it after a short consultation. Single services such as social media or a newsletter start lower.` },
   { q: 'Do I need an Elite Advisor Hub website?', a: 'No. We work with any travel advisor or travel agent. If your site is on Elite Advisor Hub, we publish to it directly. If not, we work with the site you already have.' },
@@ -181,12 +187,24 @@ export default function StudioPage() {
               <p style={{ ...BODY_STYLE, marginBottom: '40px', maxWidth: '40ch' }}>
                 Tell us where you need help. We reply personally with a recommendation. No obligation.
               </p>
-              <div className="studio-form-image" style={{ position: 'relative', aspectRatio: '4 / 5', background: DIVIDER }}>
-                <Image src="/media/hero images/four-seasons-CapFerrat-pool-hero.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 40vw" style={{ objectFit: 'cover' }} />
-              </div>
+              <p style={{ ...LABEL_STYLE, color: GOLD, marginBottom: '8px' }}>What happens next</p>
+              <ol role="list" style={{ listStyle: 'none', margin: '0 0 32px', padding: 0, borderTop: `1px solid ${DIVIDER}`, maxWidth: '44ch' }}>
+                {NEXT_STEPS.map((step, i) => (
+                  <li key={step} style={{ display: 'grid', gridTemplateColumns: '36px 1fr', gap: '12px', padding: '16px 0', borderBottom: `1px solid ${DIVIDER}`, fontSize: '15px', lineHeight: 1.55, color: WARM_GRAY_DARK }}>
+                    <span style={{ fontSize: '12px', paddingTop: '3px', fontVariantNumeric: 'tabular-nums' }}>{String(i + 1).padStart(2, '0')}</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+              <p style={{ fontSize: '15px', color: WARM_GRAY_DARK, margin: 0 }}>
+                Prefer to pick a time?{' '}
+                <a href="https://calendly.com/cabugosb3/30min" target="_blank" rel="noopener noreferrer" className="eah-link" style={{ color: CHARCOAL }}>Book a 30-minute call</a>
+              </p>
             </Reveal>
             <Reveal delay={100}>
-              <StudioInquiryForm />
+              <div className="studio-form-card" style={{ background: '#fff', border: `1px solid ${DIVIDER}`, padding: '40px' }}>
+                <StudioInquiryForm />
+              </div>
             </Reveal>
           </div>
         </section>
@@ -210,9 +228,9 @@ export default function StudioPage() {
         }
         @media (max-width: 900px) {
           .studio-two-col, .studio-form-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
-          .studio-form-image { display: none; }
         }
         @media (max-width: 640px) {
+          .studio-form-card { padding: 24px !important; }
           .eah-section { padding-top: 80px !important; padding-bottom: 80px !important; }
           .eah-hero { padding-top: 120px !important; padding-bottom: 48px !important; min-height: 0 !important; }
           .eah-hero-actions { flex-direction: column; align-items: stretch !important; }
