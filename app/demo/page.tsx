@@ -15,9 +15,9 @@ const ALLOWED_TIERS = ['starter', 'growth', 'custom', 'agency'] as const
 type TierValue = (typeof ALLOWED_TIERS)[number]
 
 const AGENDA = [
-  { title: 'The site', body: 'A live advisor site on your phone and your laptop, and how it would look under your brand.' },
-  { title: 'The catalog', body: 'Hotel programs, cruise partners, and how supplier details stay current without you touching them.' },
-  { title: 'The portal', body: 'The journal editor, the lead inbox, and what your week looks like once the site is live.' },
+  { title: 'Your site', body: 'A real advisor site on phone and laptop, and how it would look with your name on it.' },
+  { title: 'Hotels and cruises', body: 'The hotel and cruise pages, and how we keep them up to date for you.' },
+  { title: 'Your dashboard', body: 'Where you write posts, see new inquiries, and make changes.' },
 ]
 
 interface PageProps {
@@ -41,7 +41,7 @@ export default async function DemoPage({ searchParams }: PageProps) {
               See the platform on a live site.
             </h1>
             <p style={{ ...BODY_STYLE, fontSize: '19px', maxWidth: '52ch' }}>
-              A private walkthrough of the templates, the catalog, and the portal. Tell us a little about your practice and we reply within one business day with times.
+              A short, one-on-one tour. Tell us a bit about your business and we will reply within one business day with times.
             </p>
           </div>
         </section>
