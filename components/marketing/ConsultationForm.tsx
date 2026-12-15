@@ -21,16 +21,17 @@ type BillingCycle = 'monthly' | 'annual'
 interface TierOption {
   value: TierValue
   label: string
+  note: string
 }
 
 // Business model v2 (docs/business-model-v2.md): one public site plan plus
 // portal expansion. The legacy tier values are kept as the form's submit
 // values so the consultation action and admin views stay unchanged.
 const TIERS: TierOption[] = [
-  { value: 'starter', label: 'Single Agent, a custom-branded advisor site' },
-  { value: 'growth',  label: 'Boutique Agency, directories and curated editorial' },
-  { value: 'custom',  label: 'Bespoke design and premium work' },
-  { value: 'agency',  label: 'Agency, multi-advisor' },
+  { value: 'starter', label: 'Single Agent',    note: 'One advisor, one site' },
+  { value: 'growth',  label: 'Boutique Agency', note: 'A small team, up to 5 advisors' },
+  { value: 'agency',  label: 'Agency',          note: 'Many advisors under one brand' },
+  { value: 'custom',  label: 'Custom design',   note: 'A site designed from scratch' },
 ]
 
 const TIMELINES = [
@@ -131,7 +132,7 @@ export function ConsultationForm({
 
       {/* ── Tier selection ─────────────────────────────────────────── */}
       <div style={{ marginBottom: 16 }}>
-        <SectionLabel>Plan of interest</SectionLabel>
+        <SectionLabel>Which plan fits you?</SectionLabel>
       </div>
       {/* Billing cycle is monthly-only under business model v2; the field is
           kept so the consultation action and admin views stay unchanged. */}
@@ -172,7 +173,10 @@ export function ConsultationForm({
               onChange={() => setTier(t.value)}
               style={{ accentColor: CHARCOAL }}
             />
-            {t.label}
+            <span>
+              <span style={{ display: 'block', fontWeight: 500 }}>{t.label}</span>
+              <span style={{ display: 'block', fontSize: '13px', color: WARM_GRAY_DARK, marginTop: '2px' }}>{t.note}</span>
+            </span>
           </label>
         ))}
       </div>
