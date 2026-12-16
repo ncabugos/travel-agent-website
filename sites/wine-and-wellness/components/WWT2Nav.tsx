@@ -37,6 +37,7 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
     { label: 'Safaris', href: `${base}/safaris` },
     { label: 'Wellness', href: `${base}/experiences` },
     { label: 'Villas', href: `${base}/book-villa` },
+    { label: 'Santa Barbara', href: `${base}/santa-barbara` },
     { label: 'Journal', href: `${base}/journal` },
     { label: 'Enquire', href: `${base}/contact` },
   ]

@@ -34,6 +34,7 @@ export function WWT2Footer({
       links: [
         { label: 'The Collection', href: `${base}/book-hotel` },
         { label: 'Villas', href: `${base}/book-villa` },
+        { label: 'Santa Barbara', href: `${base}/santa-barbara` },
       ],
     },
     {

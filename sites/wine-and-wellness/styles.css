@@ -343,3 +343,84 @@
   outline: 2px solid var(--wwt-bordeaux);
   outline-offset: 3px;
 }
+
+/* ── Santa Barbara page (pages/santa-barbara.tsx) ────────────────────────── */
+.wwt2-page .wwt-sb-section { padding-block: clamp(4rem, 8vw, 7rem); scroll-margin-top: 4rem; }
+.wwt2-page .wwt-sb-section h2 + .wwt-body { margin: 0.8rem 0 0; }
+.wwt2-page .wwt-sb-narrow { max-width: calc(760px + 2 * var(--wwt-gutter)); }
+.wwt2-page .wwt-sb-small { font-size: 0.875rem; line-height: 1.6; color: var(--wwt-ink-soft); margin: 1.2rem 0 0; }
+.wwt2-page .wwt-sb-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; }
+
+.wwt2-page .wwt-sb-hero {
+  position: relative; display: flex; align-items: flex-end;
+  min-height: clamp(520px, 82svh, 820px);
+  background: var(--wwt-night);
+}
+.wwt2-page .wwt-sb-hero img { object-fit: cover; }
+.wwt2-page .wwt-sb-hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1) 20%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.75));
+}
+.wwt2-page .wwt-sb-hero-copy {
+  position: relative; z-index: 1; width: 100%;
+  padding-block: 8rem clamp(2.5rem, 6vw, 5rem); color: var(--wwt-on-night);
+}
+.wwt2-page .wwt-sb-hero h1 { color: var(--wwt-on-night); font-size: clamp(2.5rem, 5vw, 4.4rem); max-width: 20ch; }
+.wwt2-page .wwt-sb-hero p { margin: 1rem 0 2rem; max-width: 46ch; }
+
+.wwt2-page .wwt-sb-grid {
+  list-style: none; margin: clamp(2rem, 4vw, 3.5rem) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.5rem, 4vw, 4rem) clamp(1.25rem, 2.5vw, 2.5rem);
+}
+.wwt2-page .wwt-sb-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--wwt-sand); }
+.wwt2-page .wwt-sb-photo img { object-fit: cover; }
+.wwt2-page .wwt-sb-grid h3 { font-size: var(--wwt-t-h3); line-height: 1.2; margin-top: 1.2rem; }
+.wwt2-page .wwt-sb-grid .wwt-sb-small + h3 { margin-top: 0.2rem; }
+.wwt2-page .wwt-sb-grid .wwt-body { margin: 0.5rem 0 1rem; line-height: 1.6; }
+.wwt2-page .wwt-sb-pick { background: none; border-width: 0 0 1px; padding-inline: 0; cursor: pointer; }
+.wwt2-page .wwt-sb-pick[aria-pressed='true'] { border-color: var(--wwt-ink); }
+
+.wwt2-page .wwt-sb-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.wwt2-page .wwt-sb-days { list-style: none; margin: 1.6rem 0 2rem; padding: 0; }
+.wwt2-page .wwt-sb-days li { padding-block: 1.1rem; border-top: 1px solid var(--wwt-clay); }
+.wwt2-page .wwt-sb-days h3 { font-size: var(--wwt-t-h3); }
+.wwt2-page .wwt-sb-days p { margin: 0.3rem 0 0; }
+
+.wwt2-page .wwt-sb-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 2.2rem; }
+.wwt2-page .wwt-sb-wide { grid-column: 1 / -1; }
+.wwt2-page .wwt-sb-form label, .wwt2-page .wwt-sb-form legend { font-size: 0.9375rem; color: var(--wwt-ink); }
+.wwt2-page .wwt-sb-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.wwt2-page .wwt-sb-checks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.2rem 1rem; margin-top: 0.4rem; }
+.wwt2-page .wwt-sb-checks label, .wwt2-page .wwt-sb-inline { display: flex; align-items: center; gap: 0.65rem; min-height: 44px; cursor: pointer; }
+.wwt2-page .wwt-sb-form input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--wwt-ink); flex-shrink: 0; }
+.wwt2-page .wwt-sb-form input:not([type='checkbox']),
+.wwt2-page .wwt-sb-form select,
+.wwt2-page .wwt-sb-form textarea {
+  display: block; width: 100%; margin-top: 0.4rem; padding: 0.8rem 0.9rem;
+  font: inherit; font-size: 1rem; color: var(--wwt-ink);
+  background: var(--wwt-paper); border: 1px solid #8a8a8a; border-radius: 0;
+}
+.wwt2-page .wwt-sb-form select { height: 3.35rem; }
+.wwt2-page .wwt-sb-form textarea { resize: vertical; }
+.wwt2-page .wwt-sb-form :is(input, select, textarea):focus-visible { outline: 2px solid var(--wwt-ink); outline-offset: 2px; }
+.wwt2-page .wwt-sb-form button:disabled { opacity: 0.6; cursor: wait; }
+.wwt2-page .wwt-sb-error { color: #9b2c2c; margin: 0; }
+.wwt2-page .wwt-sb-done { outline: 0; margin-top: 2.2rem; padding-block: 2rem; border-block: 1px solid var(--wwt-clay); }
+.wwt2-page .wwt-sb-done p { margin: 0.6rem 0 0; }
+
+.wwt2-page .wwt-sb-faq { margin: 2rem 0 3rem; }
+.wwt2-page .wwt-sb-faq > div { padding-block: 1.3rem; border-top: 1px solid var(--wwt-clay); }
+.wwt2-page .wwt-sb-faq dt { font-size: var(--wwt-t-h3); }
+.wwt2-page .wwt-sb-faq dd { margin: 0.4rem 0 0; }
+
+@media (max-width: 1000px) {
+  .wwt2-page .wwt-sb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .wwt2-page .wwt-sb-split { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .wwt2-page .wwt-sb-grid, .wwt2-page .wwt-sb-form { grid-template-columns: 1fr; }
+  .wwt2-page .wwt-sb-checks { grid-template-columns: 1fr 1fr; }
+}
