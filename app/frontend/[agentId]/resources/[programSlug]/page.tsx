@@ -7,6 +7,7 @@ import { BenefitsList } from '@/components/hotel-programs/BenefitsList'
 import { GallerySlider } from '@/components/hotel-programs/GallerySlider'
 import { JsonLd, programServiceSchema, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { tenantBase } from '@/lib/tenant-paths'
+import { showsEdenContent } from '@/sites/eden/content'
 
 interface PageProps {
   params: Promise<{ agentId: string; programSlug: string }>
@@ -193,7 +194,7 @@ export default async function HotelProgramDetailPage({ params }: PageProps) {
                 Exclusive Benefits for Our Clients
               </h2>
             </div>
-            <BenefitsList benefits={program.benefits} />
+            <BenefitsList benefits={program.benefits} edenContent={showsEdenContent(agent)} />
           </div>
         </section>
       )}

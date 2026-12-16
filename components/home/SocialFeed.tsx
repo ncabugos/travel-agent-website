@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { EDEN_INSTAGRAM_HANDLE, EDEN_INSTAGRAM_FEED_ID } from '@/sites/eden/content'
 
 /* ──────────────────────────── Types ─────────────────────────── */
 
@@ -33,14 +34,13 @@ interface SocialFeedProps {
 
 export function SocialFeed({
   feedId,
-  instagramHandle = 'edenforyourworld',
+  instagramHandle = EDEN_INSTAGRAM_HANDLE,
   facebookUrl,
   youtubeUrl,
   agentId,
 }: SocialFeedProps) {
   const [posts, setPosts] = useState<BeholdPost[]>([])
-  const EDEN_FEED_ID = 'GqPHxF9OJRx0nsJlqM0T'
-  const resolvedFeedId = feedId ?? EDEN_FEED_ID
+  const resolvedFeedId = feedId ?? EDEN_INSTAGRAM_FEED_ID
 
   useEffect(() => {
     if (!resolvedFeedId) return

@@ -1,5 +1,7 @@
 # The Lido Collective — Agency Demo Implementation Plan
 
+> File paths updated 2026-12-07: the Lido home page, content and components now live in `demos/lido-collective/`. Mentions of `lido-home.tsx` below refer to `demos/lido-collective/pages/home.tsx`.
+
 > Route: `/t2/lido-collective` · Template base: T2 (Vista) · Tier: Agency
 
 ---
@@ -149,7 +151,7 @@ Add `.lido-page` wrapper to the T2 layout in `app/t2/[agentId]/layout.tsx` — d
 
 ### Step 2 — Homepage (`lido-home.tsx`)
 
-**File:** `app/t2/[agentId]/lido-home.tsx`  
+**File:** `demos/lido-collective/pages/home.tsx`  
 Wire into `app/t2/[agentId]/page.tsx` alongside `ytc-home.tsx` and `wwt-home.tsx`:
 
 ```tsx
@@ -358,7 +360,7 @@ Left: `<Image src="/demos/the-lido-collective/lido-collective-logo.png" ... styl
 
 ### Step 7 — Mobile Navigation ("The Lido Bar")
 
-**New file:** `components/t2/LidoMobileNav.tsx` (client component — `'use client'`)  
+**New file:** `demos/lido-collective/components/LidoMobileNav.tsx` (client component — `'use client'`)  
 **Rendered in:** `app/t2/[agentId]/layout.tsx` — shown only when `agentId === 'lido-collective'` and only on mobile (`< 768px` via Tailwind or CSS class).
 
 #### Concept — Two States
@@ -494,11 +496,11 @@ Or add it to the existing demo seed script.
 
 | File | Type | Description |
 |---|---|---|
-| `app/t2/[agentId]/lido-home.tsx` | New | Homepage variant — all 10 sections |
+| `demos/lido-collective/pages/home.tsx` | New | Homepage variant — all 10 sections |
 | `app/t2/[agentId]/destinations/page.tsx` | New | Destination index |
 | `app/t2/[agentId]/destinations/[destination]/page.tsx` | New | Destination detail (dynamic) |
-| `components/t2/LidoInstagramMosaic.tsx` | New | Asymmetric mosaic Instagram grid |
-| `components/t2/LidoPressBar.tsx` | New | "Featured in" logo strip |
+| `demos/lido-collective/components/LidoInstagramMosaic.tsx` | New | Asymmetric mosaic Instagram grid |
+| `demos/lido-collective/components/LidoPressBar.tsx` | New | "Featured in" logo strip |
 
 | File | Type | Change |
 |---|---|---|

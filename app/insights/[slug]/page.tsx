@@ -8,7 +8,6 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { articleGraph } from '@/lib/insights-schema'
 import { getPostBySlug, getPublishedPosts, autop, wrapTables, estimateReadMinutes, postModifiedAt } from '@/lib/marketing-blog'
 import { sanitizeRichText } from '@/lib/sanitize-html'
-import { withUtm } from '@/lib/analytics'
 import {
   BODY_FONT, BODY_STYLE, CHARCOAL, CREAM, DISPLAY_FONT, DIVIDER, GOLD, LABEL_STYLE,
   PRIMARY_CTA_STYLE, SECONDARY_CTA_STYLE, WARM_GRAY, WARM_GRAY_DARK,
@@ -131,14 +130,14 @@ export default async function InsightsPostPage({ params }: PageProps) {
               </p>
               <div className="eah-post-cta" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 <a
-                  href={withUtm('/schedule-consultation', { source: 'insights', medium: 'blog', campaign: 'post_cta', content: post.slug })}
+                  href="/schedule-consultation"
                   data-event="insights_cta_click" data-prop-target="consultation" data-prop-slug={post.slug}
                   className="eah-cta-primary" style={PRIMARY_CTA_STYLE}
                 >
                   Request a consultation
                 </a>
                 <a
-                  href={withUtm('/agent-portal/register', { source: 'insights', medium: 'blog', campaign: 'post_cta', content: post.slug })}
+                  href="/agent-portal/register"
                   data-event="insights_cta_click" data-prop-target="register" data-prop-slug={post.slug}
                   className="eah-cta-secondary on-light" style={{ ...SECONDARY_CTA_STYLE, color: CHARCOAL }}
                 >

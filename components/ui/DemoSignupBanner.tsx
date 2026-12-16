@@ -16,7 +16,7 @@ export function DemoSignupBanner() {
     <>
       <style>{`:root{--eah-banner-h:40px;}`}</style>
       <a
-        href="https://eliteadvisorhub.com"
+        href="https://www.eliteadvisorhub.com"
         className="eah-demo-banner"
         aria-label="This is a demo site built on Elite Advisor Hub. Sign up now."
         style={{

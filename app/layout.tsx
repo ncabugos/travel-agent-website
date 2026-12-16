@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter, Inter_Tight } from "next/font/google";
 import { Suspense } from "react";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
+import { SITE_URL } from "@/lib/platform-hosts";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,12 +28,6 @@ const interTight = Inter_Tight({
   weight: ["300", "400", "500"],
 });
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_ENV === "production"
-    ? "https://eliteadvisorhub.com"
-    : "http://localhost:3000");
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -56,7 +51,6 @@ export const metadata: Metadata = {
     title: "Elite Advisor Hub — Websites for Elite Travel Advisors",
     description:
       "Stunning branded websites, curated editorial content, and supplier integrations for luxury travel advisors — with zero tech burden.",
-    url: SITE_URL,
     locale: "en_US",
   },
   twitter: {

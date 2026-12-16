@@ -1,3 +1,4 @@
+import { JsonLd, cruiseItinerarySchema } from '@/components/seo/JsonLd'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -43,9 +44,11 @@ export default async function T2CruiseItineraryPage({ params }: PageProps) {
   if (!data) notFound()
   const { line, itinerary, departures } = data
   const benefits = line.benefits?.length ? line.benefits : DEFAULT_CRUISE_BENEFITS
+  const agent = await getAgentProfile(agentId)
 
   return (
     <>
+      {agent && <JsonLd data={cruiseItinerarySchema(agent, 't2', line, itinerary, benefits)} />}
       <section style={{ position: 'relative', height: 560, overflow: 'hidden' }}>
         <Image
           src={itinerary.image_url ?? line.hero_image_url ?? '/media/cruises/regent-seven-seas/Regent-hero-Tahiti-2500.jpg'}

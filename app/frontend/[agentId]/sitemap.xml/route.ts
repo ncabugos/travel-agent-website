@@ -4,6 +4,7 @@ import { getAgentProfile } from '@/lib/suppliers'
 import { getBlogPosts } from '@/lib/blog'
 import { getAgentHotelPrograms } from '@/lib/hotel-programs'
 import { canonicalUrl } from '@/lib/seo'
+import { showsEdenContent } from '@/sites/eden/content'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 3600
@@ -42,7 +43,7 @@ export async function GET(_req: Request, { params }: RouteContext) {
   const urls: { loc: string; lastmod?: string; changefreq?: string; priority?: number }[] = [
     { loc: canonicalUrl(agent), lastmod: today, changefreq: 'weekly', priority: 1.0 },
     { loc: canonicalUrl(agent, 'about'), changefreq: 'monthly', priority: 0.8 },
-    { loc: canonicalUrl(agent, 'media'), changefreq: 'monthly', priority: 0.7 },
+    ...(showsEdenContent(agent) ? [{ loc: canonicalUrl(agent, 'media'), changefreq: 'monthly', priority: 0.7 }] : []),
     { loc: canonicalUrl(agent, 'blog'), changefreq: 'weekly', priority: 0.8 },
     { loc: canonicalUrl(agent, 'resources'), changefreq: 'monthly', priority: 0.8 },
     { loc: canonicalUrl(agent, 'contact'), changefreq: 'yearly', priority: 0.6 },

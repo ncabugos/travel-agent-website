@@ -4,8 +4,8 @@ import type { Metadata } from 'next'
 import { T2ContactForm } from '@/components/t2/T2ContactForm'
 import { JsonLd, contactPageSchema } from '@/components/seo/JsonLd'
 import Image from 'next/image'
-import RelaxuryContact from './relaxury-contact'
-import { RELAXURY, isRelaxury } from '@/lib/sites/relaxury'
+import RelaxuryContact from '@/sites/relaxury/pages/contact'
+import { RELAXURY, isRelaxury } from '@/sites/relaxury/content'
 
 interface PageProps {
   params: Promise<{ agentId: string }>
