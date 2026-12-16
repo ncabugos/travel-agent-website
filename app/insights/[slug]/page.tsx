@@ -26,6 +26,7 @@ const STUDIO_TOPIC_SLUGS = new Set([
   'how-luxury-travel-advisors-get-clients',
   'how-clients-vet-a-travel-advisor',
   'curated-editorial-stream',
+  'social-media-for-travel-advisors',
 ])
 
 export const revalidate = 3600
