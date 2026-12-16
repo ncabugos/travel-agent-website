@@ -5,6 +5,7 @@ import {
   submitStudioInquiry,
   type StudioInquiryFormState,
 } from '@/lib/actions/studio'
+import { track } from '@/lib/analytics'
 import { BODY_FONT, CHARCOAL, DIVIDER, GOLD, PRIMARY_CTA_STYLE, WARM_GRAY, WARM_GRAY_DARK } from './tokens'
 
 const PLAN_OPTIONS = [
@@ -15,6 +16,9 @@ const PLAN_OPTIONS = [
   { value: 'unsure', label: 'Not sure yet, help me choose' },
 ] as const
 
+/** Operator's scheduling link, offered right after a successful submit. */
+const BOOKING_URL = 'https://calendly.com/cabugosb3/30min'
+
 const PLAN_VALUES = PLAN_OPTIONS.map((p) => p.value) as readonly string[]
 
 const initialState: StudioInquiryFormState = {}
@@ -22,6 +26,11 @@ const initialState: StudioInquiryFormState = {}
 export function StudioInquiryForm() {
   const [state, formAction, isPending] = useActionState(submitStudioInquiry, initialState)
   const [plan, setPlan] = useState<string>('unsure')
+  const [started, setStarted] = useState(false)
+
+  useEffect(() => {
+    if (state.success) track('generate_lead', { form: 'studio', plan })
+  }, [state.success]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Plan pre-selection comes from a deep link (/studio?plan=…) read once on
   // mount, and from the in-page plan links, which fire 'studio:select-plan'.
@@ -46,12 +55,26 @@ export function StudioInquiryForm() {
         <p style={{ fontSize: '16px', color: WARM_GRAY_DARK, lineHeight: 1.6, maxWidth: '48ch', margin: 0 }}>
           Your inquiry is in. We reply personally, usually within one business day, with a recommendation.
         </p>
+        <a
+          href={BOOKING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track('studio_booking_click', { plan })}
+          className="eah-cta-primary"
+          style={{ ...PRIMARY_CTA_STYLE, marginTop: '28px' }}
+        >
+          Or pick a time for the call now
+        </a>
       </div>
     )
   }
 
   return (
-    <form action={formAction} style={{ fontFamily: BODY_FONT }}>
+    <form
+      action={formAction}
+      style={{ fontFamily: BODY_FONT }}
+      onFocus={() => { if (!started) { setStarted(true); track('studio_form_start', { form: 'studio' }) } }}
+    >
       {state.error && (
         <p style={{ fontSize: '14px', color: '#991b1b', margin: '0 0 24px', paddingBottom: '16px', borderBottom: `1px solid ${DIVIDER}` }}>{state.error}</p>
       )}
@@ -65,10 +88,8 @@ export function StudioInquiryForm() {
       <div className="sif-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
         <Field label="First name" name="first_name" error={state.fieldErrors?.first_name} />
         <Field label="Last name" name="last_name" error={state.fieldErrors?.last_name} />
-        <Field label="Email" name="email" type="email" error={state.fieldErrors?.email} />
-        <Field label="Phone" name="phone" type="tel" optional />
         <FullRow>
-          <Field label="Business or brand name" name="business_name" placeholder="The name your clients know you by" optional />
+          <Field label="Email" name="email" type="email" error={state.fieldErrors?.email} />
         </FullRow>
         <FullRow>
           <Field label="Current website" name="website_url" type="url" placeholder="https://" optional />
@@ -82,22 +103,31 @@ export function StudioInquiryForm() {
           </select>
         </FullRow>
         <FullRow>
-          <label htmlFor="message" style={labelStyle}>
-            What do you want help with <span style={{ color: WARM_GRAY }}>(optional)</span>
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            rows={4}
-            placeholder="For example: my Instagram has gone quiet, or I never have time to write a blog."
-            className="sif-input"
-            style={{ ...inputStyle, resize: 'vertical', lineHeight: 1.6 }}
-          />
+          <details className="sif-more">
+            <summary style={{ fontSize: '14px', color: WARM_GRAY_DARK, cursor: 'pointer' }}>Add details (optional)</summary>
+            <div className="sif-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginTop: '20px' }}>
+              <Field label="Phone" name="phone" type="tel" optional />
+              <Field label="Business or brand name" name="business_name" placeholder="The name your clients know you by" optional />
+              <FullRow>
+                <label htmlFor="message" style={labelStyle}>
+                  What do you want help with <span style={{ color: WARM_GRAY }}>(optional)</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={4}
+                  placeholder="For example: my Instagram has gone quiet, or I never have time to write a blog."
+                  className="sif-input"
+                  style={{ ...inputStyle, resize: 'vertical', lineHeight: 1.6 }}
+                />
+              </FullRow>
+            </div>
+          </details>
         </FullRow>
       </div>
 
       <button type="submit" disabled={isPending} className="eah-cta-primary" style={{ ...PRIMARY_CTA_STYLE, width: '100%', marginTop: '28px', opacity: isPending ? 0.6 : 1 }}>
-        {isPending ? 'Sending' : 'Schedule a consultation'}
+        {isPending ? 'Sending' : 'Get my plan recommendation'}
       </button>
 
       <p style={{ fontSize: '13px', color: WARM_GRAY, lineHeight: 1.6, margin: '16px 0 0' }}>

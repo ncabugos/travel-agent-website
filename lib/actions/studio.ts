@@ -39,7 +39,12 @@ export async function submitStudioInquiry(
   const phone        = get('phone')
   const businessName = get('business_name')
   const websiteUrl   = get('website_url')
-  const message      = get('message')
+  // The AI search snapshot offer posts here too, tagged request=ai-snapshot,
+  // so it lands in the same admin inbox without a new table or source value.
+  const aiSnapshot   = get('request') === 'ai-snapshot'
+  const message      = aiSnapshot
+    ? ['[AI search snapshot request]', get('message')].filter(Boolean).join(' ')
+    : get('message')
   const rawPlan      = get('plan')
   const plan: PlanSlug = (PLAN_SLUGS as readonly string[]).includes(rawPlan)
     ? (rawPlan as PlanSlug)
@@ -52,6 +57,7 @@ export async function submitStudioInquiry(
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     fieldErrors.email = 'A valid email is required.'
   }
+  if (aiSnapshot && !websiteUrl) fieldErrors.website_url = 'Your website is required for the snapshot.'
 
   if (Object.keys(fieldErrors).length > 0) {
     return { success: false, error: 'Please correct the errors below.', fieldErrors }
@@ -100,6 +106,7 @@ export async function submitStudioInquiry(
         websiteUrl:   websiteUrl || null,
         plan,
         message:      message || null,
+        aiSnapshot,
       })
       console.info('[studio] admin notification sent', sent?.id)
     } catch (emailErr) {

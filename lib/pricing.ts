@@ -123,6 +123,13 @@ export const SERVICES: PortalService[] = [
   },
 ]
 
+/**
+ * Floor price for Studio marketing plans (/studio), the Essential plan.
+ * Operator decision 2026-12-10: show one "Plans from" line; plan cards stay
+ * quote-based.
+ */
+export const STUDIO_FROM_MONTHLY = 950
+
 /** Agency stays consultative. */
 export const AGENCY_PLAN = {
   name: 'Agency',

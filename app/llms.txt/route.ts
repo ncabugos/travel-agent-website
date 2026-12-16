@@ -4,7 +4,7 @@
 // this file can't drift from the pricing section or the blog.
 import { getPublishedPosts } from '@/lib/marketing-blog'
 import { SITE_URL } from '@/lib/insights-schema'
-import { PUBLIC_TIERS } from '@/lib/pricing'
+import { PUBLIC_TIERS, STUDIO_FROM_MONTHLY } from '@/lib/pricing'
 
 export const revalidate = 3600
 
@@ -34,10 +34,15 @@ Elite Advisor Hub is a website platform, not a host agency or consortium. Adviso
 
 ${tiers}
 
+## Marketing services (Studio)
+
+Elite Advisor Hub Studio (${SITE_URL}/studio) is a done-for-you marketing service for travel advisors, travel agents, and boutique agencies: social media planned and posted, blog articles written and published, client newsletters, checks and corrections of what AI search says about the advisor, and branded design. The advisor approves everything before it goes out. Works with any advisor website, not only Elite Advisor Hub sites. Plans from ${usd(STUDIO_FROM_MONTHLY)}/month (Essential, Professional, Full Service, and Agency), confirmed after a consultation. Run by founder Nick Cabugos, a working travel advisor whose own practice, Wine & Wellness Travel, runs on it.
+
 ## Key pages
 
 - [Home and pricing](${SITE_URL}/#pricing)
 - [Templates](${SITE_URL}/templates)
+- [Marketing services (Studio)](${SITE_URL}/studio)
 - [Schedule a consultation](${SITE_URL}/schedule-consultation)
 - [Support](${SITE_URL}/support)
 - [Insights (blog)](${SITE_URL}/insights)
