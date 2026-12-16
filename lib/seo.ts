@@ -15,6 +15,7 @@ import type { Metadata } from 'next'
 import { RELAXURY, RELAXURY_AGENT_ID, isRelaxury } from '@/sites/relaxury/content'
 import type { AgentProfile } from '@/lib/suppliers'
 import { isDemoSlug, isPublishedDemoSlug } from '@/lib/demo-agents'
+import { templatePath, type TemplateKey } from '@/lib/tenant-paths'
 
 const PLATFORM_HOST = 'https://www.eliteadvisorhub.com'
 
@@ -192,6 +193,24 @@ export function canonicalUrl(agent: AgentProfile, pathBelowTenant = ''): string 
   const base = tenantBasePath(agent)
   const trailing = pathBelowTenant ? `/${pathBelowTenant.replace(/^\/+/, '')}` : ''
   return `${origin}${base}${trailing}`
+}
+
+/**
+ * Full URL for a path under the tenant, correct for every template. Same as
+ * canonicalUrl() on a custom domain. Without one, canonicalUrl() assumes the
+ * /frontend prefix, which is wrong for t2/t3/t4 tenants; this uses the
+ * template the page is actually served on.
+ */
+export function templateCanonicalUrl(
+  agent: AgentProfile,
+  template: TemplateKey,
+  pathBelowTenant = '',
+): string {
+  const base = agent.custom_domain
+    ? canonicalOrigin(agent)
+    : `${PLATFORM_HOST}${templatePath(template, agent.id)}`
+  const trailing = pathBelowTenant ? `/${pathBelowTenant.replace(/^\/+/, '')}` : ''
+  return `${base}${trailing}`
 }
 
 /* ── Marketing (non-tenant) page metadata ───────────────────────────────── */
