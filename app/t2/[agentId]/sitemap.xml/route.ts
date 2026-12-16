@@ -7,6 +7,7 @@ import { getPrivateJourneys } from '@/lib/private-journeys'
 import { featureAllowed, tierAllows, type Tier } from '@/lib/tier-features'
 import { canonicalUrl } from '@/lib/seo'
 import { bespokeBlocksSection } from '@/sites/relaxury/content'
+import { SB_HOTELS, SB_PATH, SB_UPDATED } from '@/sites/wine-and-wellness/santa-barbara-content'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 3600
@@ -25,7 +26,8 @@ interface RouteContext {
  *   - /experiences  → tierAllows(tier, 'experiences')            (Growth+)
  *   - /book-villa   → featureAllowed(tier, modules, 'villas')    (Custom+ or villas module)
  * Lido-only routes (/destinations, /advisors) and the shared /hotels/<slug>
- * catalog (cross-tenant duplicates) are deliberately left out.
+ * catalog (cross-tenant duplicates) are deliberately left out, except the hotels
+ * on Wine & Wellness Travel's Santa Barbara page.
  *
  * URLs are absolute and resolve via canonicalUrl() — vanity domain when set,
  * otherwise the platform host.
@@ -68,7 +70,10 @@ export async function GET(_req: Request, { params }: RouteContext) {
   }
 
   if (agent.bespoke_layout === 'wwt') {
-    urls.push({ loc: canonicalUrl(agent, 'santa-barbara'), changefreq: 'monthly', priority: 0.8 })
+    urls.push({ loc: canonicalUrl(agent, SB_PATH), lastmod: SB_UPDATED.iso, changefreq: 'monthly', priority: 0.8 })
+    for (const hotel of SB_HOTELS) {
+      urls.push({ loc: canonicalUrl(agent, `hotels/${hotel.slug}`), changefreq: 'monthly', priority: 0.6 })
+    }
   }
 
   for (const p of posts) {

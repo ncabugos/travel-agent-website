@@ -351,6 +351,11 @@ export function buildMetadata({
     // so each tenant page renders only its own brand suffix.
     title: { absolute: fullTitle },
     description,
+    // Replace the root layout's platform values, which describe Elite Advisor
+    // Hub rather than the advisor.
+    applicationName: agent.agency_name ?? null,
+    authors: agent.agency_name ? [{ name: agent.agency_name }] : null,
+    keywords: null,
     alternates: {
       canonical: url,
       languages: {

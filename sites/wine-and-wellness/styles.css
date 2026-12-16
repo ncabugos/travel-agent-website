@@ -381,11 +381,29 @@
 .wwt2-page .wwt-sb-pick { background: none; border-width: 0 0 1px; padding-inline: 0; cursor: pointer; }
 .wwt2-page .wwt-sb-pick[aria-pressed='true'] { border-color: var(--wwt-ink); }
 
-.wwt2-page .wwt-sb-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-.wwt2-page .wwt-sb-days { list-style: none; margin: 1.6rem 0 2rem; padding: 0; }
-.wwt2-page .wwt-sb-days li { padding-block: 1.1rem; border-top: 1px solid var(--wwt-clay); }
-.wwt2-page .wwt-sb-days h3 { font-size: var(--wwt-t-h3); }
-.wwt2-page .wwt-sb-days p { margin: 0.3rem 0 0; }
+.wwt2-page .wwt-sb-intro { padding-block: clamp(3rem, 6vw, 5rem) 0; }
+.wwt2-page .wwt-sb-intro .wwt-lede { max-width: 62ch; margin: 0; }
+.wwt2-page .wwt-sb-grid .wwt-body + .wwt-sb-small { margin: -0.5rem 0 1rem; }
+.wwt2-page .wwt-sb-grid .wwt-sb-small + .wwt-sb-small { margin: -0.5rem 0 1rem; }
+
+.wwt2-page .wwt-sb-days-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+.wwt2-page .wwt-sb-arrows { display: flex; gap: 0.6rem; flex-shrink: 0; }
+.wwt2-page .wwt-sb-arrows button {
+  width: 46px; height: 46px; font-size: 1.1rem; line-height: 1; cursor: pointer;
+  background: none; color: var(--wwt-ink); border: 1px solid var(--wwt-ink);
+}
+.wwt2-page .wwt-sb-arrows button:disabled { opacity: 0.3; cursor: default; }
+/* Runs to the right edge of the screen so the next day always peeks in. */
+.wwt2-page .wwt-sb-days {
+  list-style: none; padding: 0; margin: clamp(1.6rem, 3vw, 2.5rem) calc(-1 * var(--wwt-gutter)) 2rem 0;
+  display: flex; gap: clamp(1rem, 2vw, 2rem);
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.wwt2-page .wwt-sb-days::-webkit-scrollbar { display: none; }
+.wwt2-page .wwt-sb-days:focus-visible { outline: 2px solid var(--wwt-ink); outline-offset: 4px; }
+.wwt2-page .wwt-sb-days li { flex: 0 0 min(84%, 660px); scroll-snap-align: start; }
+.wwt2-page .wwt-sb-days h3 { font-size: var(--wwt-t-h3); margin-top: 1.2rem; }
+.wwt2-page .wwt-sb-days p { margin: 0.4rem 0 0; max-width: 52ch; line-height: 1.6; }
 
 .wwt2-page .wwt-sb-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 2.2rem; }
 .wwt2-page .wwt-sb-wide { grid-column: 1 / -1; }
@@ -416,9 +434,6 @@
 
 @media (max-width: 1000px) {
   .wwt2-page .wwt-sb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 860px) {
-  .wwt2-page .wwt-sb-split { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .wwt2-page .wwt-sb-grid, .wwt2-page .wwt-sb-form { grid-template-columns: 1fr; }
