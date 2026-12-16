@@ -294,5 +294,7 @@ export function bespokeBlocksSection(
   agent: { bespoke_layout?: string | null } | null | undefined,
   section: string,
 ): boolean {
+  // Wine & Wellness Travel has no About copy yet; the shared t2 page is demo text.
+  if (agent?.bespoke_layout === 'wwt') return section === 'about'
   return isRelaxury(agent) && (RELAXURY_BLOCKED_SECTIONS as readonly string[]).includes(section)
 }

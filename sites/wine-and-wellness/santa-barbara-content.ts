@@ -88,7 +88,7 @@ export const SB_HOTELS = [
   {
     slug: 'el-encanto-santa-barbara-united-states',
     area: 'Santa Barbara Riviera',
-    body: 'Bungalows and gardens above the city, with ocean views and a zero-edge pool. Renovations are underway, so ask us what is open for your dates.',
+    body: 'Bungalows and gardens above the city, with ocean views and a zero-edge pool. A member of The Leading Hotels of the World. Renovations are underway, so ask us what is open for your dates.',
     goodFor: 'views and a quiet stay near town',
   },
   {
