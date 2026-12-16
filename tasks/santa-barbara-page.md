@@ -75,3 +75,15 @@ URL: wineandwellnesstravel.com/santa-barbara
 - El Encanto is reported open during a multi-year renovation and no longer a Belmond hotel. Confirm the current status with the hotel.
 - Follow-up: add this page to `lib/tenant-llms.ts` once that work is merged.
 - Follow-up: mark `generate_lead` as a key event in the WWT GA4 property.
+
+## Search and content update (Dec 16, 2026)
+
+Branch `wwt-santa-barbara-seo`. Draft for Nick's review, not live.
+
+- [x] Fuller hotel and activity copy, intro with author and date, 10 traveler questions
+- [x] Three-day trip as a side-scrolling photo gallery
+- [x] Shorter title, direct hotel links, page in `llms.txt`, six hotels in the sitemap
+- [x] Platform author and keyword tags replaced with the agency name on every advisor site (`lib/seo.ts`)
+- [x] Type check, lint, build; checked at 375, 768 and 1280px
+- [ ] Nick approves the copy
+- [ ] Starting prices from Gold Coast

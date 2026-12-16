@@ -14,6 +14,7 @@ import { getSeoFacts, templateCanonicalUrl } from '@/lib/seo'
 import { bespokeBlocksSection } from '@/sites/relaxury/content'
 import { getAgentProfile } from '@/lib/suppliers'
 import type { TemplateKey } from '@/lib/tenant-paths'
+import { SB_INTRO, SB_PATH } from '@/sites/wine-and-wellness/santa-barbara-content'
 
 /** Pages each template serves, as [label, path below the tenant root]. */
 const PAGES: Record<TemplateKey, [string, string][]> = {
@@ -56,6 +57,7 @@ export async function tenantLlmsResponse(agentId: string, template: TemplateKey)
   const offersCruises = pages.some(([, path]) => path === 'find-cruise')
   const pageLines = [['Home', ''], ...pages]
     .map(([label, path]) => `- [${label}](${url(path)})`)
+    .concat(agent.bespoke_layout === 'wwt' ? [`- [Santa Barbara hotels and things to do](${url(SB_PATH)}): ${SB_INTRO}`] : [])
     .join('\n')
 
   const postLines = posts
