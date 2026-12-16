@@ -71,7 +71,7 @@ export const SB_HOTELS = [
   {
     slug: 'el-encanto-santa-barbara-united-states',
     area: 'Santa Barbara Riviera',
-    body: 'Hillside gardens and ocean views above the city.',
+    body: 'Hillside gardens and ocean views above the city. A member of The Leading Hotels of the World.',
   },
   {
     slug: 'hotel-californian-united-states',

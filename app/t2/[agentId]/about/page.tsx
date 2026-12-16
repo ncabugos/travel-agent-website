@@ -1,8 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import YTCAboutPage from '@/demos/ytc-demo/pages/about'
 import RelaxuryAbout from '@/sites/relaxury/pages/about'
-import { RELAXURY, isRelaxury } from '@/sites/relaxury/content'
+import { RELAXURY, bespokeBlocksSection, isRelaxury } from '@/sites/relaxury/content'
 import { getAgentProfile } from '@/lib/suppliers'
 import { buildMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
@@ -79,7 +80,7 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { agentId } = await params
   const agent = await getAgentProfile(agentId)
-  if (!agent) return {}
+  if (!agent || bespokeBlocksSection(agent, 'about')) return {}
   return buildMetadata({
     agent,
     title: isRelaxury(agent) ? `About ${RELAXURY.advisor.name}` : 'About',
@@ -99,6 +100,8 @@ export default async function AboutPage({ params }: { params: Promise<{ agentId:
   }
 
   const rlxAgent = await getAgentProfile(agentId)
+  // Checked here, not in a layout: a layout gate still sends the page text in the 404.
+  if (bespokeBlocksSection(rlxAgent, 'about')) notFound()
   if (rlxAgent && isRelaxury(rlxAgent)) {
     return <RelaxuryAbout agent={rlxAgent} />
   }
