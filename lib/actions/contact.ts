@@ -135,7 +135,9 @@ export async function submitContactForm(
         ? `[Hotel — ${hotelName}]`
         : inquiryType === 'advisor'
           ? '[Advisor request]'
-          : '[New enquiry]'
+          : inquiryType === 'santa-barbara'
+            ? '[Santa Barbara]'
+            : '[New enquiry]'
       const subject = `${subjectTag} ${fullName}${
         !hotelName && destination ? ' — ' + destination : ''
       }`

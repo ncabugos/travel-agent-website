@@ -67,6 +67,10 @@ export async function GET(_req: Request, { params }: RouteContext) {
     urls.push({ loc: canonicalUrl(agent, 'book-villa'), changefreq: 'monthly', priority: 0.7 })
   }
 
+  if (agent.bespoke_layout === 'wwt') {
+    urls.push({ loc: canonicalUrl(agent, 'santa-barbara'), changefreq: 'monthly', priority: 0.8 })
+  }
+
   for (const p of posts) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const updated = ((p as any).updated_at ?? (p as any).created_at) as string | undefined
