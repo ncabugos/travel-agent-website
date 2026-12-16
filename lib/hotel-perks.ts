@@ -19,9 +19,14 @@ export interface HotelPerks {
 /**
  * Marriott's luxury brands map to two programs. Ritz-Carlton STARS covers
  * Ritz-Carlton hotels only; every other Marriott luxury hotel gets Luminous.
+ * Six Senses hotels are filed under IHG, whose other brands have no program,
+ * so they are matched by name.
  */
 function programSlugForHotel(hotel: Pick<LuxuryHotel, 'name' | 'hotel_company'>): string | null {
   if (!hotel.hotel_company) return null
+  if (hotel.hotel_company === 'IHG Hotels & Resorts') {
+    return /^six senses\b/i.test(hotel.name) ? 'six-senses' : null
+  }
   const slugs = Object.entries(PROGRAM_HOTEL_COMPANIES)
     .filter(([, brand]) => brand === hotel.hotel_company)
     .map(([slug]) => slug)

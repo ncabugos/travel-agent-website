@@ -141,6 +141,8 @@ export const PROGRAM_HOTEL_COMPANIES: Record<string, string> = {
   'rosewood-elite':                       'Rosewood Hotels & Resorts',
   'shangri-la-hotels-the-luxury-circle':  'Shangri-La Group',
   'dorchester-diamond-club':              'Dorchester Collection',
+  'couture':                              'Langham Hotels & Resorts',
+  'jumeirah-passport':                    'Jumeirah Hotels & Resorts',
 }
 
 /**

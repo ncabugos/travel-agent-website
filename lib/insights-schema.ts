@@ -8,10 +8,9 @@
  */
 import type { MarketingPost } from '@/types/index'
 import { postModifiedAt } from '@/lib/marketing-blog'
+import { SITE_URL } from '@/lib/platform-hosts'
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_ENV === 'production' ? 'https://eliteadvisorhub.com' : 'http://localhost:3000')
+export { SITE_URL }
 
 const ORG_ID = `${SITE_URL}/#organization`
 

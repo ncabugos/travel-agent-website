@@ -197,7 +197,7 @@ export default async function T3HotelDetailPage({ params }: PageProps) {
             </div>
             {perks && (
               <div style={{ paddingTop: 'var(--t3-gap)', marginTop: 'var(--t3-gap)', borderTop: '1px solid var(--t3-divider)' }}>
-                <h3 className="t3-headline-md" style={{ marginBottom: 12 }}>{perks.program.name} benefits</h3>
+                <h3 className="t3-headline-md" style={{ marginBottom: 12 }}>Exclusive benefits</h3>
                 <p className="t3-body" style={{ color: 'var(--t3-text-muted)', marginBottom: 24 }}>
                   Included when you book {hotel.name} through {agent.agency_name}.
                 </p>

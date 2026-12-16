@@ -91,7 +91,7 @@ export function MarketingFooter() {
         </div>
         <div className="eah-footer-bottom" style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginTop: '12px', fontSize: '13px', color: MUTED }}>
           <div>© {year} Elite Advisor Hub, LLC. All rights reserved.</div>
-          <a href="https://eliteadvisorhub.com" className="eah-footer-link" translate="no" style={{ color: MUTED, textDecoration: 'none' }}>eliteadvisorhub.com</a>
+          <a href="https://www.eliteadvisorhub.com" className="eah-footer-link" translate="no" style={{ color: MUTED, textDecoration: 'none' }}>eliteadvisorhub.com</a>
         </div>
       </div>
 

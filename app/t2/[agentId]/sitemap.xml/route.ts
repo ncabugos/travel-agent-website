@@ -6,7 +6,7 @@ import { getCruiseCollections } from '@/lib/cruise-itineraries'
 import { getPrivateJourneys } from '@/lib/private-journeys'
 import { featureAllowed, tierAllows, type Tier } from '@/lib/tier-features'
 import { canonicalUrl } from '@/lib/seo'
-import { bespokeBlocksSection } from '@/lib/sites/relaxury'
+import { bespokeBlocksSection } from '@/sites/relaxury/content'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 3600
@@ -65,6 +65,10 @@ export async function GET(_req: Request, { params }: RouteContext) {
   }
   if (featureAllowed(tier, modules, 'villas')) {
     urls.push({ loc: canonicalUrl(agent, 'book-villa'), changefreq: 'monthly', priority: 0.7 })
+  }
+
+  if (agent.bespoke_layout === 'wwt') {
+    urls.push({ loc: canonicalUrl(agent, 'santa-barbara'), changefreq: 'monthly', priority: 0.8 })
   }
 
   for (const p of posts) {

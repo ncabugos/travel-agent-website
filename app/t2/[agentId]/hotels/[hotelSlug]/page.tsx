@@ -168,7 +168,7 @@ export default async function T2HotelDetailPage({ params }: PageProps) {
             </div>
             {perks && (
               <div style={{ paddingTop: 32, borderTop: '1px solid var(--t2-border)' }}>
-                <h3 className="t2-heading t2-heading-sm" style={{ marginBottom: 10 }}>{perks.program.name} benefits</h3>
+                <h3 className="t2-heading t2-heading-sm" style={{ marginBottom: 10 }}>Exclusive benefits</h3>
                 <p className="t2-body" style={{ color: 'var(--t2-text-muted)', marginBottom: 24 }}>
                   Included when you book {hotel.name} through {agent.agency_name}.
                 </p>

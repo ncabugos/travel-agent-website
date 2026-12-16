@@ -7,6 +7,7 @@ import { ProgramLogoGrid } from '@/components/hotel-programs/ProgramLogoGrid'
 import { HotelDirectoryEden } from '@/components/hotel-programs/HotelDirectoryEden'
 import { notFound } from 'next/navigation'
 import { tenantBase } from '@/lib/tenant-paths'
+import { isEden, EDEN_SEO } from '@/sites/eden/content'
 
 interface PageProps {
   params: Promise<{ agentId: string }>
@@ -17,19 +18,19 @@ export async function generateMetadata({ params }: PageProps) {
   const agent = await getAgentProfile(agentId)
   if (!agent) return { title: 'Exclusive Hotel Programs' }
   const { buildMetadata } = await import('@/lib/seo')
-  const isEden = agent.id === '2e18df43-171a-4565-b840-aade259cab69'
+  const eden = isEden(agent)
   return buildMetadata({
     agent,
     title: 'Exclusive Hotel Programs',
-    description: isEden
-      ? 'Four Seasons Preferred, Belmond Bellini, Rosewood Elite, Aman, Mandarin Fan Club & more — invitation-only luxury hotel benefits through Eden For Your World.'
+    description: eden
+      ? EDEN_SEO.resources.description
       : `Unlock VIP benefits at the world's finest hotels — upgrades, breakfast, resort credits — through ${agent.agency_name}.`,
     path: 'resources',
-    ogTitle: isEden
-      ? '18 Invitation-Only Luxury Hotel Programs | Eden For Your World'
+    ogTitle: eden
+      ? EDEN_SEO.resources.ogTitle
       : `Exclusive Hotel Programs | ${agent.agency_name}`,
-    ogDescription: isEden
-      ? 'Access exclusive benefits at Four Seasons, Belmond, Dorchester, Rosewood, Mandarin Oriental, Peninsula, Aman, Rocco Forte and more — only through Virtuoso.'
+    ogDescription: eden
+      ? EDEN_SEO.resources.ogDescription
       : undefined,
   })
 }
@@ -74,6 +75,8 @@ export default async function ResourcesPage({ params }: PageProps) {
   const base = tenantBase(agent)
   const resources = buildResources(base)
   const { countries, vibes, brands } = filterOpts
+  // Eden's live site does not show the full hotel directory.
+  const showDirectory = !isEden(agent)
 
   return (
     <main style={{ background: 'var(--cream)' }}>
@@ -165,41 +168,45 @@ export default async function ResourcesPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Divider */}
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
-        <hr style={{ border: 'none', borderTop: '1px solid var(--divider)' }} />
-      </div>
-
-      {/* ── Searchable Hotel Directory ────────────────────────────── */}
-      <section id="hotel-directory" style={{ padding: '100px 24px' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', maxWidth: 760, margin: '0 auto 64px' }}>
-            <p className="section-label" style={{ marginBottom: '12px' }}>The Full Directory</p>
-            <h2 style={{
-              fontFamily: serif,
-              fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)',
-              fontWeight: 300,
-              color: 'var(--charcoal)',
-              lineHeight: 1.2,
-              marginBottom: '20px',
-            }}>
-              Search every hotel.
-            </h2>
-            <p style={{ fontFamily: sans, fontSize: '14px', color: 'var(--warm-gray)', lineHeight: '1.85' }}>
-              The programmes above are our deepest relationships, but our advisor
-              access reaches further. Search by name, city, or country across our
-              full directory — every listing is bookable through us.
-            </p>
-          </div>
-
-          <HotelDirectoryEden
-            base={base}
-            countries={countries}
-            vibes={vibes}
-            brands={brands}
-          />
+      {showDirectory && (
+        <>
+        {/* Divider */}
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
+          <hr style={{ border: 'none', borderTop: '1px solid var(--divider)' }} />
         </div>
-      </section>
+
+        {/* ── Searchable Hotel Directory ────────────────────────────── */}
+        <section id="hotel-directory" style={{ padding: '100px 24px' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+            <div style={{ textAlign: 'center', maxWidth: 760, margin: '0 auto 64px' }}>
+              <p className="section-label" style={{ marginBottom: '12px' }}>The Full Directory</p>
+              <h2 style={{
+                fontFamily: serif,
+                fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)',
+                fontWeight: 300,
+                color: 'var(--charcoal)',
+                lineHeight: 1.2,
+                marginBottom: '20px',
+              }}>
+                Search every hotel.
+              </h2>
+              <p style={{ fontFamily: sans, fontSize: '14px', color: 'var(--warm-gray)', lineHeight: '1.85' }}>
+                The programmes above are our deepest relationships, but our advisor
+                access reaches further. Search by name, city, or country across our
+                full directory — every listing is bookable through us.
+              </p>
+            </div>
+
+            <HotelDirectoryEden
+              base={base}
+              countries={countries}
+              vibes={vibes}
+              brands={brands}
+            />
+          </div>
+        </section>
+        </>
+      )}
 
       {/* Divider */}
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>

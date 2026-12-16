@@ -21,6 +21,27 @@ Source: GA4 "Generate leads overview", Sep 8 to Oct 5. ~92% of 1,598 "users" are
 
 **Review.** Verified on dev: unknown slugs on all four templates and demos emit `noindex, nofollow`; UUID tenant paths and Eden via its domain stay `index, follow`; curated-editorial-stream now emits dateModified = datePublished (was earlier); /llms.txt returns 200 text/plain with three tiers and 23 post links; /schedule-consultation renders with no console errors (lead event not fired end to end, since a submit writes a real prod lead). tsc clean. Lint clean except require() in the new script, same as the existing scripts. Live post edits were blocked by the auto-mode classifier, so they are staged in the script.
 
+# Search Console sitemap and www host (Dec 8, 2026)
+
+Search Console showed "Couldn't fetch" for the sitemap. The Sitemaps API showed it was downloaded the same day with 44 URLs and 0 errors, so the label was stale. The real fault: sitemap, robots.txt, canonical tags and blog schema used `eliteadvisorhub.com`, which redirects to `www`. Google indexes every page as `www`. Cause: `NEXT_PUBLIC_SITE_URL` is the bare domain in Vercel Production. PR 44.
+
+- [x] One `SITE_URL` in `lib/platform-hosts.ts`, always `https://www.eliteadvisorhub.com` in production; used by sitemap, robots, root layout, insights schema, RSS, llms.txt
+- [x] Homepage canonical tag
+- [x] Every marketing page uses `buildMarketingMetadata`, so og:url and og:title are the page's own; root layout no longer sets og:url; doubled title suffix removed
+- [x] Helper site name corrected to "Elite Advisor Hub"
+- [x] UTM parameters removed from the two blog post CTA links; `withUtm` deleted (clicks still tracked by `insights_cta_click`)
+- [x] `CLAUDE.md` production URL corrected to www
+- [x] Footer and demo banner links point at www
+- [ ] After merge: recheck live `sitemap.xml`, `robots.txt`, canonical and og:url on `www`
+- [ ] Operator, Search Console: delete the `sitemap.xml.` row (typo from May 21)
+- [ ] Operator, Search Console: submit `https://www.eliteadvisorhub.com/sitemap.xml`
+- [ ] Operator, Search Console: request indexing for `/for-advisors`, `/for-agencies`, `/demo`, `/get-started` on `www`
+- [ ] Optional, Vercel: set `NEXT_PUBLIC_SITE_URL` to the www address and make the bare-domain redirect permanent (308)
+- [ ] Decide: unpublish the three posts merged into `ai-search-for-travel-advisors` in July (`geo-for-travel-advisors-get-cited`, `static-website-costs-you-clients`, `is-ai-describing-your-practice-accurately`). They are still `published`, so they sit in the sitemap, RSS, llms.txt and the blog listing, and each one redirects
+- [ ] Decide: discard the uncommitted Nov 30 attempt in `.claude/worktrees/seo-www-internal-links` (superseded by PR 44)
+
+**Review.** Local dev-mode run with `VERCEL_ENV=production` and the bare-domain env var: robots and all 44 sitemap URLs are `www`. Of the 44 pages, 41 load, and on each the canonical and og:url equal the sitemap entry. The other three redirect (merged posts, see above; same on the live site). tsc clean. eslint reports one error in `app/schedule-consultation/page.tsx` (`Date.now()` during render), on a line already on main. No production build was run locally. Not proven on the live site until PR 44 deploys.
+
 # Form spam protection (Sept 16, 2026)
 
 Why: marketing pitches getting through contact + support forms and landing in inboxes. Scope approved: content filter, Turnstile, protect support + consultation, close timer gap.

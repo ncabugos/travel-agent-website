@@ -1,11 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getPublishedPosts, getCategories, postModifiedAt } from '@/lib/marketing-blog'
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_ENV === 'production'
-    ? 'https://eliteadvisorhub.com'
-    : 'http://localhost:3000')
+import { SITE_URL } from '@/lib/platform-hosts'
 
 /**
  * Public marketing sitemap for the platform host (eliteadvisorhub.com).
@@ -32,6 +27,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: 'insights', priority: 0.8, changeFrequency: 'daily' as const },
     { path: 'insights/author/nick', priority: 0.4, changeFrequency: 'monthly' as const },
     { path: 'schedule-consultation', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: 'demo', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: 'get-started', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: 'for-advisors', priority: 0.9, changeFrequency: 'monthly' as const },
+    { path: 'for-agencies', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: 'support', priority: 0.4, changeFrequency: 'monthly' as const },
     { path: 'privacy', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: 'terms', priority: 0.3, changeFrequency: 'yearly' as const },

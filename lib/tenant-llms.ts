@@ -11,7 +11,7 @@ import { getBlogPosts } from '@/lib/blog'
 import { isIndexableTenantSlug } from '@/lib/demo-agents'
 import { applyAgencyTokens, getAgentHotelPrograms } from '@/lib/hotel-programs'
 import { getSeoFacts, templateCanonicalUrl } from '@/lib/seo'
-import { bespokeBlocksSection } from '@/lib/sites/relaxury'
+import { bespokeBlocksSection } from '@/sites/relaxury/content'
 import { getAgentProfile } from '@/lib/suppliers'
 import type { TemplateKey } from '@/lib/tenant-paths'
 

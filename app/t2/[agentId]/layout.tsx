@@ -4,21 +4,21 @@ import { getAgentProfile } from '@/lib/suppliers'
 import { getAgentGaMeasurementId } from '@/lib/agent-ga'
 import TenantAnalyticsConfig from '@/components/analytics/TenantAnalyticsConfig'
 import { T2Nav } from '@/components/t2/T2Nav'
-import { LidoNav } from '@/components/t2/LidoNav'
-import { LidoMobileNav } from '@/components/t2/LidoMobileNav'
+import { LidoNav } from '@/demos/lido-collective/components/LidoNav'
+import { LidoMobileNav } from '@/demos/lido-collective/components/LidoMobileNav'
 import { T2Footer } from '@/components/t2/T2Footer'
-import { WWT2Nav } from '@/components/t2/wwt2/WWT2Nav'
-import { WWT2Footer } from '@/components/t2/wwt2/WWT2Footer'
-import { RelaxuryNav } from '@/components/t2/relaxury/RelaxuryNav'
-import { RelaxuryFooter } from '@/components/t2/relaxury/RelaxuryFooter'
-import { RELAXURY, isRelaxury } from '@/lib/sites/relaxury'
+import { WWT2Nav } from '@/sites/wine-and-wellness/components/WWT2Nav'
+import { WWT2Footer } from '@/sites/wine-and-wellness/components/WWT2Footer'
+import { RelaxuryNav } from '@/sites/relaxury/components/RelaxuryNav'
+import { RelaxuryFooter } from '@/sites/relaxury/components/RelaxuryFooter'
+import { RELAXURY, isRelaxury } from '@/sites/relaxury/content'
 import { getBlogPosts } from '@/lib/blog'
 import { T2PersonaProvider } from '@/components/t2/T2Persona'
 import { DemoSignupBanner } from '@/components/ui/DemoSignupBanner'
 import { isDemoSlug, isIndexableTenantSlug } from '@/lib/demo-agents'
 import '@/app/t2/globals-t2.css'
-import '@/app/t2/wwt2.css'
-import '@/app/t2/relaxury.css'
+import '@/sites/wine-and-wellness/styles.css'
+import '@/sites/relaxury/styles.css'
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -142,7 +142,7 @@ export default async function T2Layout({ children, params }: LayoutProps) {
           base={`/t2/${agentId}`}
           agencyName={agent?.agency_name ?? 'Relaxury Travel'}
           logoUrl={RELAXURY.images.logo}
-          inquiryUrl={RELAXURY.inquiryUrl}
+          profileCta={RELAXURY.profileCta}
           showJournal={rlxShowJournal}
         />
       ) : isLido ? (

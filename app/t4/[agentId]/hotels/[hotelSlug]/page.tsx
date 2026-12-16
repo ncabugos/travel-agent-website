@@ -121,7 +121,7 @@ export default async function T4HotelDetailPage({ params }: PageProps) {
             </div>
             {perks && (
               <div style={{ paddingTop: 48, marginTop: 48, borderTop: '1px solid var(--t4-divider)' }}>
-                <h3 className="t4-headline-md" style={{ marginBottom: 12 }}>{perks.program.name} benefits</h3>
+                <h3 className="t4-headline-md" style={{ marginBottom: 12 }}>Exclusive benefits</h3>
                 <p className="t4-body" style={{ color: 'var(--t4-text-muted)', marginBottom: 24 }}>
                   Included when you book {hotel.name} through {agent.agency_name}.
                 </p>

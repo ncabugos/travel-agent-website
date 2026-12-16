@@ -139,7 +139,7 @@ export default async function EdenHotelDetailPage({ params }: PageProps) {
             </div>
             {perks && (
               <div style={{ paddingTop: 40, marginTop: 40, borderTop: '1px solid var(--divider)' }}>
-                <h3 style={{ fontFamily: serif, fontSize: 22, fontWeight: 400, color: 'var(--charcoal)', marginBottom: 10 }}>{perks.program.name} benefits</h3>
+                <h3 style={{ fontFamily: serif, fontSize: 22, fontWeight: 400, color: 'var(--charcoal)', marginBottom: 10 }}>Exclusive benefits</h3>
                 <p style={{ fontFamily: sans, fontSize: 15, lineHeight: 1.8, color: 'var(--warm-gray)', marginBottom: 24 }}>
                   Included when you book {hotel.name} through {agent.agency_name}.
                 </p>

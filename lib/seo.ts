@@ -12,7 +12,7 @@
  */
 
 import type { Metadata } from 'next'
-import { RELAXURY, RELAXURY_AGENT_ID, isRelaxury } from '@/lib/sites/relaxury'
+import { RELAXURY, RELAXURY_AGENT_ID, isRelaxury } from '@/sites/relaxury/content'
 import type { AgentProfile } from '@/lib/suppliers'
 import { isDemoSlug, isPublishedDemoSlug } from '@/lib/demo-agents'
 import { templatePath, type TemplateKey } from '@/lib/tenant-paths'
@@ -250,7 +250,7 @@ export function buildMarketingMetadata({
       title,
       description,
       url: canonical,
-      siteName: 'EliteAdvisorHub',
+      siteName: 'Elite Advisor Hub',
       type: 'website',
       locale: 'en_US',
       ...(image ? { images: [{ url: image, alt: imageAlt ?? title }] } : {}),

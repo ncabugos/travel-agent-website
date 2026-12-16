@@ -1,15 +1,17 @@
 import type { Metadata } from 'next'
+import { buildMarketingMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { MarketingNav } from '@/components/marketing/MarketingNav'
 import { MarketingFooter } from '@/components/marketing/MarketingFooter'
 import { SupportForm } from '@/components/marketing/SupportForm'
 import { BODY_FONT, BODY_STYLE, CHARCOAL, DISPLAY_FONT, DIVIDER, LABEL_STYLE, WARM_GRAY } from '@/components/marketing/tokens'
 
-export const metadata: Metadata = {
-  title: 'Customer Support',
+export const metadata: Metadata = buildMarketingMetadata({
+  title: 'Customer Support · Elite Advisor Hub',
   description:
     'Get help with your Elite Advisor Hub account, billing, or technical issues. We respond within one business day.',
-}
+  path: 'support',
+})
 
 const CONTACTS = [
   { label: 'Email', value: 'support@eliteadvisorhub.com', href: 'mailto:support@eliteadvisorhub.com' },
