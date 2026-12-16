@@ -82,7 +82,6 @@ export default async function WWTHomeV2({ params }: PageProps) {
           '/media/hero%20images/four-seasons-CapFerrat_garden-hero.jpg',
         ]}
         primaryCta={{ label: 'Start Planning', href: `${base}/contact` }}
-        secondaryCta={{ label: 'How We Travel', href: `${base}/about` }}
       />
 
       {/* ── I · Manifesto — line-mask reveal + parallax figure ─────────────── */}
