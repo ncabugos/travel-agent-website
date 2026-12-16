@@ -101,8 +101,8 @@ export default function StudioPage() {
           className="eah-hero"
           style={{ position: 'relative', minHeight: '88dvh', display: 'flex', alignItems: 'flex-end', background: NEAR_BLACK, color: '#fff', overflow: 'hidden', padding: '160px 0 72px' }}
         >
-          <Image src="/media/hero images/four-seasons-taormina-pool_2-hero.jpg" alt="" fill priority sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center', zIndex: 0 }} />
-          <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'rgba(11,10,9,0.55)', zIndex: 1 }} />
+          <Image src="/media/hero images/four-seasons-taormina-exterior-hero.jpg" alt="" fill priority sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center', zIndex: 0 }} />
+          <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(11,10,9,0.72) 0%, rgba(11,10,9,0.45) 60%, rgba(11,10,9,0.25) 100%), linear-gradient(0deg, rgba(11,10,9,0.5) 0%, rgba(11,10,9,0) 55%)', zIndex: 1 }} />
           <div className="eah-container" style={{ position: 'relative', zIndex: 2, width: '100%' }}>
             <h1 style={{ fontFamily: DISPLAY_FONT, fontSize: 'clamp(40px, 5.8vw, 84px)', fontWeight: 300, letterSpacing: '-0.035em', lineHeight: 1.0, margin: '0 0 28px', maxWidth: '16ch' }}>
               Marketing for travel advisors, done for you.
