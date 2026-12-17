@@ -21,6 +21,10 @@ interface T2BenefitsGridProps {
   benefits: Benefit[]
   heading?: string
   label?: string
+  /** Line under the heading. */
+  intro?: React.ReactNode
+  /** Centred content below the grid. */
+  footer?: React.ReactNode
 }
 
 // ── SVG Icon Library ──────────────────────────────────────────────────────────
@@ -180,7 +184,7 @@ function getIconKey(title: string): string {
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export function T2BenefitsGrid({ benefits, heading = 'Your Exclusive Benefits', label }: T2BenefitsGridProps) {
+export function T2BenefitsGrid({ benefits, heading = 'Your Exclusive Benefits', label, intro, footer }: T2BenefitsGridProps) {
   if (!benefits.length) return null
 
   return (
@@ -251,6 +255,11 @@ export function T2BenefitsGrid({ benefits, heading = 'Your Exclusive Benefits', 
           margin: 0;
           max-width: 32ch;
         }
+        .t2-benefits-foot {
+          text-align: center;
+          max-width: 660px;
+          margin: clamp(48px, 5vw, 72px) auto 0;
+        }
         @media (prefers-reduced-motion: reduce) {
           .t2-benefit-icon { transition: none; }
           .t2-benefit:hover .t2-benefit-icon { transform: none; }
@@ -260,6 +269,7 @@ export function T2BenefitsGrid({ benefits, heading = 'Your Exclusive Benefits', 
       <div className="t2-benefits-head">
         {label && <p className="t2-label" style={{ marginBottom: 14 }}>{label}</p>}
         <h3 className="t2-heading t2-heading-md" style={{ margin: 0 }}>{heading}</h3>
+        {intro && <p className="t2-body t2-body-center" style={{ margin: '18px auto 0' }}>{intro}</p>}
         <div className="t2-benefits-rule" aria-hidden="true" />
       </div>
 
@@ -277,6 +287,8 @@ export function T2BenefitsGrid({ benefits, heading = 'Your Exclusive Benefits', 
           )
         })}
       </div>
+
+      {footer && <div className="t2-benefits-foot">{footer}</div>}
     </section>
   )
 }

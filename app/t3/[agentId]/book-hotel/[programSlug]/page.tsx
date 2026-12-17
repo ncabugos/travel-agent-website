@@ -4,6 +4,7 @@ import { getBlogPostsBySupplier } from '@/lib/blog'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
+import { T3BenefitsGrid } from '@/components/t3/T3BenefitsGrid'
 import { T3FeaturedProperties } from '@/components/t3/T3FeaturedProperties'
 import { T3SiblingPrograms } from '@/components/t3/T3SiblingPrograms'
 import { T3JournalTeaser, type T3JournalPost } from '@/components/t3/T3JournalTeaser'
@@ -201,39 +202,7 @@ export default async function T3HotelProgramDetailPage({ params }: PageProps) {
             </p>
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(2, 1fr)',
-              gap: 'var(--t3-gap)',
-              borderTop: '1px solid var(--t3-divider)',
-              paddingTop: 'var(--t3-gap)',
-            }}
-            className="t3-benefits-grid"
-          >
-            {program.benefits.map((b, i) => (
-              <div key={b.title}>
-                <div
-                  style={{
-                    fontFamily: 'var(--t3-font-display)',
-                    fontSize: 28,
-                    fontWeight: 400,
-                    color: 'var(--t3-accent)',
-                    marginBottom: 12,
-                    letterSpacing: '-0.02em',
-                  }}
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </div>
-                <h3 className="t3-headline-md" style={{ marginBottom: 12, fontSize: 'clamp(18px, 1.6vw, 22px)' }}>
-                  {b.title}
-                </h3>
-                <p className="t3-body" style={{ fontSize: 'clamp(13.5px, 1vw, 14.5px)', margin: 0 }}>
-                  {b.description}
-                </p>
-              </div>
-            ))}
-          </div>
+          <T3BenefitsGrid benefits={program.benefits} />
         </section>
       )}
 
@@ -394,11 +363,9 @@ export default async function T3HotelProgramDetailPage({ params }: PageProps) {
       <style>{`
         @media (max-width: 1024px) {
           .t3-program-intro { gap: var(--t3-gap) !important; }
-          .t3-benefits-grid { gap: var(--t3-gap) !important; }
         }
         @media (max-width: 768px) {
           .t3-program-intro { grid-template-columns: 1fr !important; gap: var(--t3-gap-tight) !important; }
-          .t3-benefits-grid { grid-template-columns: 1fr !important; gap: var(--t3-gap-tight) !important; }
           .t3-program-gallery { grid-template-columns: 1fr !important; }
           .t3-program-gallery > div { grid-column: auto !important; aspect-ratio: 4 / 3 !important; }
           .t3-program-cta { padding-left: 24px !important; padding-right: 24px !important; }

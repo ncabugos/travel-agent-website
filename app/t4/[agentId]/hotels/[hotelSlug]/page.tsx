@@ -1,4 +1,5 @@
 import { JsonLd, hotelSchema } from '@/components/seo/JsonLd'
+import { T4BenefitsGrid } from '@/components/t4/T4BenefitsGrid'
 import { getHotelPerks } from '@/lib/hotel-perks'
 import { getAgentProfile } from '@/lib/suppliers'
 import { getHotel, getHotels, type LuxuryHotel } from '@/lib/hotels'
@@ -119,28 +120,6 @@ export default async function T4HotelDetailPage({ params }: PageProps) {
                 <Fact label="Best for" value={hotel.experiences.slice(0, 3).join(' · ')} />
               )}
             </div>
-            {perks && (
-              <div style={{ paddingTop: 48, marginTop: 48, borderTop: '1px solid var(--t4-divider)' }}>
-                <h3 className="t4-headline-md" style={{ marginBottom: 12 }}>Exclusive benefits</h3>
-                <p className="t4-body" style={{ color: 'var(--t4-text-muted)', marginBottom: 24 }}>
-                  Included when you book {hotel.name} through {agent.agency_name}.
-                </p>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 18 }}>
-                  {perks.benefits.map(b => (
-                    <li key={b.title}>
-                      <p style={{ fontFamily: 'var(--t4-font-display)', fontSize: 17, color: 'var(--t4-text)', margin: '0 0 4px' }}>{b.title}</p>
-                      <p className="t4-body" style={{ fontSize: 14, color: 'var(--t4-text-muted)', margin: 0 }}>{b.description}</p>
-                    </li>
-                  ))}
-                </ul>
-                {perks.bookingNote && (
-                  <p className="t4-body" style={{ fontSize: 13, color: 'var(--t4-text-muted)', fontStyle: 'italic', margin: '24px 0 0' }}>{perks.bookingNote}</p>
-                )}
-                <Link href={`${base}/book-hotel/${perks.program.slug}`} style={{ display: 'inline-block', marginTop: 20, fontFamily: 'var(--t4-font-body)', fontSize: 13, color: 'var(--t4-text)', textDecoration: 'underline', textUnderlineOffset: 4 }}>
-                  More about {perks.program.name}
-                </Link>
-              </div>
-            )}
           </div>
 
           <aside style={{ background: 'var(--t4-bg-alt)', padding: 48, position: 'sticky', top: 100, alignSelf: 'start' }} className="t4-hotel-aside">
@@ -170,8 +149,29 @@ export default async function T4HotelDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      {related.length > 0 && (
+      {/* ── Program benefits ──────────────────────────────────────────── */}
+      {perks && (
         <section className="t4-section" style={{ background: 'var(--t4-bg-alt)' }}>
+          <div style={{ marginBottom: 56 }}>
+            <h2 className="t4-headline-lg">Exclusive benefits</h2>
+            <p className="t4-body" style={{ color: 'var(--t4-text-muted)', marginTop: 16 }}>
+              Included when you book {hotel.name} through {agent.agency_name}.
+            </p>
+          </div>
+          <T4BenefitsGrid benefits={perks.benefits} />
+          <div style={{ marginTop: 56 }}>
+            {perks.bookingNote && (
+              <p className="t4-body" style={{ fontSize: 13, lineHeight: 1.7, color: 'var(--t4-text-muted)', fontStyle: 'italic', margin: 0 }}>{perks.bookingNote}</p>
+            )}
+            <Link href={`${base}/book-hotel/${perks.program.slug}`} style={{ display: 'inline-block', marginTop: 20, fontFamily: 'var(--t4-font-body)', fontSize: 13, color: 'var(--t4-text)', textDecoration: 'underline', textUnderlineOffset: 4 }}>
+              More about {perks.program.name}
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section className="t4-section" style={{ background: perks ? undefined : 'var(--t4-bg-alt)' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <span className="t4-eyebrow">More from this brand</span>
             <h2 className="t4-headline-lg" style={{ marginTop: 24 }}>
