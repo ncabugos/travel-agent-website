@@ -20,7 +20,7 @@ interface PageProps {
   params: Promise<{ agentId: string; programSlug: string }>
 }
 
-export const revalidate = 3600
+export const revalidate = 86400
 
 export async function generateStaticParams() {
   const programs = await getHotelPrograms()
