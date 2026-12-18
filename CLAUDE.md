@@ -113,7 +113,7 @@ forbidden phrases, and example before/after copy.
 | Styling | Tailwind v4 | Use template-scoped CSS vars (`--t3-*`, `--t2-*`) for design tokens |
 | DB / Auth | Supabase | Magic-link OTP; RLS on every table |
 | Billing | Stripe | Subscriptions + setup-fee line items; `TIER_PRICES` map in `lib/stripe.ts` |
-| Email | Resend | `lib/email.ts` (welcome, admin alerts) |
+| Email | Resend | `lib/email.ts` (welcome, admin alerts); inbound support@/billing@/legal@/privacy@/hello@ forwards to nick@ via `app/api/resend/webhook` |
 | Editor | Tiptap v3 | Advisor blog composer only |
 | CMS (partial) | Sanity | Scaffolded; **undecided — do not extend without confirming intent** |
 | Hosting | Vercel | Custom domains via middleware rewrite |
