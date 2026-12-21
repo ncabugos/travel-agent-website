@@ -1,5 +1,9 @@
 /**
  * Sites shown in "The work" on the homepage and on /for-advisors.
+ *
+ * Thumbnails live in public/demos/thumbs/<slug>.webp. Keep them uniform: a
+ * 1335x871 viewport capture of the live homepage, scrolled to top, demo banner
+ * hidden, cropped from the top to 1335x834 (16:10).
  */
 export interface Demo {
   slug: string
@@ -18,7 +22,7 @@ export const DEMOS: Demo[] = [
     kind: 'In production',
     line: 'A Virtuoso advisor site on the platform since April 2026.',
     href: 'https://www.edenforyourworld.com',
-    thumbnail: '/demos/eden.png',
+    thumbnail: '/demos/thumbs/eden.webp',
     external: true,
   },
   {
@@ -27,7 +31,7 @@ export const DEMOS: Demo[] = [
     kind: 'Live',
     line: 'Wine country, wellness retreats, villas, and river cruises with VIP hotel benefits.',
     href: 'https://wineandwellnesstravel.com',
-    thumbnail: '/demos/wine_and_wellness-v2.jpg',
+    thumbnail: '/demos/thumbs/wine-and-wellness-travel.webp',
     external: true,
   },
   {
@@ -36,7 +40,7 @@ export const DEMOS: Demo[] = [
     kind: 'Template',
     line: 'Cinematic widescreen, serif typography, antique gold accents.',
     href: '/t2/t2-demo',
-    thumbnail: '/demos/demo-homepage-thumbs-web-optimized/demo-luxuryTravel-homepage-thumbs-1.webp',
+    thumbnail: '/demos/thumbs/vista.webp',
   },
   {
     slug: 'meridian',
@@ -44,7 +48,7 @@ export const DEMOS: Demo[] = [
     kind: 'Template',
     line: 'Editorial sans-serif, warm ivory, bronze italics, generous whitespace.',
     href: '/t3/t3-demo',
-    thumbnail: '/demos/demo-homepage-thumbs-web-optimized/demo-meridian-homepage-thumbs-3.webp',
+    thumbnail: '/demos/thumbs/meridian.webp',
   },
   {
     slug: 'casa-solis',
@@ -52,7 +56,7 @@ export const DEMOS: Demo[] = [
     kind: 'Custom build',
     line: 'Warm ivory and burnt ochre for a boutique Italian specialist.',
     href: '/t4/casa-solis',
-    thumbnail: '/demos/demo-homepage-thumbs-web-optimized/demo-casaSolis-homepage-thumbs-2.webp',
+    thumbnail: '/demos/thumbs/casa-solis.webp',
   },
   {
     slug: 'coast-and-compass',
@@ -60,7 +64,7 @@ export const DEMOS: Demo[] = [
     kind: 'Template',
     line: 'Small-ship voyages and coastal escapes with a slideshow hero.',
     href: '/t2/coast-compass-demo',
-    thumbnail: '/demos/demo-homepage-thumbs-web-optimized/demo-CoastCompass-homepage-thumbs-4.webp',
+    thumbnail: '/demos/thumbs/coast-and-compass.webp',
   },
   {
     slug: 'ytc',
@@ -68,7 +72,7 @@ export const DEMOS: Demo[] = [
     kind: 'Agency',
     line: 'A Spokane agency on the Vista template with its own identity.',
     href: '/t2/ytc-demo',
-    thumbnail: '/demos/ytc.png',
+    thumbnail: '/demos/thumbs/ytc.webp',
   },
   {
     slug: 'lido-collective',
@@ -76,6 +80,6 @@ export const DEMOS: Demo[] = [
     kind: 'Agency',
     line: 'An invitation-only collective with an advisor directory and a searchable cruise catalog.',
     href: '/t2/lido-collective',
-    thumbnail: '/media/cruises/orient-express-sailing-yacht/Orient-Express-Sailing-Yachts-Corinthian-Exterior-Wind-Luxigon.jpg',
+    thumbnail: '/demos/thumbs/lido-collective.webp',
   },
 ]
