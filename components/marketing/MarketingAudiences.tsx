@@ -1,6 +1,10 @@
 import Link from 'next/link'
 import { Reveal } from './Reveal'
-import { BODY_STYLE, CHARCOAL, DISPLAY_FONT, DIVIDER, GOLD, LABEL_STYLE } from './tokens'
+import { BODY_STYLE, DISPLAY_FONT, LABEL_STYLE, PURPLE } from './tokens'
+
+/** Brand gold, deepened so white body text on it passes WCAG AA (4.6:1; #B49A5A is 2.7:1). */
+const GOLD_DEEP = '#94701A'
+const CARD_RULE = 'rgba(255,255,255,0.28)'
 
 /**
  * Two audience boxes directly under the hero: the single-advisor site and
@@ -10,6 +14,7 @@ import { BODY_STYLE, CHARCOAL, DISPLAY_FONT, DIVIDER, GOLD, LABEL_STYLE } from '
 const AUDIENCES = [
   {
     label: 'For advisors',
+    background: PURPLE,
     title: 'A site of your own.',
     body: 'One advisor, one brand, on a domain you own. The supplier catalog stays current in the background, so the hours go to clients rather than hotel grids.',
     points: [
@@ -23,6 +28,7 @@ const AUDIENCES = [
   },
   {
     label: 'For agencies',
+    background: GOLD_DEEP,
     title: 'One brand, every advisor.',
     body: 'A network of advisor sites under one agency name. Each advisor has a profile and a site; every lead reaches the right person; the agency sees it all from one place.',
     points: [
@@ -45,26 +51,26 @@ export function MarketingAudiences() {
             <Reveal key={a.label} delay={i * 80}>
               <article style={{
                 height: '100%', display: 'flex', flexDirection: 'column',
-                border: `1px solid ${DIVIDER}`, borderRadius: '2px', padding: '48px 40px',
+                background: a.background, color: '#fff', borderRadius: '2px', padding: '48px 40px',
               }}>
-                <p style={{ ...LABEL_STYLE, color: GOLD, marginBottom: '20px' }}>{a.label}</p>
+                <p style={{ ...LABEL_STYLE, color: '#fff', marginBottom: '20px' }}>{a.label}</p>
                 <h2 style={{
                   fontFamily: DISPLAY_FONT, fontSize: 'clamp(28px, 3vw, 40px)', fontWeight: 400,
-                  letterSpacing: '-0.025em', lineHeight: 1.1, margin: '0 0 16px', color: CHARCOAL,
+                  letterSpacing: '-0.025em', lineHeight: 1.1, margin: '0 0 16px', color: '#fff',
                 }}>
                   {a.title}
                 </h2>
-                <p style={{ ...BODY_STYLE, marginBottom: '28px', maxWidth: '48ch' }}>{a.body}</p>
-                <ul role="list" style={{ listStyle: 'none', margin: '0 0 36px', padding: 0, borderTop: `1px solid ${DIVIDER}` }}>
+                <p style={{ ...BODY_STYLE, color: '#fff', marginBottom: '28px', maxWidth: '48ch' }}>{a.body}</p>
+                <ul role="list" style={{ listStyle: 'none', margin: '0 0 36px', padding: 0, borderTop: `1px solid ${CARD_RULE}` }}>
                   {a.points.map((p) => (
-                    <li key={p} style={{ padding: '14px 0', borderBottom: `1px solid ${DIVIDER}`, fontSize: '15px', color: CHARCOAL }}>
+                    <li key={p} style={{ padding: '14px 0', borderBottom: `1px solid ${CARD_RULE}`, fontSize: '15px', color: '#fff' }}>
                       {p}
                     </li>
                   ))}
                 </ul>
                 <Link
                   href={a.href}
-                  style={{ marginTop: 'auto', fontSize: '15px', fontWeight: 500, color: CHARCOAL, textDecoration: 'underline', textUnderlineOffset: '4px' }}
+                  style={{ marginTop: 'auto', fontSize: '15px', fontWeight: 500, color: '#fff', textDecoration: 'underline', textUnderlineOffset: '4px' }}
                 >
                   {a.cta}
                 </Link>
