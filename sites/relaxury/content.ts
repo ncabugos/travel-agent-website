@@ -35,29 +35,6 @@ export interface RelaxuryPressItem {
   confirmed: boolean
 }
 
-/**
- * Placeholder items (`placeholder: true`) show only on the preview URL. Once
- * `custom_domain` is set they are filtered out, and a section with nothing
- * left is not rendered. Replace them with real content in this file; no code
- * change is needed.
- */
-export interface RelaxuryTestimonial {
-  quote: string
-  /** First name only. */
-  author: string
-  trip: string
-  placeholder: boolean
-}
-
-export interface RelaxurySampleTrip {
-  title: string
-  destination: string
-  summary: string
-  image: string
-  imageAlt: string
-  placeholder: boolean
-}
-
 export const RELAXURY = {
   advisor: {
     name: 'Josie Schiavone',
@@ -101,8 +78,12 @@ export const RELAXURY = {
     headshot: '/sites/relaxury/relaxury-josie-1.jpg' as string | null,
     /** Portrait of Josie on the about page. Null falls back to `headshot`. */
     aboutPortrait: '/sites/relaxury/relaxury-josie-2.jpg' as string | null,
-    /** Logo PNG. Null renders the name as a wordmark. */
-    logo: '/sites/relaxury/logo/relaxury-color-no_sub.png' as string | null,
+    // Logo by Josie (December 2026). Vector masters sit beside the PNGs in logo/2026/.
+    /** The Frame, compact version, for the nav. Null renders the name as a wordmark. */
+    logo: '/sites/relaxury/logo/2026/relaxury-frame-small.png' as string | null,
+    /** The Frame, full version, for the footer. */
+    logoFull: '/sites/relaxury/logo/2026/relaxury-frame.png' as string | null,
+    favicon: '/sites/relaxury/logo/2026/relaxury-favicon.png',
     og: '/sites/relaxury/relaxury-josie-3.jpg',
   },
 
@@ -152,41 +133,118 @@ export const RELAXURY = {
     { title: 'Travel as a VIP', text: 'Arrive to upgrades and amenities, with Josie on call until final checkout.' },
   ],
 
-  // Waiting on 3 to 5 client quotes from Josie (first name and trip).
+  // From client surveys, word for word. Josie confirmed all five may be published (2026-12).
   testimonials: [
-    { quote: '[Placeholder: client quote]', author: '[First name]', trip: '[Trip]', placeholder: true },
-    { quote: '[Placeholder: client quote]', author: '[First name]', trip: '[Trip]', placeholder: true },
-    { quote: '[Placeholder: client quote]', author: '[First name]', trip: '[Trip]', placeholder: true },
-  ] as RelaxuryTestimonial[],
-
-  // Waiting on Josie for the trips she loves selling. Destinations are three of
-  // the favorites in her bio. Photos are supplier photography.
-  sampleTrips: [
     {
-      title: '[Placeholder: trip name]',
-      destination: 'Italy',
-      summary: '[Placeholder: trip description]',
+      quote:
+        'From our initial conversation outlining my wish list for Portugal until we boarded our flight home, Josie and her team gave us an Amazing time.',
+      author: 'Joanne',
+      trip: 'Portugal',
+    },
+    {
+      quote:
+        'Loved the backstop of having the team in case we needed anything - that was truly helpful. Josie even helped me process a parking ticket I received weeks after returning home.',
+      author: 'Viraj',
+      trip: 'Austria',
+    },
+    {
+      quote:
+        'The trip was planned and executed exceptionally. Every detail was taken care of and to the highest standards.',
+      author: 'Stephen',
+      trip: 'Hawaii',
+    },
+    {
+      quote:
+        'The planning process was a breeze. I would never have been able to plan a trip like this on our own.',
+      author: 'Nomi',
+      trip: 'Japan',
+    },
+    {
+      quote:
+        'She provided us great options within the parameters we set and went above and beyond to help get our family a vacation on track.',
+      author: 'Dolores',
+      trip: 'Canada',
+    },
+  ],
+
+  // Josie's list (2026-12). Photos are supplier photography.
+  destinations: [
+    {
+      name: 'Italy',
       image: '/media/hotel-programs/como-hotels/Como-hero-tuscany-2200.jpg',
       imageAlt: 'Hilltop estate in the Tuscan countryside',
-      placeholder: true,
     },
     {
-      title: '[Placeholder: trip name]',
-      destination: 'South Africa',
-      summary: '[Placeholder: trip description]',
-      image: '/media/hotel-programs/featured/one-and-only-hotels-and-resorts/02-one-only-cape-town.jpg',
-      imageAlt: 'Hotel in Cape Town below Table Mountain',
-      placeholder: true,
+      name: 'Portugal',
+      image: '/sites/relaxury/destinations/portugal-lisbon.jpg',
+      imageAlt: 'Tiled square in the Chiado district of Lisbon',
     },
     {
-      title: '[Placeholder: trip name]',
-      destination: 'Spain',
-      summary: '[Placeholder: trip description]',
-      image: '/media/hotel-programs/jumeirah/jumeirah-mallorca-gallery-2.jpg',
-      imageAlt: 'Rooftop pool above the mountains of Mallorca',
-      placeholder: true,
+      name: 'Greece',
+      image: '/media/hotel-programs/featured/marriott-international-luminous/05-mystique-a-luxury-collection-hotel-santorini.jpg',
+      imageAlt: 'Clifftop pool above the caldera in Santorini',
     },
-  ] as RelaxurySampleTrip[],
+    {
+      name: 'Japan',
+      image: '/sites/relaxury/destinations/japan-kyoto.jpg',
+      imageAlt: 'Woman in a blue kimono beside a garden pond in Kyoto',
+    },
+    {
+      name: 'Patagonia',
+      image: '/sites/relaxury/destinations/patagonia-ushuaia.jpg',
+      imageAlt: 'Mountains above a forested hillside in Ushuaia',
+    },
+    {
+      name: 'Hawaii',
+      image: '/media/hotel-programs/four-seasons/fs-hawaii-1500.jpg',
+      imageAlt: 'Palm-lined lagoon and beach in Hawaii',
+    },
+  ],
+
+  /**
+   * Programs on Josie's list that have a page in the shared `hotel_programs`
+   * catalogue, in the order the home page shows them.
+   */
+  homePrograms: [
+    'four-seasons-preferred-partner',
+    'rosewood-elite',
+    'belmond-bellini-club',
+    'mandarin-oriental-fan-club',
+    'peninsula-pen-club',
+    'dorchester-diamond-club',
+    'hyatt-prive',
+    'marriott-international-luminous',
+    'ritz-carlton-stars',
+    'shangri-la-hotels-the-luxury-circle',
+    'kempinski-club-1897',
+    'jumeirah-passport',
+    'oetker-hotel-collection-pearl-partner',
+    'couture',
+    'preferred-hotels-resorts',
+    'hera-accor-hotels',
+  ],
+
+  /**
+   * The rest of her list. These are names only: the catalogue is shared by
+   * every advisor and has no verified benefits for them.
+   */
+  otherPrograms: [
+    'Marriott Bonvoy',
+    'Hilton Impresario',
+    'IHG Luxury & Lifestyle',
+    'Relais & Châteaux Preferred Partner',
+    'Anantara Journeys',
+    'Loews Hotels',
+    'Baglioni Hotels & Resorts',
+    'Lefay',
+    '1 Hotels',
+    'The Guild by Viceroy',
+    'The Standard',
+    'Bunkhouse',
+    'The Circle',
+    'Abercrombie & Kent 100 Club',
+    'Authorized Disney Vacation Planner',
+  ],
 
   press: [
     {
@@ -276,14 +334,6 @@ export const RELAXURY = {
     '/projects-bedford': '/',
   } as Record<string, string>,
 } as const
-
-/** Drops placeholder items once the site is on its own domain. */
-export function visibleItems<T extends { placeholder: boolean }>(
-  items: readonly T[],
-  agent: { custom_domain?: string | null },
-): T[] {
-  return agent.custom_domain ? items.filter((i) => !i.placeholder) : [...items]
-}
 
 /** True when this agent's site is the Relaxury build. */
 export const isRelaxury = (agent: { bespoke_layout?: string | null } | null | undefined): boolean =>

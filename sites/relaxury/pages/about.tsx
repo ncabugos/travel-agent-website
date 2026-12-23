@@ -42,7 +42,7 @@ export default function RelaxuryAbout({ agent }: { agent: MockAgent }) {
         </div>
       </section>
 
-      <section className="rlx-section rlx-cream">
+      <section className="rlx-section rlx-pale">
         <div className="rlx-shell rlx-split rlx-split-narrow">
           <h2 className="rlx-h2">Ask Josie about</h2>
           <ul className="rlx-list">
@@ -93,7 +93,7 @@ export default function RelaxuryAbout({ agent }: { agent: MockAgent }) {
 
       <RelaxuryPress />
 
-      <section className="rlx-section rlx-cream rlx-cta">
+      <section className="rlx-section rlx-tide rlx-cta">
         <div className="rlx-shell">
           <h2 className="rlx-h2">Start planning your trip</h2>
           <p className="rlx-lead">{c.planningFee}</p>

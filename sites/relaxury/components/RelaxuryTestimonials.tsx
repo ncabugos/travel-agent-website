@@ -1,18 +1,16 @@
-import type { RelaxuryTestimonial } from '@/sites/relaxury/content'
+import { RELAXURY } from '@/sites/relaxury/content'
 
-/** Client quotes. Placeholder items carry a visible tag. */
-export function RelaxuryTestimonials({ items }: { items: RelaxuryTestimonial[] }) {
-  if (items.length === 0) return null
+/** Client quotes, word for word from Josie's client surveys. */
+export function RelaxuryTestimonials() {
   return (
     <section className="rlx-section">
       <div className="rlx-shell">
         <div className="rlx-head">
           <h2 className="rlx-h2">Testimonials</h2>
         </div>
-        <div className="rlx-grid rlx-grid-3">
-          {items.map((t, i) => (
-            <figure className="rlx-quote" key={i}>
-              {t.placeholder && <span className="rlx-placeholder-tag">Placeholder</span>}
+        <div className="rlx-quotes">
+          {RELAXURY.testimonials.map((t) => (
+            <figure className="rlx-quote" key={t.author}>
               <blockquote>{t.quote}</blockquote>
               <figcaption>
                 {t.author}

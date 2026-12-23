@@ -7,23 +7,21 @@
       journal, legal) to the same palette.
    2. `rlx-*` classes style her own nav, footer, home, about and contact.
 
-   Palette: white and warm cream grounds, a warm sand band, pale mist tint, one
-   deep ink for body text and buttons, a bronze accent for rules, step numbers,
-   link underlines and hover, soft clay for hairline details only (never text).
-   Contrast: ink 11.3:1 on white, 9.9 on cream, 9.2 on sand, 9.4 on mist.
-   Muted ink 6.2, 5.4, 5.0, 5.1. Bronze 5.8, 5.1, 4.7, 4.9, and white on
-   bronze 5.8. All pass WCAG AA.
+   Palette: white and soft blue-grey grounds in three steps (pale, mist, tide),
+   one deep ink for body text and buttons, a lighter teal accent for rules, step
+   numbers, link underlines and hover. No beige or brown (Josie, December 2026).
+   Contrast on white, pale, mist, tide: ink 11.2, 10.2, 9.4, 8.3. Muted ink 6.1,
+   5.6, 5.1, 4.5. Accent 7.5, 6.9, 6.3, 5.6. All pass WCAG AA.
    ============================================================================= */
 
 .rlx-page {
   --rlx-white:  #FFFFFF;
-  --rlx-cream:  #F7EFE6;
-  --rlx-sand:   #F1E6DA;
+  --rlx-pale:   #F1F5F6;
   --rlx-mist:   #E4ECEE;
+  --rlx-tide:   #D3E0E3;
   --rlx-ink:    #1F3F47;
   --rlx-muted:  #4F656C;
-  --rlx-clay:   #C8A68F;
-  --rlx-accent: #8A5A3B;
+  --rlx-accent: #2F5A64;
   --rlx-line:   #D9E2E4;
 
   --rlx-serif: var(--font-cormorant, 'Cormorant Garamond'), 'Cormorant Garamond', Georgia, serif;
@@ -32,11 +30,11 @@
   --rlx-max:     1200px;
   --rlx-gutter:  clamp(1.25rem, 5vw, 4rem);
   --rlx-section: clamp(4.5rem, 9vw, 8rem);
-  --rlx-nav-h:   76px;
+  --rlx-nav-h:   92px;
 
   /* Shared t2 pages pick these up. */
   --t2-bg:           var(--rlx-white);
-  --t2-bg-alt:       var(--rlx-cream);
+  --t2-bg-alt:       var(--rlx-pale);
   --t2-text:         var(--rlx-ink);
   --t2-text-muted:   var(--rlx-muted);
   --t2-accent:       var(--rlx-ink);
@@ -63,6 +61,10 @@
   color: rgba(255, 255, 255, 0.9) !important;
 }
 
+/* Shared hotel cards sit on a beige ground while a photo loads or is missing.
+   Matched as written by the server and as rewritten by the browser. */
+.rlx-page [style*="#EDE8E1"], .rlx-page [style*="rgb(237, 232, 225)"] { background: var(--rlx-mist) !important; }
+
 /* ── Primitives ─────────────────────────────────────────────────────────── */
 .rlx-shell {
   max-width: var(--rlx-max);
@@ -71,9 +73,9 @@
   padding-right: var(--rlx-gutter);
 }
 .rlx-section { padding-top: var(--rlx-section); padding-bottom: var(--rlx-section); }
-.rlx-cream { background: var(--rlx-cream); }
-.rlx-sand  { background: var(--rlx-sand); }
-.rlx-mist  { background: var(--rlx-mist); }
+.rlx-pale { background: var(--rlx-pale); }
+.rlx-mist { background: var(--rlx-mist); }
+.rlx-tide { background: var(--rlx-tide); }
 
 .rlx-h1, .rlx-h2, .rlx-h3 {
   font-family: var(--rlx-serif);
@@ -184,7 +186,7 @@
   text-transform: uppercase;
   color: var(--rlx-muted);
 }
-.rlx-brand img { height: 42px; width: auto; display: block; align-self: center; }
+.rlx-brand img { height: 68px; width: auto; display: block; align-self: center; }
 .rlx-nav-links { display: flex; align-items: center; gap: 2.2rem; }
 .rlx-nav-links a:not(.rlx-btn), .rlx-menu a:not(.rlx-btn) {
   font-size: 0.72rem;
@@ -235,14 +237,14 @@
   .rlx-nav-links { display: none; }
   .rlx-burger { display: inline-flex; }
   .rlx-menu.is-open { display: flex; }
-  .rlx-page { --rlx-nav-h: 64px; }
+  .rlx-page { --rlx-nav-h: 72px; }
   .rlx-brand { font-size: 1.25rem; }
   .rlx-brand small { display: none; }
-  .rlx-brand img { height: 34px; }
+  .rlx-brand img { height: 54px; }
 }
 
 /* ── Hero ───────────────────────────────────────────────────────────────── */
-.rlx-hero { background: var(--rlx-cream); }
+.rlx-hero { background: var(--rlx-pale); }
 .rlx-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
@@ -330,8 +332,14 @@
   font-family: var(--rlx-serif); font-size: 1.05rem; line-height: 1.25; color: var(--rlx-ink);
   transition: background 200ms ease;
 }
-.rlx-program:hover { background: var(--rlx-cream); }
+.rlx-program:hover { background: var(--rlx-pale); }
 .rlx-program img { max-height: 84px; max-width: 88%; width: auto; height: auto; object-fit: contain; }
+
+/* Programs without their own page. */
+.rlx-more-programs { margin-top: clamp(2.25rem, 4vw, 3rem); }
+.rlx-more-programs ul { list-style: none; margin: 1.25rem 0 0; padding: 0; columns: 3; column-gap: 2.5rem; }
+.rlx-more-programs-page { padding-bottom: var(--rlx-section); }
+.rlx-more-programs li { break-inside: avoid; padding: 0.45rem 0; font-size: 0.97rem; line-height: 1.5; color: var(--rlx-muted); }
 
 /* ── Traveler profile form ──────────────────────────────────────────────── */
 .rlx-form { max-width: 820px; margin: 0 auto; }
@@ -364,7 +372,7 @@
 .rlx-options-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .rlx-check { display: flex; align-items: flex-start; gap: 0.7rem; min-height: 44px; padding: 0.55rem 0; font-size: 0.97rem; line-height: 1.45; color: var(--rlx-ink); cursor: pointer; }
 .rlx-check input { flex: none; width: 18px; height: 18px; margin: 0.15rem 0 0; accent-color: var(--rlx-ink); }
-.rlx-agree { padding: 1.5rem; background: var(--rlx-cream); }
+.rlx-agree { padding: 1.5rem; background: var(--rlx-pale); }
 .rlx-agree .rlx-h3 { margin: 0 0 0.6rem; }
 .rlx-agree p { margin: 0 0 0.8rem; font-size: 0.95rem; line-height: 1.7; color: var(--rlx-muted); }
 .rlx-agree .rlx-check { font-weight: 500; }
@@ -376,6 +384,10 @@
 .rlx-form-done { max-width: 640px; margin: 0 auto; text-align: center; outline: none; }
 
 /* ── Testimonials ───────────────────────────────────────────────────────── */
+/* Five quotes: a row of three, then a row of two. */
+.rlx-quotes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); }
+.rlx-quotes .rlx-quote { grid-column: span 2; }
+.rlx-quotes .rlx-quote:nth-child(n + 4) { grid-column: span 3; }
 .rlx-quote { margin: 0; padding: 2rem 0 0; border-top: 2px solid var(--rlx-accent); }
 .rlx-quote blockquote {
   margin: 0;
@@ -391,27 +403,10 @@
 }
 .rlx-quote figcaption span { display: block; margin-top: 0.35rem; color: var(--rlx-muted); }
 
-/* Marks content that is waiting on the client. Never shown on the live domain. */
-.rlx-placeholder-tag {
-  display: inline-block;
-  margin-bottom: 1rem;
-  padding: 0.2rem 0.55rem;
-  border: 1px dashed var(--rlx-accent);
-  font-size: 0.66rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--rlx-accent);
-}
-
-/* ── Sample trips ───────────────────────────────────────────────────────── */
+/* ── Destinations ───────────────────────────────────────────────────────── */
 .rlx-trips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
 .rlx-trip { min-width: 0; }
 .rlx-trip-img { aspect-ratio: 4 / 5; margin-bottom: 1.4rem; }
-.rlx-trip .rlx-placeholder-tag { margin-bottom: 0.8rem; }
-.rlx-trip-dest {
-  margin: 0 0 0.5rem;
-  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--rlx-accent);
-}
-.rlx-trip-text { margin: 0.6rem 0 0; font-size: 0.94rem; line-height: 1.7; color: var(--rlx-muted); }
 
 /* ── Press ──────────────────────────────────────────────────────────────── */
 .rlx-press { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rlx-line); }
@@ -448,7 +443,7 @@
 .rlx-cta .rlx-actions { justify-content: center; }
 
 /* ── Page header (about, contact) ───────────────────────────────────────── */
-.rlx-pagehead { background: var(--rlx-cream); padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.rlx-pagehead { background: var(--rlx-pale); padding: clamp(3.5rem, 7vw, 6rem) 0; }
 .rlx-pagehead .rlx-lead { margin-top: 1.25rem; }
 
 /* ── Footer ─────────────────────────────────────────────────────────────── */
@@ -465,7 +460,7 @@
 .rlx-footer li a, .rlx-footer li span { display: inline-flex; align-items: center; min-height: 36px; font-size: 0.95rem; color: var(--rlx-ink); text-decoration: none; overflow-wrap: anywhere; }
 .rlx-footer li a:hover { color: var(--rlx-accent); text-decoration: underline; text-underline-offset: 4px; }
 .rlx-footer .rlx-brand { font-size: 1.6rem; }
-.rlx-footer .rlx-brand img { height: 48px; }
+.rlx-footer .rlx-brand img { height: 142px; }
 .rlx-footer-about p { margin: 1rem 0 0; font-size: 0.95rem; line-height: 1.7; color: var(--rlx-muted); max-width: 26em; }
 .rlx-footer-marks { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.5rem; }
 .rlx-footer-about img.virtuoso { height: 34px; width: auto; display: block; }
@@ -493,7 +488,9 @@
   .rlx-split .rlx-img { aspect-ratio: 4 / 3; }
   .rlx-split-media .rlx-img { aspect-ratio: 4 / 5; }
   .rlx-band { height: 56vw; min-height: 240px; }
-  .rlx-grid-5, .rlx-grid-3 { grid-template-columns: 1fr; }
+  .rlx-grid-5, .rlx-grid-3, .rlx-quotes { grid-template-columns: 1fr; }
+  .rlx-quotes .rlx-quote, .rlx-quotes .rlx-quote:nth-child(n + 4) { grid-column: auto; }
+  .rlx-more-programs ul { columns: 1; }
   .rlx-programs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rlx-press li { grid-template-columns: 1fr; gap: 0.3rem; }
   /* Swipe row: cards run to the screen edge so the next one peeks in. */

@@ -177,7 +177,7 @@ export default async function T2Layout({ children, params }: LayoutProps) {
         <RelaxuryFooter
           base={`/t2/${agentId}`}
           agencyName={agent?.agency_name ?? 'Relaxury Travel'}
-          logoUrl={RELAXURY.images.logo}
+          logoUrl={RELAXURY.images.logoFull}
           email={agent?.email}
           phone={agent?.phone}
           instagram={agent?.instagram_url}

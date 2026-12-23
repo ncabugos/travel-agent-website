@@ -2,16 +2,18 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { MockAgent } from '@/lib/mock-data'
 import { getAgentHotelPrograms } from '@/lib/hotel-programs'
-import { RELAXURY, visibleItems } from '@/sites/relaxury/content'
+import { RELAXURY } from '@/sites/relaxury/content'
 import { RelaxuryPress } from '@/sites/relaxury/components/RelaxuryPress'
 import { RelaxuryTestimonials } from '@/sites/relaxury/components/RelaxuryTestimonials'
-import { RelaxurySampleTrips } from '@/sites/relaxury/components/RelaxurySampleTrips'
+import { RelaxuryDestinations } from '@/sites/relaxury/components/RelaxuryDestinations'
+import { RelaxuryMorePrograms } from '@/sites/relaxury/components/RelaxuryMorePrograms'
 
 /** Relaxury Travel by Josie: home page. Selected by `bespoke_layout = 'relaxury'`. */
 export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgent; agentId: string }) {
   const base = `/t2/${agentId}`
   const c = RELAXURY
-  const programs = (await getAgentHotelPrograms(agentId)).slice(0, 12)
+  const catalogue = await getAgentHotelPrograms(agentId)
+  const programs = c.homePrograms.flatMap((slug) => catalogue.find((p) => p.slug === slug) ?? [])
   const headshot = c.images.headshot ?? agent.avatar_url ?? null
 
   return (
@@ -76,7 +78,7 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
       </section>
 
       {/* Travel styles */}
-      <section className="rlx-section rlx-cream">
+      <section className="rlx-section rlx-pale">
         <div className="rlx-shell rlx-split rlx-split-media">
           <div>
             <h2 className="rlx-h2">Travel styles</h2>
@@ -93,10 +95,10 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
         </div>
       </section>
 
-      <RelaxurySampleTrips items={visibleItems(c.sampleTrips, agent)} />
+      <RelaxuryDestinations />
 
       {/* What you get */}
-      <section className="rlx-section rlx-cream">
+      <section className="rlx-section rlx-pale">
         <div className="rlx-shell">
           <div className="rlx-head">
             <h2 className="rlx-h2">What you get</h2>
@@ -113,7 +115,7 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
         </div>
       </section>
 
-      <RelaxuryTestimonials items={visibleItems(c.testimonials, agent)} />
+      <RelaxuryTestimonials />
 
       {/* Photo band */}
       <div className="rlx-img rlx-band">
@@ -153,6 +155,7 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
                 )
               })}
             </div>
+            <RelaxuryMorePrograms />
             <div className="rlx-actions">
               <Link className="rlx-btn rlx-btn-outline" href={`${base}/book-hotel`}>
                 View all hotel programs
@@ -163,7 +166,7 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
       )}
 
       {/* How it works */}
-      <section className="rlx-section rlx-cream">
+      <section className="rlx-section rlx-pale">
         <div className="rlx-shell">
           <div className="rlx-head">
             <h2 className="rlx-h2">How it works</h2>
@@ -184,7 +187,7 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
       <RelaxuryPress />
 
       {/* Closing */}
-      <section className="rlx-section rlx-sand rlx-cta">
+      <section className="rlx-section rlx-tide rlx-cta">
         <div className="rlx-shell">
           <h2 className="rlx-h2">Start planning your trip</h2>
           <p className="rlx-lead">Share a few details and Josie will be in touch.</p>
