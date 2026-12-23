@@ -308,8 +308,10 @@
 .rlx-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .rlx-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .rlx-item { border-top: 2px solid var(--rlx-accent); padding-top: 1.25rem; }
+/* The benefit icons head their own columns, so no rule above them. */
+.rlx-grid-5 .rlx-item { border-top: 0; padding-top: 0; }
 .rlx-item p { margin: 0.6rem 0 0; font-size: 0.94rem; line-height: 1.7; color: var(--rlx-muted); }
-.rlx-benefit-icon { display: block; width: 72px; height: 72px; margin: 0.25rem 0 1.25rem; color: var(--rlx-accent); }
+.rlx-benefit-icon { display: block; width: 72px; height: 72px; margin: 0 0 1.25rem; color: var(--rlx-accent); }
 .rlx-step-num {
   font-family: var(--rlx-serif); font-size: 1.6rem; line-height: 1; color: var(--rlx-accent); display: block; margin-bottom: 0.6rem;
 }
