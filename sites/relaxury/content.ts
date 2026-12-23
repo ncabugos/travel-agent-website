@@ -112,11 +112,11 @@ export const RELAXURY = {
   ],
 
   benefits: [
-    { title: 'Preferred rates', text: 'Rates negotiated through SmartFlyer and Virtuoso.' },
-    { title: 'Room upgrades', text: 'Upgrades at top hotels and resorts, when available.' },
-    { title: 'Complimentary breakfast', text: 'Daily breakfast for two at partner properties.' },
-    { title: 'Resort credits', text: 'Credits for dining, spa, or activities during your stay.' },
-    { title: 'VIP recognition', text: 'The hotel knows you are coming and who sent you.' },
+    { icon: 'rates', title: 'Preferred rates', text: 'Rates negotiated through SmartFlyer and Virtuoso.' },
+    { icon: 'upgrades', title: 'Room upgrades', text: 'Upgrades at top hotels and resorts, when available.' },
+    { icon: 'breakfast', title: 'Complimentary breakfast', text: 'Daily breakfast for two at partner properties.' },
+    { icon: 'credits', title: 'Resort credits', text: 'Credits for dining, spa, or activities during your stay.' },
+    { icon: 'recognition', title: 'VIP recognition', text: 'The hotel knows you are coming and who sent you.' },
   ],
 
   services: [

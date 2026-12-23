@@ -5,6 +5,7 @@ import { getAgentHotelPrograms } from '@/lib/hotel-programs'
 import { RELAXURY } from '@/sites/relaxury/content'
 import { RelaxuryPress } from '@/sites/relaxury/components/RelaxuryPress'
 import { RelaxuryTestimonials } from '@/sites/relaxury/components/RelaxuryTestimonials'
+import { RelaxuryBenefitIcon } from '@/sites/relaxury/components/RelaxuryBenefitIcon'
 import { RelaxuryDestinations } from '@/sites/relaxury/components/RelaxuryDestinations'
 import { RelaxuryMorePrograms } from '@/sites/relaxury/components/RelaxuryMorePrograms'
 
@@ -107,6 +108,7 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
           <div className="rlx-grid rlx-grid-5">
             {c.benefits.map((b) => (
               <div className="rlx-item" key={b.title}>
+                <RelaxuryBenefitIcon name={b.icon} />
                 <h3 className="rlx-h3">{b.title}</h3>
                 <p>{b.text}</p>
               </div>
