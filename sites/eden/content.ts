@@ -145,7 +145,7 @@ export const EDEN_TEAM = [
     email: 'erin@edenforyourworld.com',
   },
   {
-    name: 'Morghen',
+    name: 'Morghen Martin',
     title: 'Travel Expert',
     bio: 'Morghen’s passion for travel began with summers in France and study-abroad experiences throughout Switzerland, Turkey, Greece, and Italy. These experiences sparked her love for exploring different cultures and destinations. She loves curating personalized travel experiences for her clients and continues to travel whenever possible, seeking new inspiration and discovering unique experiences to share. Her greatest joy is helping others create unforgettable journeys and memories that last a lifetime.',
     image: '/media/eden/team/morghen-m.jpg',
