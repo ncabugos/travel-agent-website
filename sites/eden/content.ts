@@ -145,6 +145,14 @@ export const EDEN_TEAM = [
     email: 'erin@edenforyourworld.com',
   },
   {
+    name: 'Morghen',
+    title: 'Travel Expert',
+    bio: 'Morghen’s passion for travel began with summers in France and study-abroad experiences throughout Switzerland, Turkey, Greece, and Italy. These experiences sparked her love for exploring different cultures and destinations. She loves curating personalized travel experiences for her clients and continues to travel whenever possible, seeking new inspiration and discovering unique experiences to share. Her greatest joy is helping others create unforgettable journeys and memories that last a lifetime.',
+    image: '/media/eden/team/morghen-m.jpg',
+    instagram: 'https://www.instagram.com/motravelco/',
+    email: 'morghen@edenforyourworld.com',
+  },
+  {
     name: 'Kelly Daoud',
     title: 'Air Expert',
     bio: 'Kelly\'s love of travel was ignited by his first trip overseas and has never stopped. He brings thoughtful, personalised service to every client engagement, ensuring seamless travel experiences from start to finish.',
