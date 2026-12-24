@@ -199,4 +199,17 @@ From Josie's Dec 2 feedback ("too light and airy = boring"). Brief: `handoff/HAN
 - [x] Larger hero and travel styles photos, full-width photo band (RX-02)
 - [x] Testimonials and Sample trips from `content.ts`; placeholders show only while `custom_domain` is null (RX-03, RX-04)
 - [x] All old Squarespace URLs redirected; launch checklist in `handoff/relaxury-launch-checklist.md` (RX-05)
-- [ ] Real quotes and trips from Josie replace the placeholders
+- [x] Real quotes and destinations from Josie replace the placeholders (2026-12-23)
+
+## Josie's December feedback (2026-12-23, branch relaxury-logo-and-content)
+
+- [x] Logo: her Claude artifact held real SVG and text, so it was rebuilt as outlined vectors in `public/sites/relaxury/logo/2026/` (SVG master and PNG of each). The Frame is in the nav (compact version) and footer (full version). The Seal is for Instagram and print: `relaxury-social-avatar.png` is ready to upload. Fonts: Cormorant Garamond italic, Cinzel, Inter.
+- [x] Browser tab icon: an italic R on deep teal. The full seal is unreadable at 16px. This one is ours, not in her mockup.
+- [x] "What you get" icons: five line icons in `components/RelaxuryBenefitIcon.tsx`, drawn from the logo's double ring, thin teal lines and four-point star.
+- [x] Beige and bronze removed. Grounds are white and three steps of blue-grey (`--rlx-pale`, `--rlx-mist`, `--rlx-tide`), accent is her lighter teal `#2F5A64`. Shared hotel cards' beige loading ground is overridden in `styles.css`.
+- [x] Hotel programs: 16 catalogue pages match her list and show as logos on home (`homePrograms`). The other 15 are names only (`otherPrograms`), on home and the hotels page. Not added to `hotel_programs`: every advisor shares that table, and new benefit copy needs verifying.
+- [x] Destinations: six photo cards replace Sample trips. Supplier photos.
+- [x] Testimonials: five real quotes, word for word. One at a time in the logo's double frame, picked by client name; a swipe row of framed cards on phones. Placeholder code removed.
+- [ ] The hotels page also lists eight catalogue programs she did not name: Aman, Six Senses, One&Only, Auberge, COMO, Montage, Rocco Forte, Leading Hotels. Keep or hide?
+- [ ] `agents.logo_url` still points at the old logo file (kept in `logo/`). Update after this is live.
+- [ ] Domain confirmed: relaxury.travel. Steps in `handoff/relaxury-launch-checklist.md`.

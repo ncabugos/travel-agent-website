@@ -6,6 +6,8 @@ import { getAgentHotelPrograms } from '@/lib/hotel-programs'
 import Image from 'next/image'
 import { getAgentProfile } from '@/lib/suppliers'
 import { buildMetadata } from '@/lib/seo'
+import { isRelaxury } from '@/sites/relaxury/content'
+import { RelaxuryMorePrograms } from '@/sites/relaxury/components/RelaxuryMorePrograms'
 import type { Metadata } from 'next'
 
 interface PageProps {
@@ -41,8 +43,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function BookHotelPage({ params }: PageProps) {
   const { agentId } = await params
 
-  // Both sources fetched in parallel.
-  const [programs, filterOpts] = await Promise.all([
+  // Sources fetched in parallel.
+  const [agent, programs, filterOpts] = await Promise.all([
+    getAgentProfile(agentId),
     getAgentHotelPrograms(agentId),
     getHotelFilterOptions(),
   ])
@@ -83,6 +86,12 @@ export default async function BookHotelPage({ params }: PageProps) {
         heading="Our preferred hotel programs."
         subheading="Every program below unlocks preferred benefits — room upgrades on arrival, daily breakfast, early check-in or late check-out, and a personalised welcome — bookable only through a Virtuoso-affiliated advisor."
       />
+
+      {isRelaxury(agent) && (
+        <div className="rlx-shell rlx-more-programs-page">
+          <RelaxuryMorePrograms />
+        </div>
+      )}
 
       {/* Searchable hotel directory — wrapper div carries full-viewport bg */}
       <div id="hotel-directory" style={{ background: 'var(--t2-bg-alt, #f8f5ef)' }}>

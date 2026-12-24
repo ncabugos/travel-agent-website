@@ -119,6 +119,7 @@ const RELAXURY_FACTS: AgentSeoFacts = {
   brandDescriptionLong:
     'Relaxury Travel by Josie plans luxury honeymoons, family trips, and group travel. A SmartFlyer affiliate and Virtuoso member in Washington, D.C., with VIP hotel perks.',
   awards: [],
+  favicon: RELAXURY.images.favicon,
   defaultOgImage: RELAXURY.images.og,
   defaultOgImageAlt: 'Relaxury Travel by Josie, luxury travel advisor in Washington, D.C.',
   sameAs: [
