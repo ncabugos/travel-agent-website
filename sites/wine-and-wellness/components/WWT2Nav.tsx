@@ -8,6 +8,11 @@ interface NavLink {
   href: string
 }
 
+interface NavGroup {
+  title: string
+  links: NavLink[]
+}
+
 interface WWT2NavProps {
   /** Base path for this tenant, e.g. /t2/<agentId> */
   base: string
@@ -17,7 +22,8 @@ interface WWT2NavProps {
 /**
  * Four Seasons-style minimal header: solid paper from load on every page — no
  * imagery ever sits behind the chrome. A single "Enquire" link sits opposite
- * the wordmark; everything else lives behind a full-screen overlay menu.
+ * the wordmark; everything else lives behind a full-screen menu, grouped into
+ * columns on desktop and a single scrolling list on small screens.
  */
 export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
   const [open, setOpen] = useState(false)
@@ -29,17 +35,47 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
     }
   }, [open])
 
-  const links: NavLink[] = [
-    { label: 'The Collection', href: `${base}/book-hotel` },
-    { label: 'Yachts', href: `${base}/yachts` },
-    { label: 'Wine River Cruises', href: `${base}/find-cruise` },
-    { label: 'Private Jets', href: `${base}/private-jets` },
-    { label: 'Safaris', href: `${base}/safaris` },
-    { label: 'Wellness', href: `${base}/experiences` },
-    { label: 'Villas', href: `${base}/book-villa` },
-    { label: 'Santa Barbara', href: `${base}/santa-barbara` },
-    { label: 'Journal', href: `${base}/journal` },
-    { label: 'Enquire', href: `${base}/contact` },
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  // Same groups and labels as WWT2Footer; keep the two in sync.
+  const groups: NavGroup[] = [
+    {
+      title: 'Stays',
+      links: [
+        { label: 'The Collection', href: `${base}/book-hotel` },
+        { label: 'Villas', href: `${base}/book-villa` },
+        { label: 'Santa Barbara', href: `${base}/santa-barbara` },
+      ],
+    },
+    {
+      title: 'Cruises',
+      links: [
+        { label: 'Yachts', href: `${base}/yachts` },
+        { label: 'Wine River Cruises', href: `${base}/find-cruise` },
+      ],
+    },
+    {
+      title: 'Journeys',
+      links: [
+        { label: 'Private Jets', href: `${base}/private-jets` },
+        { label: 'Safaris', href: `${base}/safaris` },
+        { label: 'Wellness', href: `${base}/experiences` },
+      ],
+    },
+    {
+      title: 'Connect',
+      links: [
+        { label: 'Journal', href: `${base}/journal` },
+        { label: 'Enquire', href: `${base}/contact` },
+      ],
+    },
   ]
 
   return (
@@ -73,18 +109,24 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
       </header>
 
       <div className={`wwt2-overlay ${open ? 'is-open' : ''}`} aria-hidden={!open}>
-        <nav className="wwt2-overlay-nav">
-          {links.map((l, i) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="wwt2-overlay-link"
-              onClick={() => setOpen(false)}
-              style={{ transitionDelay: open ? `${120 + i * 60}ms` : '0ms' }}
+        <nav className="wwt2-overlay-nav" aria-label="Main">
+          {groups.map((g, i) => (
+            <div
+              key={g.title}
+              className="wwt2-overlay-group"
+              style={{ transitionDelay: open ? `${100 + i * 70}ms` : '0ms' }}
             >
-              <span className="wwt2-overlay-index">{String(i + 1).padStart(2, '0')}</span>
-              {l.label}
-            </Link>
+              <h2 className="wwt2-overlay-title">{g.title}</h2>
+              <ul className="wwt2-overlay-list">
+                {g.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="wwt2-overlay-link" onClick={() => setOpen(false)}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </nav>
       </div>
@@ -165,33 +207,63 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
         .wwt2-nav[data-ondark='true'] .wwt2-nav-trigger-label,
         .wwt2-nav[data-ondark='true'] .wwt2-nav-enquire { color: var(--wwt-on-night); }
         .wwt2-nav[data-ondark='true'] .wwt2-nav-enquire { border-color: rgba(255,255,255,0.45); }
+        /* Menu open: solid dark bar so links scroll under it cleanly. */
+        .wwt2-nav[data-ondark='true'] { background: var(--wwt-night); }
 
-        /* Full-screen overlay menu */
+        /* Full-screen menu. Content starts below the bar and the overlay
+           scrolls, so no link can sit under the wordmark or fall off-screen. */
         .wwt2-overlay {
           position: fixed; inset: 0; z-index: 1550;
           background: var(--wwt-night);
-          display: flex; align-items: center; justify-content: center;
+          overflow-y: auto; overscroll-behavior: contain;
+          padding: calc(var(--eah-banner-h, 0px) + clamp(6.5rem, 16vh, 11rem)) var(--wwt-gutter) 4rem;
           opacity: 0; visibility: hidden;
-          transition: opacity 600ms var(--wwt-ease), visibility 600ms var(--wwt-ease);
+          transition: opacity 500ms var(--wwt-ease), visibility 500ms var(--wwt-ease);
         }
         .wwt2-overlay.is-open { opacity: 1; visibility: visible; }
-        .wwt2-overlay-nav { display: flex; flex-direction: column; gap: clamp(0.4rem, 1.5vw, 1rem); padding: 2rem; }
-        .wwt2-overlay-link {
-          font-family: var(--wwt-serif); font-weight: 300;
-          font-size: clamp(2rem, 6vw, 3.75rem); line-height: 1.12;
-          color: var(--wwt-on-night); text-decoration: none;
-          display: flex; align-items: baseline; gap: 1.1rem;
-          opacity: 0; transform: translateY(14px);
-          transition: opacity 600ms var(--wwt-ease), transform 600ms var(--wwt-ease), color 300ms var(--wwt-ease);
+        .wwt2-overlay-nav {
+          max-width: var(--wwt-max); margin: 0 auto;
+          display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 3rem clamp(1.5rem, 4vw, 4rem);
         }
-        .wwt2-overlay.is-open .wwt2-overlay-link { opacity: 1; transform: none; }
-        .wwt2-overlay-link:hover { color: var(--wwt-clay); }
-        .wwt2-overlay-index {
+        .wwt2-overlay-group {
+          border-top: 1px solid rgba(255,255,255,0.18);
+          padding-top: 1.4rem;
+          opacity: 0; transform: translateY(12px);
+          transition: opacity 500ms var(--wwt-ease), transform 500ms var(--wwt-ease);
+        }
+        .wwt2-overlay.is-open .wwt2-overlay-group { opacity: 1; transform: none; }
+        .wwt2-overlay-title {
+          margin: 0 0 1.4rem;
           font-family: var(--wwt-sans); font-size: 0.75rem; font-weight: 500;
-          letter-spacing: 0.2em; color: var(--wwt-stone);
+          text-transform: uppercase; letter-spacing: 0.22em;
+          color: rgba(255,255,255,0.6);
+        }
+        .wwt2-overlay-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+        .wwt2-overlay-link {
+          display: inline-block; padding: 0.3rem 0;
+          font-family: var(--wwt-serif); font-weight: 300;
+          font-size: clamp(1.6rem, 2.4vw, 2.25rem); line-height: 1.2;
+          color: var(--wwt-on-night); text-decoration: none;
+          background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+          transition: background-size 400ms var(--wwt-ease);
+        }
+        .wwt2-overlay-link:hover,
+        .wwt2-overlay-link:focus-visible { background-size: 100% 1px; }
+        .wwt2-overlay-link:focus-visible { outline: 1px solid var(--wwt-on-night); outline-offset: 6px; }
+        @media (max-width: 1000px) {
+          .wwt2-overlay-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 600px) {
+          .wwt2-overlay { padding-top: calc(var(--eah-banner-h, 0px) + 5rem); padding-bottom: 2rem; }
+          .wwt2-overlay-nav { grid-template-columns: 1fr; gap: 1.5rem; }
+          .wwt2-overlay-group { padding-top: 1.1rem; }
+          .wwt2-overlay-title { margin-bottom: 0.6rem; }
+          .wwt2-overlay-link { font-size: 1.5rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .wwt2-overlay-link { transition: none; opacity: 1; transform: none; }
+          .wwt2-overlay-group, .wwt2-overlay-link { transition: none; }
+          .wwt2-overlay-group { opacity: 1; transform: none; }
         }
 
         /* Mobile: hamburger only + smaller centered brand; Enquire lives in the
