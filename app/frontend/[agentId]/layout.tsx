@@ -10,7 +10,7 @@ import { DemoSignupBanner } from '@/components/ui/DemoSignupBanner'
 import { isDemoSlug, isIndexableTenantSlug } from '@/lib/demo-agents'
 import { tenantBase } from '@/lib/tenant-paths'
 import { encodeContact } from '@/lib/obfuscate'
-import { EDEN_ADDRESS, EDEN_AFFILIATION, EDEN_CST_NUMBER, EDEN_FALLBACK_EMAIL, EDEN_PHONE, showsEdenContent } from '@/sites/eden/content'
+import { EDEN_ADDRESS, EDEN_AFFILIATION, EDEN_CST_NUMBER, EDEN_FALLBACK_EMAIL, EDEN_PHONE, isEden, showsEdenContent } from '@/sites/eden/content'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -108,6 +108,7 @@ export default async function AgentFrontendLayout({ children, params }: LayoutPr
         instagram={social.instagram}
         facebook={social.facebook}
         youtube={social.youtube}
+        showSiteCredit={agent ? isEden(agent) : false}
       />
     </div>
   )

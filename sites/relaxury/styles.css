@@ -513,6 +513,9 @@
 .rlx-footer-base a { color: var(--rlx-muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
 .rlx-footer-base a:hover { color: var(--rlx-ink); }
 .rlx-footer-base nav { display: flex; gap: 1.5rem; }
+.rlx-footer-credit { margin: 0.75rem 0 0; font-size: 0.75rem; color: var(--rlx-muted); }
+.rlx-footer-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.rlx-footer-credit a:hover { color: var(--rlx-ink); }
 
 /* ── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 1024px) {

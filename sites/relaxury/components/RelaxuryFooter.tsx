@@ -88,6 +88,10 @@ export function RelaxuryFooter({ base, agencyName, logoUrl, email, phone, instag
             </nav>
           )}
         </div>
+        <p className="rlx-footer-credit">
+          Website designed and managed by{' '}
+          <a href="https://www.eliteadvisorhub.com" target="_blank" rel="noopener">Elite Advisor Hub</a>
+        </p>
       </div>
     </footer>
   )
