@@ -106,6 +106,12 @@ export default async function BookHotelPage({ params }: PageProps) {
           </p>
         </div>
 
+        {isRelaxury(agent) && (
+          <p className="rlx-hotel-note">
+            Don&rsquo;t see the hotel you want? We also book smaller boutique hotels that aren&rsquo;t listed here. Just ask.
+          </p>
+        )}
+
         <FindHotelClient
           agentId={agentId}
           countries={countries}

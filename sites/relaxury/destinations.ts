@@ -12,6 +12,14 @@ export interface RelaxuryFaq {
   a: string
 }
 
+/** One hotel Josie picked for a destination page. */
+export interface RelaxuryHotelPick {
+  name: string
+  place: string
+  /** Row in `luxury_hotels`: the card links to its page and uses its photo. */
+  slug: string
+}
+
 export interface RelaxuryDestination {
   slug: string
   name: string
@@ -26,6 +34,8 @@ export interface RelaxuryDestination {
   faqs: RelaxuryFaq[]
   /** Which rows of `luxury_hotels` belong to this destination. */
   hotels: { country?: string; regions?: string[] }
+  /** Josie's own six, in her order. When set, these are shown instead of the `hotels` filter. */
+  hotelPicks?: RelaxuryHotelPick[]
   image: string
   imageAlt: string
 }
@@ -53,6 +63,14 @@ export const RELAXURY_DESTINATIONS: RelaxuryDestination[] = [
       { q: 'Can you get us into the best restaurants and wineries?', a: 'Yes. Josie books tables, private tastings and cooking experiences ahead, so the moments that sell out are already in your plan.' },
     ],
     hotels: { country: 'Italy' },
+    hotelPicks: [
+      { name: 'Hotel de la Ville', place: 'Rome', slug: 'hotel-de-la-ville-a-rocco-forte-hotel-italy' },
+      { name: 'Hotel Savoy', place: 'Florence', slug: 'hotel-savoy-a-rocco-forte-hotel-italy' },
+      { name: 'Baglioni Hotel Luna', place: 'Venice', slug: 'baglioni-hotel-luna-italy' },
+      { name: 'Il San Pietro di Positano', place: 'Amalfi Coast', slug: 'il-san-pietro-di-positano-italy' },
+      { name: 'Caruso', place: 'Ravello, Amalfi Coast', slug: 'caruso-a-belmond-hotel-amalfi-coast-italy' },
+      { name: 'San Domenico Palace', place: 'Taormina, Sicily', slug: 'san-domenico-palace-taormina-a-four-seasons-hotel-italy' },
+    ],
     image: '/media/hotel-programs/como-hotels/Como-hero-tuscany-2200.jpg',
     imageAlt: 'Hilltop estate in the Tuscan countryside',
   },
@@ -104,6 +122,14 @@ export const RELAXURY_DESTINATIONS: RelaxuryDestination[] = [
       { q: 'When should we book?', a: 'For May to September, as early as you can. The best island hotels often fill nearly a year ahead.' },
     ],
     hotels: { country: 'Greece' },
+    hotelPicks: [
+      { name: 'Four Seasons Astir Palace', place: 'Athens', slug: 'four-seasons-astir-palace-hotel-athens-greece' },
+      { name: 'Canaves Epitome', place: 'Santorini', slug: 'canaves-epitome-greece' },
+      { name: 'Canaves Oia Suites', place: 'Santorini', slug: 'canaves-oia-suites-greece' },
+      { name: 'Kalesma', place: 'Mykonos', slug: 'kalesma-mykonos-greece' },
+      { name: 'Mykonos Grand', place: 'Mykonos', slug: 'mykonos-grand-hotel-resort-greece' },
+      { name: 'Parilio', place: 'Paros', slug: 'parilio-a-member-of-design-hotels-greece' },
+    ],
     image: '/media/hotel-programs/featured/marriott-international-luminous/05-mystique-a-luxury-collection-hotel-santorini.jpg',
     imageAlt: 'Clifftop pool above the caldera in Santorini',
   },
@@ -130,6 +156,14 @@ export const RELAXURY_DESTINATIONS: RelaxuryDestination[] = [
       { q: 'What do we do with our luggage on the train?', a: "Send it ahead. Japan's luggage forwarding is reliable, and Josie builds it into the plan." },
     ],
     hotels: { country: 'Japan' },
+    hotelPicks: [
+      { name: 'The Okura Tokyo', place: 'Tokyo', slug: 'the-okura-tokyo-japan' },
+      { name: 'Bvlgari Hotel Tokyo', place: 'Tokyo', slug: 'bvlgari-hotel-tokyo-japan' },
+      { name: 'Capella Kyoto', place: 'Kyoto', slug: 'capella-kyoto-japan' },
+      { name: 'Hakone Gora Karaku', place: 'Hakone', slug: 'hakone-gora-karaku-japan' },
+      { name: 'Gen Hakone Gora', place: 'Hakone', slug: 'gen-hakone-gora-japan' },
+      { name: 'Korinkyo', place: 'Kanazawa', slug: 'korinkyo-japan' },
+    ],
     image: '/sites/relaxury/destinations/japan-kyoto.jpg',
     imageAlt: 'Woman in a blue kimono beside a garden pond in Kyoto',
   },
@@ -165,6 +199,14 @@ export const RELAXURY_DESTINATIONS: RelaxuryDestination[] = [
         'Río Negro',
       ],
     },
+    hotelPicks: [
+      { name: 'Awasi Patagonia', place: 'Torres del Paine', slug: 'awasi-patagonia-relais-chateaux-chile' },
+      { name: 'EOLO', place: 'El Calafate', slug: 'eolo-argentina' },
+      { name: 'Pristine Camps', place: 'El Calafate', slug: 'pristine-el-calafate-luxury-camp-argentina' },
+      { name: 'Explora El Chaltén', place: 'El Chaltén', slug: 'explora-el-chaltn-argentina' },
+      { name: 'Four Seasons Buenos Aires', place: 'Buenos Aires', slug: 'four-seasons-hotel-buenos-aires-argentina' },
+      { name: 'The Singular Santiago', place: 'Santiago', slug: 'the-singular-santiago-chile' },
+    ],
     image: '/sites/relaxury/destinations/patagonia-ushuaia.jpg',
     imageAlt: 'Mountains above a forested hillside in Ushuaia',
   },

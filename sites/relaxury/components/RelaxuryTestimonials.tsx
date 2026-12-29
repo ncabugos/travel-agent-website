@@ -23,8 +23,7 @@ export function RelaxuryTestimonials() {
               <figure className="rlx-quote" key={t.author} data-active={i === active}>
                 <blockquote>{t.quote}</blockquote>
                 <figcaption>
-                  {t.author}
-                  <span>{t.trip}</span>
+                  {t.author}, <span>{t.trip}</span>
                 </figcaption>
               </figure>
             ))}
@@ -38,8 +37,7 @@ export function RelaxuryTestimonials() {
                 aria-controls="rlx-quotes"
                 onClick={() => setActive(i)}
               >
-                {t.author}
-                <span>{t.trip}</span>
+                {t.author}, <span>{t.trip}</span>
               </button>
             ))}
           </div>
