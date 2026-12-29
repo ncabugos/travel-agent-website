@@ -22,6 +22,8 @@ interface SiteFooterProps {
   instagram?: string
   facebook?: string
   youtube?: string
+  /** Show the "Website designed and managed by Elite Advisor Hub" line. */
+  showSiteCredit?: boolean
 }
 
 const NAV_LINKS = [
@@ -46,6 +48,7 @@ export function SiteFooter({
   instagram,
   facebook,
   youtube,
+  showSiteCredit = false,
 }: SiteFooterProps) {
   const base = baseProp ?? `/frontend/${agentId}`
 
@@ -224,6 +227,15 @@ export function SiteFooter({
         <span style={bottomMetaStyle}>A Virtuoso Member Agency</span>
       </div>
 
+      {showSiteCredit && (
+        <p className="footer-credit max-w-7xl mx-auto" style={{ ...bottomMetaStyle, margin: 0 }}>
+          Website designed and managed by{' '}
+          <a href="https://www.eliteadvisorhub.com" target="_blank" rel="noopener" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+            Elite Advisor Hub
+          </a>
+        </p>
+      )}
+
       {/* ── Scoped responsive styles ───────────────────────────────────── */}
       <style>{`
         /* Desktop: 4-col grid (Brand · Navigation · Legal · Contact) */
@@ -246,6 +258,7 @@ export function SiteFooter({
           gap: 16px;
           padding: 22px 32px;
         }
+        .footer-credit { padding: 0 32px 22px; }
 
         /* Tablet: tighter columns at narrow desktop */
         @media (max-width: 960px) {
@@ -341,6 +354,7 @@ export function SiteFooter({
             padding: 22px 24px !important;
           }
           .footer-copy { text-align: center; }
+          .footer-credit { text-align: center; padding: 0 24px 22px !important; }
         }
 
         /* Small phones: tighter horizontal padding (iPhones still get 2-col nav) */
