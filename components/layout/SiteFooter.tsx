@@ -83,7 +83,7 @@ export function SiteFooter({
     fontFamily: 'var(--font-sans)',
     fontSize: '10px',
     letterSpacing: '0.14em',
-    color: '#5A5550',
+    color: '#9A9590',
   }
 
   return (
@@ -228,7 +228,7 @@ export function SiteFooter({
       </div>
 
       {showSiteCredit && (
-        <p className="footer-credit max-w-7xl" style={{ ...bottomMetaStyle, color: '#9A9590', margin: '0 auto' }}>
+        <p className="footer-credit max-w-7xl" style={{ ...bottomMetaStyle, margin: '0 auto' }}>
           Website designed and managed by{' '}
           <a href="https://www.eliteadvisorhub.com" target="_blank" rel="noopener" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
             Elite Advisor Hub
