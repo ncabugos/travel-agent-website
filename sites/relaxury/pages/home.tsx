@@ -96,7 +96,7 @@ export default async function RelaxuryHome({ agent, agentId }: { agent: MockAgen
         </div>
       </section>
 
-      <RelaxuryDestinations />
+      <RelaxuryDestinations base={base} />
 
       {/* What you get */}
       <section className="rlx-section rlx-pale">

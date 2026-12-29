@@ -23,7 +23,6 @@ export const RELAXURY_BLOCKED_SECTIONS = [
   'private-jets',
   'yachts',
   'safaris',
-  'destinations',
   'advisors',
 ] as const
 
@@ -164,40 +163,6 @@ export const RELAXURY = {
         'She provided us great options within the parameters we set and went above and beyond to help get our family a vacation on track.',
       author: 'Dolores',
       trip: 'Canada',
-    },
-  ],
-
-  // Josie's list (2026-12). Photos are supplier photography.
-  destinations: [
-    {
-      name: 'Italy',
-      image: '/media/hotel-programs/como-hotels/Como-hero-tuscany-2200.jpg',
-      imageAlt: 'Hilltop estate in the Tuscan countryside',
-    },
-    {
-      name: 'Portugal',
-      image: '/sites/relaxury/destinations/portugal-lisbon.jpg',
-      imageAlt: 'Tiled square in the Chiado district of Lisbon',
-    },
-    {
-      name: 'Greece',
-      image: '/media/hotel-programs/featured/marriott-international-luminous/05-mystique-a-luxury-collection-hotel-santorini.jpg',
-      imageAlt: 'Clifftop pool above the caldera in Santorini',
-    },
-    {
-      name: 'Japan',
-      image: '/sites/relaxury/destinations/japan-kyoto.jpg',
-      imageAlt: 'Woman in a blue kimono beside a garden pond in Kyoto',
-    },
-    {
-      name: 'Patagonia',
-      image: '/sites/relaxury/destinations/patagonia-ushuaia.jpg',
-      imageAlt: 'Mountains above a forested hillside in Ushuaia',
-    },
-    {
-      name: 'Hawaii',
-      image: '/media/hotel-programs/four-seasons/fs-hawaii-1500.jpg',
-      imageAlt: 'Palm-lined lagoon and beach in Hawaii',
     },
   ],
 

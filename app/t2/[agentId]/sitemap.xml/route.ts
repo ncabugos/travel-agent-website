@@ -6,7 +6,8 @@ import { getCruiseCollections } from '@/lib/cruise-itineraries'
 import { getPrivateJourneys } from '@/lib/private-journeys'
 import { featureAllowed, tierAllows, type Tier } from '@/lib/tier-features'
 import { canonicalUrl } from '@/lib/seo'
-import { bespokeBlocksSection } from '@/sites/relaxury/content'
+import { bespokeBlocksSection, isRelaxury } from '@/sites/relaxury/content'
+import { RELAXURY_DESTINATIONS } from '@/sites/relaxury/destinations'
 import { SB_HOTELS, SB_PATH, SB_UPDATED } from '@/sites/wine-and-wellness/santa-barbara-content'
 
 export const dynamic = 'force-dynamic'
@@ -27,7 +28,8 @@ interface RouteContext {
  *   - /book-villa   → featureAllowed(tier, modules, 'villas')    (Custom+ or villas module)
  * Lido-only routes (/destinations, /advisors) and the shared /hotels/<slug>
  * catalog (cross-tenant duplicates) are deliberately left out, except the hotels
- * on Wine & Wellness Travel's Santa Barbara page.
+ * on Wine & Wellness Travel's Santa Barbara page and Relaxury's own destination
+ * and common questions pages.
  *
  * URLs are absolute and resolve via canonicalUrl() — vanity domain when set,
  * otherwise the platform host.
@@ -74,6 +76,13 @@ export async function GET(_req: Request, { params }: RouteContext) {
     for (const hotel of SB_HOTELS) {
       urls.push({ loc: canonicalUrl(agent, `hotels/${hotel.slug}`), changefreq: 'monthly', priority: 0.6 })
     }
+  }
+
+  if (isRelaxury(agent)) {
+    for (const d of RELAXURY_DESTINATIONS) {
+      urls.push({ loc: canonicalUrl(agent, `destinations/${d.slug}`), changefreq: 'monthly', priority: 0.8 })
+    }
+    urls.push({ loc: canonicalUrl(agent, 'faq'), changefreq: 'monthly', priority: 0.6 })
   }
 
   for (const p of posts) {
