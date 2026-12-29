@@ -127,7 +127,7 @@ export const PROFILE_SECTIONS: ProfileSection[] = [
       },
       {
         kind: 'agree', name: 'agree_fee', label: 'Planning fee',
-        text: 'There is a $300 planning fee associated with the creation of your personalized itinerary. During our complimentary intake call, we will discuss your travel goals and answer any questions about the fee.',
+        text: 'Planning fees start at $300 per trip for the creation of your personalized itinerary. During our complimentary intake call, we will discuss your travel goals and answer any questions about the fee.',
       },
     ],
   },

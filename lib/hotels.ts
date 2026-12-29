@@ -26,6 +26,8 @@ export interface LuxuryHotel {
 
 export interface HotelFilters {
   country?:  string
+  /** Match any of these `state_region` values, for places that are not a country. */
+  regions?:  string[]
   vibe?:     string
   brand?:    string
   search?:   string
@@ -53,6 +55,7 @@ export async function getHotels(filters: HotelFilters = {}): Promise<{
     .eq('is_active', true)
 
   if (filters.country) query = query.eq('country', filters.country)
+  if (filters.regions?.length) query = query.in('state_region', filters.regions)
   if (filters.vibe)    query = query.eq('vibe', filters.vibe)
   if (filters.brand)   query = query.eq('hotel_company', filters.brand)
   if (filters.search) {

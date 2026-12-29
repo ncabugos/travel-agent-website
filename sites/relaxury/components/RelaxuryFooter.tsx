@@ -47,6 +47,7 @@ export function RelaxuryFooter({ base, agencyName, logoUrl, email, phone, instag
               <li><Link href={`${base}/about`}>About</Link></li>
               <li><Link href={`${base}/book-hotel`}>Hotels</Link></li>
               {showJournal && <li><Link href={`${base}/journal`}>Journal</Link></li>}
+              <li><Link href={`${base}/faq`}>Common questions</Link></li>
               <li><Link href={`${base}/contact`}>Contact</Link></li>
               <li>
                 <Link href={`${base}/plan-a-trip`}>{profileCta}</Link>

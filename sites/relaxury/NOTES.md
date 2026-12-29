@@ -211,5 +211,19 @@ From Josie's Dec 2 feedback ("too light and airy = boring"). Brief: `handoff/HAN
 - [x] Destinations: six photo cards replace Sample trips. Supplier photos.
 - [x] Testimonials: five real quotes, word for word. One at a time in the logo's double frame, picked by client name; a swipe row of framed cards on phones. Placeholder code removed.
 - [ ] The hotels page also lists eight catalogue programs she did not name: Aman, Six Senses, One&Only, Auberge, COMO, Montage, Rocco Forte, Leading Hotels. Keep or hide?
-- [ ] `agents.logo_url` still points at the old logo file (kept in `logo/`). Update after this is live.
+- [x] `agents.logo_url` updated to `/sites/relaxury/logo/2026/relaxury-frame.png` (2026-12-27, direct SQL, one row).
 - [ ] Domain confirmed: relaxury.travel. Steps in `handoff/relaxury-launch-checklist.md`.
+
+## Destination pages and Q&As (2026-12-29, branch relaxury-destinations)
+
+From Josie's Dec 26 email and her Google Doc of page copy.
+
+- [x] Six destination pages at `/destinations/<slug>`: Italy, Portugal, Greece, Japan, Patagonia, Hawaii. Copy, search titles and Q&As are hers, in `destinations.ts`. Home cards link to them. There is no `/destinations` index (that route is Lido-only).
+- [x] Each page shows six hotels from `luxury_hotels`: hotels in her programs first, then catalogue order. Patagonia and Hawaii match on `state_region`. Hotels whose cover is a `media.virtuoso.com` link are skipped because those links are dead.
+- [x] Common questions page at `/faq` (13 Q&As), linked from the footer. Relaxury only.
+- [x] FAQ structured data on all seven pages; all seven are in her sitemap.
+- [x] Traveler profile agreement now says planning fees start at $300.
+- [x] Hotels page says "1,800+" (shared t2 page, so every t2 site). The directory's "Showing X of 1,821" is a live count and stays.
+- [ ] Photos are still supplier photography. Her doc lists photo ideas, not files. The Patagonia photo is Ushuaia.
+- [ ] She has not sent her one-line take per destination.
+- `/contact` on the old site is the same path here, so it needs no redirect.
