@@ -227,3 +227,19 @@ From Josie's Dec 26 email and her Google Doc of page copy.
 - [ ] Photos are still supplier photography. Her doc lists photo ideas, not files. The Patagonia photo is Ushuaia.
 - [ ] She has not sent her one-line take per destination.
 - `/contact` on the old site is the same path here, so it needs no redirect.
+
+## Hotel picks on destination pages (2026-12-29)
+
+Josie sent her own six hotels for Italy, Greece, Patagonia and Japan. They are in `hotelPicks` in
+`destinations.ts`, in her order and under her names. Portugal and Hawaii still use the directory filter.
+
+- Every pick has a `slug` in `luxury_hotels`; the card links to that hotel page and uses its photo.
+- Seven of her picks were not in the directory and were added on 2026-12-29 (migration
+  `20261229203305_advisor_requested_hotels_and_cover_fixes`): EOLO, Pristine El Calafate Luxury Camp, The Singular
+  Santiago, Capella Kyoto, Hakone Gora Karaku, Gen Hakone Gora, Korinkyo. Facts and photos are from each hotel's own
+  website. They are in the shared directory, so they show on every advisor's site.
+- The same migration replaced the cover photos for Baglioni Hotel Luna, Awasi Patagonia, Mykonos Grand and Il San
+  Pietro di Positano.
+- Room counts left blank: Pristine (its site says 6 in one place and 8 in another) and Korinkyo (not on its site).
+- Blog page: Josie wants one, after launch.
+- Launch day asked for: Tuesday, January 5, 2027.
