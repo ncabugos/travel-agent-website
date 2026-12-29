@@ -10,6 +10,8 @@ interface Props {
   eyebrow: string
   heading: string
   intro: string
+  /** Photo behind the hero. Omit for the typographic treatment. */
+  heroImage?: string
   /** Above-the-fold CTA. Omit to render the hero without one. */
   ctaHref?: string
   ctaLabel?: string
@@ -18,20 +20,26 @@ interface Props {
 }
 
 /**
- * Landing index for a private-journey type. Deliberately type-led rather than
- * image-led: the launch operators have no licensed photography in the repo yet,
- * so a card renders its image only when one exists and otherwise stands on the
- * name, the territory, and the price. When assets arrive the same markup picks
- * them up with no further change.
+ * Landing index for a private-journey type. Each operator is a two-column
+ * row, media on one side and copy on the other, alternating down the page.
+ * Operators with no licensed photography in the repo get a dark plate carrying
+ * the name, so every row keeps the same shape. When assets arrive the same
+ * markup picks them up with no further change.
  */
 export function T2JourneyIndex({
-  journeys, agentId, segment, eyebrow, heading, intro, ctaHref, ctaLabel, trustLine,
+  journeys, agentId, segment, eyebrow, heading, intro, heroImage, ctaHref, ctaLabel, trustLine,
 }: Props) {
   const base = `/t2/${agentId}`
 
   return (
     <>
       <section className="t2-jindex-hero">
+        {heroImage && (
+          <>
+            <Image src={heroImage} alt="" fill priority style={{ objectFit: 'cover' }} sizes="100vw" unoptimized />
+            <div className="t2-jindex-hero-scrim" />
+          </>
+        )}
         <div className="t2-jindex-hero-inner">
           <p className="t2-label" style={{ marginBottom: 18, color: 'rgba(255,255,255,0.78)' }}>
             {eyebrow}
@@ -61,8 +69,8 @@ export function T2JourneyIndex({
               const count = j.sample_journeys.length
               return (
                 <Link key={j.slug} href={`${base}/${segment}/${j.slug}`} className="t2-jindex-card">
-                  {j.hero_image_url && (
-                    <div className="t2-jindex-media">
+                  <div className="t2-jindex-media" data-photo={j.hero_image_url ? 'true' : 'false'}>
+                    {j.hero_image_url ? (
                       <Image
                         src={j.hero_image_url}
                         alt={j.name}
@@ -71,8 +79,10 @@ export function T2JourneyIndex({
                         sizes="(max-width: 860px) 100vw, 50vw"
                         unoptimized
                       />
-                    </div>
-                  )}
+                    ) : (
+                      <span className="t2-jindex-plate" aria-hidden="true">{j.name}</span>
+                    )}
+                  </div>
                   <div className="t2-jindex-body">
                     {j.tagline && <p className="t2-label" style={{ marginBottom: 14 }}>{j.tagline}</p>}
                     <h2 className="t2-jindex-name">{j.name}</h2>
@@ -108,8 +118,13 @@ export function T2JourneyIndex({
             radial-gradient(ellipse at 50% 0%, rgba(154,133,96,0.20) 0%, rgba(154,133,96,0) 62%),
             var(--t2-dark-bg, #0E0E0E);
           border-bottom: 1px solid rgba(255,255,255,0.10);
+          overflow: hidden;
         }
-        .t2-jindex-hero-inner { max-width: 860px; }
+        .t2-jindex-hero-scrim {
+          position: absolute; inset: 0;
+          background: linear-gradient(to bottom, rgba(0,0,0,0.42), rgba(0,0,0,0.70));
+        }
+        .t2-jindex-hero-inner { position: relative; z-index: 2; max-width: 860px; }
         .t2-jindex-hero-body {
           font-family: var(--t2-font-sans); font-size: 16px; font-weight: 300;
           line-height: 1.85; color: rgba(255,255,255,0.80);
@@ -122,22 +137,40 @@ export function T2JourneyIndex({
         }
         .t2-jindex-list {
           display: flex; flex-direction: column;
-          gap: clamp(48px, 6vw, 80px);
-          max-width: 1000px; margin: 0 auto;
+          gap: clamp(56px, 7vw, 104px);
+          max-width: 1200px; margin: 0 auto;
         }
         .t2-jindex-card {
-          display: block; text-decoration: none; color: inherit;
-          border-top: 1px solid var(--t2-divider); padding-top: clamp(28px, 3.5vw, 44px);
+          display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+          align-items: center; gap: clamp(32px, 5vw, 72px);
+          text-decoration: none; color: inherit;
         }
+        .t2-jindex-card:nth-child(even) .t2-jindex-media { order: 2; }
         .t2-jindex-media {
-          position: relative; aspect-ratio: 16 / 9; overflow: hidden;
-          margin-bottom: 28px; background: var(--t2-divider);
+          position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+          background: var(--t2-divider);
+        }
+        .t2-jindex-media[data-photo='false'] {
+          display: flex; align-items: center; justify-content: center; padding: 32px;
+          background:
+            radial-gradient(ellipse at 50% 0%, rgba(154,133,96,0.22) 0%, rgba(154,133,96,0) 65%),
+            var(--t2-dark-bg, #0E0E0E);
+        }
+        .t2-jindex-plate {
+          font-family: var(--t2-font-serif); font-weight: 400;
+          font-size: clamp(24px, 2.8vw, 36px); line-height: 1.2;
+          color: #FFFFFF; text-align: center; max-width: 14ch;
+        }
+        @media (max-width: 860px) {
+          .t2-jindex-card { grid-template-columns: 1fr; gap: 26px; }
+          .t2-jindex-card:nth-child(even) .t2-jindex-media { order: 0; }
+          .t2-jindex-media { aspect-ratio: 16 / 10; }
         }
         .t2-jindex-media img { transition: transform 1000ms var(--t2-ease, ease); }
         .t2-jindex-card:hover .t2-jindex-media img { transform: scale(1.035); }
         .t2-jindex-name {
           font-family: var(--t2-font-serif); font-weight: 400;
-          font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15;
+          font-size: clamp(28px, 3vw, 40px); line-height: 1.15;
           color: var(--t2-text); margin: 0 0 18px;
         }
         .t2-jindex-copy {

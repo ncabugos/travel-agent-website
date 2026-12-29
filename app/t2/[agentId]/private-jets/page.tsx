@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     agent,
     title: 'Private Jet Journeys Around the World',
     description:
-      'Book the Four Seasons Private Jet: nine itineraries on a customised Airbus A321, staying in Four Seasons hotels throughout, with a journey physician, executive chef and 24/7 concierge on board.',
+      'Private jet journeys from Four Seasons, Abercrombie & Kent and Aman, with published itineraries, dates and prices for 2027 and 2028, plus on-demand private jet charter.',
     path: 'private-jets',
   })
 }
@@ -32,14 +32,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const JET_FAQS: Faq[] = [
   {
     q: 'How much does a private jet journey cost?',
-    a: 'Four Seasons publishes its rates. The 2027 and 2028 departures run from USD 167,000 per person for the 16-day Asia Unveiled routing to USD 252,000 for the 23-day Grand Horizons circumnavigation, double occupancy, with a solo traveller supplement of roughly ten percent. That price is all-inclusive: flights on the private jet, hotels, meals, excursions, ground transport, luggage handling and gratuities.',
+    a: 'Four Seasons publishes its rates. The 2027 and 2028 departures run from USD 167,000 per person for the 16-day Asia Unveiled routing to USD 252,000 for the 23-day Grand Horizons circumnavigation, double occupancy, with a solo traveller supplement of roughly ten percent. That price is all-inclusive: flights on the private jet, hotels, meals, excursions, ground transport, luggage handling and gratuities. A&K Private Jet Journeys run from USD 169,500 to USD 225,000 per person. Aman quotes its Jet Expeditions on request.',
   },
   {
-    q: 'How many guests travel on the Four Seasons Private Jet?',
-    a: 'The aircraft is a customised Airbus A321 configured for a fraction of the passengers it would normally carry, so the group stays small enough to move through airports and hotels together. A dedicated journey team travels with the group throughout.',
+    q: 'How many guests travel on a private jet journey?',
+    a: 'The Four Seasons Private Jet is an Airbus A321neo-LR with 48 seats. A&K Private Jet Journeys carry up to 50 guests on a Boeing 757. Aman Jet Expeditions are limited to 18 guests. On each, a dedicated team travels with the group throughout.',
   },
   {
-    q: 'What is included in a private jet journey?',
+    q: 'What is included in a Four Seasons Private Jet journey?',
     a: 'Everything between the first and last day: all flights on the private aircraft, accommodation in Four Seasons hotels and resorts, meals, excursions, ground transfers, luggage handling, visas and gratuities. A 24/7 concierge, an on-board executive chef, and a journey physician travel with the group.',
   },
   {
@@ -50,12 +50,16 @@ const JET_FAQS: Faq[] = [
     q: 'How far ahead do private jet journeys sell out?',
     a: 'Departures routinely sell out within days of being announced, often twelve to eighteen months ahead. We register interest before the public on-sale date so you are contacted when a routing you want opens.',
   },
+  {
+    q: 'Can you arrange a private jet charter instead of a group journey?',
+    a: 'Yes. For a single flight or a private itinerary we arrange on-demand charter through Privé Jets, a Virtuoso preferred supplier, on aircraft from light jets to airliners. Tell us the route, the dates and the number of passengers and we will come back with aircraft options and a price.',
+  },
 ]
 
 const JET_STEPS = [
   {
     title: 'Tell us the year and the region',
-    body: 'Nothing more specific is needed. Nine itineraries run each year and they do not all repeat.',
+    body: 'Nothing more specific is needed. More than 20 itineraries run in 2027 and 2028 across Four Seasons, A&K and Aman.',
   },
   {
     title: 'We confirm what is still open',
@@ -83,7 +87,7 @@ export default async function PrivateJetsPage({ params }: PageProps) {
             categoryServiceSchema(agent, {
               name: `Private Jet Journey Booking — ${agent.agency_name}`,
               description:
-                'Booking for around-the-world private jet journeys including the Four Seasons Private Jet, operated on a customised Airbus A321 with Four Seasons hotels throughout.',
+                'Booking for private jet journeys with Four Seasons, Abercrombie & Kent and Aman, and on-demand private jet charter.',
               path: 'private-jets',
               serviceType: 'Private Jet Journey Booking',
             }),
@@ -111,7 +115,8 @@ export default async function PrivateJetsPage({ params }: PageProps) {
         segment="private-jets"
         eyebrow="Private Aviation"
         heading="Private jet journeys around the world."
-        intro="The Four Seasons Private Jet flies nine itineraries a year on a customised Airbus A321, staying in Four Seasons hotels throughout. All flights, hotels, meals, excursions and ground handling are included, and a concierge, executive chef and physician travel with the group."
+        intro="Group journeys on the Four Seasons Private Jet, the A&K Boeing 757 and Aman Jet Expeditions, with published itineraries for 2027 and 2028. For a flight on your own schedule, we arrange private charter."
+        heroImage={journeys.find((j) => j.hero_image_url)?.hero_image_url ?? undefined}
         ctaHref={`${base}/contact`}
         ctaLabel="Request current departures"
         trustLine="Virtuoso member · Departures sell out 12–18 months ahead · Reply within one business day"
