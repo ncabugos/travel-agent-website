@@ -194,3 +194,98 @@ The shared ship cards for these three showed a railway timetable, a museum repor
 | `scenic-eclipse-ii-sunset.jpg` | scenic.cruises, Scenic Eclipse II page, `scenic_eclipse_ii_sunset_australia_1400x700` |
 | `lindblad-national-geographic-explorer.jpg` | expeditions.com, National Geographic Explorer page, `Ship-NG-Explorer-Exterior-EXP122a` |
 | `holland-america-nieuw-statendam.jpg` | hollandamerica.com, Nieuw Statendam page, `c134-nieuw-statendam-ship-hero.jpg` |
+
+## River lines added from Virtuoso's list (Dec 2026)
+
+Nine river lines on Virtuoso's cruise page that were missing here: Tauck, Riverside, Belmond, French Country Waterways, Avalon, American Cruise Lines, Aqua Expeditions, Heritage Line, Abercrombie & Kent. Copy and photos are in `river-lines.ts`, on this site only, because `cruise_lines` is shared by every advisor. They show on `/find-cruise`, their own `/find-cruise/<slug>` page and the sitemap. If a line is added to `cruise_lines` later with the same slug, the database row wins.
+
+- Their pages show "What sets it apart" instead of the Virtuoso Voyages cards, because perks for these lines are not confirmed.
+- Ship counts, guest numbers and 2026 to 2028 arrivals came from each line's own site, Cruisemapper and trade news on Dec 30, 2026. Recheck the "new in 2026" and "due in 2027" ship copy each year.
+- French Country Waterways and American Cruise Lines publish small photos only. Replace them if a press kit arrives.
+- Still missing compared with Virtuoso: SeaDream, Sea Cloud, The Moorings, Atlas, Swan Hellenic, Quark, Aurora, HX, Hurtigruten, Australis, Coral, Intrepid. Migration 034 removed Sea Cloud as no longer a partner.
+
+| File in `public/sites/wine-and-wellness/cruises/river/` | Source |
+| --- | --- |
+| `tauck-hero.jpg` | https://www.tauck.com/-/media/Tauck/Collection/Hero-Images/Collection_RiverFleet_banner.jpg |
+| `tauck-suite.jpg` | https://www.tauck.com/-/media/Tauck/Collection/Highlights/Collections_RiverFleet_Cat7.jpg |
+| `tauck-compass-rose.jpg` | https://www.tauck.com/-/media/Tauck/Collection/Highlights/Collections_RiverFleet_CompassRose.jpg |
+| `tauck-sun-deck.jpg` | https://www.tauck.com/-/media/Tauck/Collection/Highlights/Collections_RiverFleet_SunDeck.jpg |
+| `tauck-dining.jpg` | https://www.tauck.com/-/media/Tauck/Collection/Highlights/Collections_RiverFleet_Dining.jpg |
+| `tauck-wachau.jpg` | https://www.tauck.com/-/media/Tauck/Editorial/Images/SEO-Pages/River-Cruise-Guides/River-Cruises-Parent-Page/BestOf.jpg |
+| `tauck-seine.jpg` | https://www.tauck.com/-/media/Tauck/Editorial/Images/SEO-Pages/River-Cruise-Guides/River-Cruises-Parent-Page/RiverFacts.jpg |
+| `tauck-budapest.jpg` | https://www.tauck.com/-/media/Tauck/Editorial/Images/SEO-Pages/River-Cruise-Guides/River-Cruises-Parent-Page/River_Image_HERO.jpg |
+| `tauck-durnstein.jpg` | https://www.tauck.com/-/media/Tauck/Products/Hero-Images/RD_22_banner.jpg |
+| `riverside-hero.jpg` | https://riverside-cruises.com/assets/local/Ravel-Debussy-Co/SCH4549_RHI.webp |
+| `riverside-suite.jpg` | https://riverside-cruises.com/assets/local/Ravel-Debussy-Co/RIVERSIDE6646_V2_LowRes.jpg |
+| `riverside-vintage-room.jpg` | https://riverside-cruises.com/assets/local/Mozart/ADCrystalMozartOct2016-114.webp |
+| `riverside-pool.jpg` | https://riverside-cruises.com/assets/local/Mozart/ADCrystalMozartOct2016-029.webp |
+| `riverside-danube.jpg` | https://riverside-cruises.com/assets/local/Destinations/_1536xAUTO_crop_center-center_none/Passau_2022-12-12-112119_ayrq.webp |
+| `riverside-arles.jpg` | https://riverside-cruises.com/assets/local/Destinations/_1536xAUTO_crop_center-center_none/arles.webp |
+| `riverside-mozart.jpg` | https://riverside-cruises.com/assets/local/Mozart/_1536xAUTO_crop_center-center_none/ADCrystalMozartOct2016-027.webp |
+| `riverside-ravel.jpg` | https://riverside-cruises.com/assets/local/Ravel-Debussy-Co/CrystalBachAug2017023.webp |
+| `riverside-debussy.jpg` | https://riverside-cruises.com/assets/local/Ravel-Debussy-Co/PalmCourt089.webp |
+| `riverside-drachenburg.jpg` | https://riverside-cruises.com/assets/local/Destinations/bonn.jpg |
+| `riverside-dinner.jpg` | https://riverside-cruises.com/assets/local/Ravel-Debussy-Co/RIVERSIDE7887_V2_LowRes.jpg |
+| `belmond-hero.jpg` | https://img.belmond.com/f_auto/t_2580x1299/photos/lbb/lbb-les-bateaux-belmond-belmond-boat-hero01.jpg |
+| `belmond-deck.jpg` | https://img.belmond.com/f_auto/t_2580x1299/photos/lbb/lbb-cql-gst-deck04.jpg |
+| `belmond-lounge.jpg` | https://img.belmond.com/f_auto/t_2580x1299/photos/lbb/lbb-mgr-gst-lounge01.jpg |
+| `belmond-dining.jpg` | https://img.belmond.com/f_auto/t_2580x1299/photos/lbb/lbb-fle-din-dining-room05.jpg |
+| `belmond-pool.jpg` | https://img.belmond.com/f_auto/t_2580x1299/photos/lbb/lbb-lil-gst-deck03.jpg |
+| `belmond-burgundy.jpg` | https://img.belmond.com/f_auto/t_2580x1299/photos/lbb/lbb-fle-lei-activity-burgundy05.jpg |
+| `belmond-vineyard.jpg` | https://img.belmond.com/f_auto/t_2580x1299/photos/lbb/lbb-alo-lei-activity-chateaux-yquem02.jpg |
+| `belmond-coquelicot.jpg` | https://img.belmond.com/f_auto/t_2580x1299/photos/lbb/lbb-cql-ext03.jpg |
+| `belmond-marguerite.jpg` | https://img.belmond.com/f_auto/t_2580x1299/photos/lbb/lbb-mgr-ext02.jpg |
+| `belmond-lilas.jpg` | https://img.belmond.com/f_auto/t_2580x1299/photos/lbb/lbb-lil-ext04.jpg |
+| `belmond-pivoine.jpg` | https://img.belmond.com/f_auto/t_2580x1299/photos/lbb/lbb-piv-ext01.jpg |
+| `belmond-fleur-de-lys.jpg` | https://img.belmond.com/f_auto/t_2580x1299/photos/lbb/lbb-fle-ext04.jpg |
+| `belmond-napoleon.jpg` | https://img.belmond.com/f_auto/t_2580x1299/photos/lbb/lbb-nap-ext01.jpg |
+| `aqua-hero.jpg` | https://d20knvk822eu5a.cloudfront.net/s3fs-public-optimized/2024-03/Aqua%20Nera_Top%20banner_Desktop.jpg.webp |
+| `aqua-amazon-forest.jpg` | https://d20knvk822eu5a.cloudfront.net/s3fs-public-optimized/2024-01/Amazon%20-%20Mirrored%20Forest%20-%2002.jpg.webp |
+| `aqua-skiff.jpg` | https://d20knvk822eu5a.cloudfront.net/s3fs-public-optimized/2024-01/Amazon%20-%20Skiff%20Tour%20-%2026.jpg.webp |
+| `aqua-naturalist.jpg` | https://d20knvk822eu5a.cloudfront.net/s3fs-public-optimized/2024-01/Amazon%20-%20Skiff%20Tour%20-%2028.jpg.webp |
+| `aqua-aria-amazon.jpg` | https://d20knvk822eu5a.cloudfront.net/s3fs-public-optimized/2024-01/Aria%20Amazon%20-%20Vessel%20-%2011.jpg.webp |
+| `aqua-mekong.jpg` | https://d20knvk822eu5a.cloudfront.net/s3fs-public-optimized/2024-02/Aqua%20Mekong_Exterior_Frontview.jpg.webp |
+| `aqua-suite.jpg` | https://d20knvk822eu5a.cloudfront.net/s3fs-public-optimized/static-assets/ships/aqua-nera/suites/suite-with-daybed.webp.webp |
+| `aqua-lounge.jpg` | https://d20knvk822eu5a.cloudfront.net/s3fs-public-optimized/2024-03/Aqua%20Nera%20-%20Saloon_header%20banner.jpg.webp |
+| `aqua-nera.jpg` | https://d20knvk822eu5a.cloudfront.net/s3fs-public-optimized/2024-03/Aqua%20Nera_09_0.jpg.webp |
+| `aqua-kayak.jpg` | https://d20knvk822eu5a.cloudfront.net/booking-optimized/sites/default/files/2024-03/Mekong_Kayaking%20Excursion_08.jpg.webp |
+| `aqua-pagoda.jpg` | https://d20knvk822eu5a.cloudfront.net/booking-optimized/sites/default/files/2024-03/Mekong_Scenary_08.JPG.webp |
+| `aqua-tender.jpg` | https://d20knvk822eu5a.cloudfront.net/booking-optimized/sites/default/files/2024-03/Mekong_Tender%20Tour_21.jpg.webp |
+| `avalon-hero.jpg` | https://delivery.gfobcontent.com/api/public/content/8fe477f3bbd641d6828475ff987838b4?v=ddf3e592 |
+| `avalon-suite.jpg` | https://delivery.gfobcontent.com/api/public/content/747ed74511c24e5189a64548de84b775?v=d2d4b121 |
+| `avalon-lounge.jpg` | https://delivery.gfobcontent.com/api/public/content/fa91cc3d0bcc4cc88e086700bfe51348?v=b82e7260 |
+| `avalon-sky-deck.jpg` | https://delivery.gfobcontent.com/api/public/content/8746e51e893741c89dcc0a2df886c4af?v=8dc3d1e2 |
+| `american-hero.jpg` | https://www.americancruiselines.com/getContentAsset/142d74c5-438b-429e-a7d8-db045d0d34bc/bd9e9f4d-9bd3-4fd9-b768-227495ff59c1/MSR-Gradient-Promo.jpg |
+| `american-columbia-ship.jpg` | https://www.americancruiselines.com/getContentAsset/7cc89f3f-31c4-4ae9-b99f-c2c328e8bbfb/bd9e9f4d-9bd3-4fd9-b768-227495ff59c1/ACL_880x440_CSR-SHIPS1.jpg |
+| `american-riverboat.jpg` | https://www.americancruiselines.com/getContentAsset/67f6b1c2-d1bd-4b9a-bef4-7b9b1b4ae085/bd9e9f4d-9bd3-4fd9-b768-227495ff59c1/acl_700x500_historic_mississippi-240415.jpg |
+| `american-columbia-gorge.jpg` | https://www.americancruiselines.com/getContentAsset/05d7bfb3-d67b-4212-9fe5-a7c2af55e931/bd9e9f4d-9bd3-4fd9-b768-227495ff59c1/featured-content-columbia-snake-rivers.jpg |
+| `american-multnomah.jpg` | https://www.americancruiselines.com/getContentAsset/2520f692-ff9e-46d3-96f0-6babc334101a/bd9e9f4d-9bd3-4fd9-b768-227495ff59c1/ACL_Website_Overview_700x500_CSR1.jpg |
+| `american-deck.jpg` | https://www.americancruiselines.com/getContentAsset/588602d2-5f9b-49f4-8670-9adef93f5a05/bd9e9f4d-9bd3-4fd9-b768-227495ff59c1/ACL_Website_Overview_700x500_CSR_GORGE1.jpg |
+| `american-mississippi.jpg` | https://www.americancruiselines.com/getContentAsset/542dbcf4-296c-4588-af28-bde3fd58f468/bd9e9f4d-9bd3-4fd9-b768-227495ff59c1/ACL_880x440_MSR-SHIPS1.jpg |
+| `fcwl-hero.jpg` | https://www.fcwl.com/wp-content/uploads/routes-bg.jpg |
+| `fcwl-horizon.jpg` | https://www.fcwl.com/wp-content/uploads/fleet-jumbo.jpg |
+| `fcwl-dinner.jpg` | https://www.fcwl.com/wp-content/uploads/fine-dinining-2024.jpg |
+| `fcwl-crayeres.jpg` | https://www.fcwl.com/wp-content/uploads/les-crayeres-food-and-wine.jpg |
+| `fcwl-adrienne.jpg` | https://www.fcwl.com/wp-content/uploads/2015/11/adrienne-photo.jpg |
+| `fcwl-nenuphar.jpg` | https://www.fcwl.com/wp-content/uploads/nenuphar-img.jpg |
+| `fcwl-princess.jpg` | https://www.fcwl.com/wp-content/uploads/princess-photo.jpg |
+| `fcwl-lock.jpg` | https://www.fcwl.com/wp-content/uploads/horizon-photo.jpg |
+| `heritage-hero.jpg` | https://heritage-line.com/wp-content/uploads/2026/06/20260908-i-homepage-i-anouvong-2.jpg |
+| `heritage-jayavarman.jpg` | https://heritage-line.com/wp-content/uploads/2024/02/Heritage-Line-vietnam-and-cambodia-lower-mekong-ship-jayavarman-banner2.jpg |
+| `heritage-jahan.jpg` | https://heritage-line.com/wp-content/uploads/2021/03/heritage-line-vietnam-and-cambodia-lower-mekong-ship-the-jahan-banner.jpg |
+| `heritage-suite.jpg` | https://heritage-line.com/wp-content/uploads/2024/02/Heritage-Line-I-Lower-Mekong-I-Ship-I-Jayavarman-I-Signature-Suite-05.jpg |
+| `heritage-lounge.jpg` | https://heritage-line.com/wp-content/uploads/2023/09/Heritage-Line-Laos-Upper-Mekong-Ship-Anouvong-Facility-Bar-Lounge-01.jpg |
+| `heritage-ox-cart.jpg` | https://heritage-line.com/wp-content/uploads/2020/08/Heritage-Line-Vietnam-and-Cambodia-Lower-Mekong-experiences-guests-enjoying-a-oxcart-ride-in-the-Tonle-river-country-side.jpg |
+| `heritage-laos.jpg` | https://heritage-line.com/wp-content/uploads/2023/09/Heritage-Line-I-Laos-Upper-Mekong-I-Experiences-I-Scenery-13-scaled.jpg |
+| `heritage-pool.jpg` | https://heritage-line.com/wp-content/uploads/2024/02/heritage-line-vietnam-and-cambodia-lower-mekong-ship-jayavarman-facility-pool2.jpg |
+| `heritage-dining.jpg` | https://heritage-line.com/wp-content/uploads/2024/02/Heritage-Line-vietnam-and-cambodia-lower-mekong-highlights-ship-jayavarman7.jpg |
+| `ak-hero.jpg` | https://cdn.sanity.io/images/bsiop5ln/production/`…`, hash starts `5ef76247` |
+| `ak-sunset-deck.jpg` | https://cdn.sanity.io/images/bsiop5ln/production/`…`, hash starts `51b82ab9` |
+| `ak-dining.jpg` | https://cdn.sanity.io/images/bsiop5ln/production/`…`, hash starts `40d4287d` |
+| `ak-lounge.jpg` | https://cdn.sanity.io/images/bsiop5ln/production/`…`, hash starts `655e901a` |
+| `ak-ship.jpg` | https://cdn.sanity.io/images/bsiop5ln/production/`…`, hash starts `160db354` |
+| `ak-karnak.jpg` | https://cdn.sanity.io/images/bsiop5ln/production/`…`, hash starts `07dfbaab` |
+| `ak-valley-of-the-kings.jpg` | https://cdn.sanity.io/images/bsiop5ln/production/`…`, hash starts `22556022` |
+| `ak-aswan.jpg` | https://cdn.sanity.io/images/bsiop5ln/production/`…`, hash starts `6e668cad` |
+| `ak-luxor.jpg` | https://cdn.sanity.io/images/bsiop5ln/production/`…`, hash starts `bb95b3bf` |
+| `ak-philae.jpg` | https://cdn.sanity.io/images/bsiop5ln/production/`…`, hash starts `91d69509` |
