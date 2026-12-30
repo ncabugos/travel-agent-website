@@ -2,7 +2,7 @@
 
 - Account: `14385e4b-7dbe-4642-88b8-1a1a0279f5d2`, t2, `bespoke_layout = wwt`
 - Domain: wineandwellnesstravel.com (live)
-- Custom: home page, nav, footer and `/santa-barbara`. Every other page is the standard t2 page.
+- Custom: home page, nav, footer, `/find-cruise` and `/santa-barbara`. Every other page is the standard t2 page.
 - Images are shared supplier photos in `public/media/`, except the Santa Barbara page (`public/sites/wine-and-wellness/santa-barbara/`).
 - Legal pages: `public/legal/tenants/14385e4b-7dbe-4642-88b8-1a1a0279f5d2/`
 - Longer notes: `notes/flagship-redesign.md`, `notes/seo.md`
@@ -50,6 +50,14 @@ the partner portals when available.
 The menu and footer have the same four groups. Cruises lists Yachts, then River, Ocean and Expedition Cruises from `cruise-types.ts`. Each has a page at
 `/find-cruise/types/<slug>` showing the active `cruise_lines` with that value in `cruise_types`. Yachts
 keep their own page. `/find-cruise` is "All Cruise Lines". The type pages return 404 on other advisors' sites.
+
+## Cruise partners page (Dec 2026)
+
+`/find-cruise` groups every cruise line into four chapters: Yacht, Expedition, River and Ocean. Layout: `pages/find-cruise.tsx` and `.wwt-cp-*` in `styles.css`. Copy, box order, box shapes and photo choices: `cruise-chapters.ts`.
+
+- Nick's rules: every box lines up, the stories stay on the four cruise types, and cruise lines carry no description. Only the four big boxes have one line. Big boxes may be sold as sponsored spots later.
+- A line that is inactive in `cruise_lines` drops off the page. A new one joins the first chapter that matches its `cruise_types`.
+- `ritz-carlton-yacht-exterior.jpg` is a 2400px copy of `public/media/cruises/ritz-carlton-yacht/EV_2023_Exterior_010.jpg`.
 
 ## Santa Barbara page (Dec 2026)
 
