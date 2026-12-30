@@ -16,8 +16,8 @@ Moved here 2026-12-07 from `components/t2/wwt2/`, `components/t2/wwt/`, `app/t2/
 
 1. Hero: full-screen photos, two-line headline low in the frame, scroll cue.
 2. Introduction: one sentence, one line, Start Planning button.
-3. Ways to travel: heading and link on the left, eight portrait cards that scroll sideways (The
-   Collection, Villas, Wellness, River Cruises, Yachts, Private Jets, Safaris, Santa Barbara).
+3. Ways to travel: heading and link on the left, eight portrait cards that scroll sideways
+   (Hotels, Villas, Wellness, River Cruises, Yachts, Private Jets, Safaris, Santa Barbara).
    Labels match the nav.
 4. Safaris: same layout with Micato Safaris, Abercrombie & Kent and African Travel. This block is
    static (names, lines and image paths are in the file). The safari pages read `private_journeys`.
@@ -47,7 +47,7 @@ the partner portals when available.
 
 ## Cruise types (Dec 2026)
 
-The menu and footer list River, Ocean and Expedition Cruises from `cruise-types.ts`. Each has a page at
+The menu and footer have the same four groups. Cruises lists Yachts, then River, Ocean and Expedition Cruises from `cruise-types.ts`. Each has a page at
 `/find-cruise/types/<slug>` showing the active `cruise_lines` with that value in `cruise_types`. Yachts
 keep their own page. `/find-cruise` is "All Cruise Lines". The type pages return 404 on other advisors' sites.
 

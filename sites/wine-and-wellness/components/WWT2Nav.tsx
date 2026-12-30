@@ -62,7 +62,7 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
     {
       title: 'Stays',
       links: [
-        { label: 'The Collection', href: `${base}/book-hotel` },
+        { label: 'Hotels', href: `${base}/book-hotel` },
         { label: 'Villas', href: `${base}/book-villa` },
         { label: 'Santa Barbara', href: `${base}/santa-barbara` },
       ],

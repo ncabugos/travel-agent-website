@@ -33,16 +33,22 @@ export function WWT2Footer({
     {
       title: 'Stays',
       links: [
-        { label: 'The Collection', href: `${base}/book-hotel` },
+        { label: 'Hotels', href: `${base}/book-hotel` },
         { label: 'Villas', href: `${base}/book-villa` },
         { label: 'Santa Barbara', href: `${base}/santa-barbara` },
       ],
     },
     {
-      title: 'Journeys',
+      title: 'Cruises',
       links: [
         { label: 'Yachts', href: `${base}/yachts` },
         ...CRUISE_TYPES.map((t) => ({ label: t.label, href: `${base}/${cruiseTypePath(t.slug)}` })),
+        { label: 'All Cruise Lines', href: `${base}/find-cruise` },
+      ],
+    },
+    {
+      title: 'Journeys',
+      links: [
         { label: 'Private Jets', href: `${base}/private-jets` },
         { label: 'Safaris', href: `${base}/safaris` },
         { label: 'Wellness', href: `${base}/experiences` },
@@ -189,7 +195,7 @@ export function WWT2Footer({
         /* Source PNG is grey for light grounds — knock it to white on the night band. */
         .wwt2-foot-virtuoso { display: block; width: 112px; height: auto; filter: brightness(0) invert(1); opacity: 0.85; }
         .wwt2-foot-aff { font-family: var(--wwt-sans); font-weight: 300; font-size: 0.85rem; color: rgba(255,255,255,0.6); margin: 0.9rem 0 0; }
-        .wwt2-foot-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+        .wwt2-foot-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
         .wwt2-foot-col { display: flex; flex-direction: column; gap: 0.85rem; }
         .wwt2-foot-col-title {
           font-family: var(--wwt-sans); font-size: 0.8rem; font-weight: 500;
@@ -212,10 +218,15 @@ export function WWT2Footer({
         .wwt2-foot-base-link { color: inherit; text-decoration: none; transition: color 300ms var(--wwt-ease); }
         .wwt2-foot-base-link:hover { color: var(--wwt-on-night); }
 
+        /* Four columns still fit beside the brand here; stacking would clip the CTA above. */
+        @media (max-width: 1099px) {
+          .wwt2-foot-nav { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+        }
         @media (max-width: 899px) {
           .wwt2-foot-grid { grid-template-columns: 1fr; gap: 2.4rem; }
+          .wwt2-foot-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
-        @media (max-width: 480px) {
+        @media (max-width: 600px) {
           .wwt2-foot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.2rem; }
         }
       `}</style>
