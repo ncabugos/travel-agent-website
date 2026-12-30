@@ -38,7 +38,7 @@ export const YACHT_LINES: SiteLine[] = [
     intro: {
       eyebrow: 'Sea Cloud Cruises',
       heading: 'The sound of nothing at all',
-      body: 'It happens on the first morning at sea. The crew goes aloft, one sail drops, then another, and the engine stops. What is left is water, canvas and a little creaking wood. Sea Cloud still sets every sail by hand, and it takes the better part of an hour, and nobody on deck looks at a phone. If you have a head for heights, you can climb to the first platform yourself, 46 feet up.',
+      body: 'It happens on the first morning at sea. The crew goes aloft, one sail drops, then another, and the engine stops. What is left is water, canvas and a little creaking wood. Sea Cloud still sets every sail by hand, and nobody on deck looks at a phone. If you have a head for heights, you can climb to the first platform yourself, 46 feet up.',
     },
     benefits: [
       { title: 'Sails by Hand', description: 'No buttons. A full crew in the rigging, and a front-row chair for you.', image: photo('seacloud-rigging') },

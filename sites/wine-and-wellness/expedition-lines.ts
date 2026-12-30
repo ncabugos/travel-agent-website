@@ -170,7 +170,7 @@ export const EXPEDITION_LINES: SiteLine[] = [
       body: 'Every captain says the same thing about Cape Horn: we will see. Then one gray morning the Zodiacs go down, and you climb the wooden steps to the top of the continent with the wind trying to turn you around. Australis has sailed this stretch for more than 35 years, past glaciers that come right to the waterline and islands left to the penguins. It takes only four nights, and it belongs in the middle of any Patagonia trip.',
     },
     benefits: [
-      { title: 'The Landing', description: 'Cape Horn on foot, weather permitting. Very few ships even try.', image: photo('australis-capehorn') },
+      { title: 'The Landing', description: 'Cape Horn on foot, weather permitting. Dress for wind.', image: photo('australis-capehorn') },
       { title: 'All-Inclusive', description: 'Meals, guided excursions and the open bar in the lounge, which is where stories get longer.', image: photo('australis-lounge') },
       { title: 'A Window on It', description: 'The cabins face out, with wide panoramic windows for the glaciers.', image: photo('australis-cabin') },
     ],
