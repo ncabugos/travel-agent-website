@@ -41,7 +41,6 @@ export function WWT2Footer({
     {
       title: 'Cruises',
       links: [
-        { label: 'Yachts', href: `${base}/yachts` },
         ...CRUISE_TYPES.map((t) => ({ label: t.label, href: `${base}/${cruiseTypePath(t.slug)}` })),
         { label: 'All Cruise Lines', href: `${base}/find-cruise` },
       ],

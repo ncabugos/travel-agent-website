@@ -47,9 +47,10 @@ the partner portals when available.
 
 ## Cruise types (Dec 2026)
 
-The menu and footer have the same four groups. Cruises lists Yachts, then River, Ocean and Expedition Cruises from `cruise-types.ts`. Each has a page at
-`/find-cruise/types/<slug>` showing the active `cruise_lines` with that value in `cruise_types`. Yachts
-keep their own page. `/find-cruise` is "All Cruise Lines". The type pages return 404 on other advisors' sites.
+The menu and footer have the same four groups. Cruises lists Yachts, River, Ocean and Expedition Cruises from
+`cruise-types.ts`, each linking to its chapter on `/find-cruise` (`#yacht`, `#river`, `#ocean`, `#expedition`), then
+All Cruise Lines. The old `/find-cruise/types/<slug>` pages redirect to the same chapters. `/yachts` is still live and
+linked from the home page card.
 
 ## Cruise partners page (Dec 2026)
 

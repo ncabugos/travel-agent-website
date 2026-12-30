@@ -38,7 +38,7 @@ const STYLES: { label: string; path: string; line: string; image: string; alt: s
   },
   {
     label: 'River Cruises',
-    path: 'find-cruise/types/river',
+    path: 'find-cruise#river',
     line: 'River cruises through the wine regions of Europe.',
     image: '/media/cruises/uniworld/uniworld-sunset-hero-2000.jpg',
     alt: 'River cruise ship on a wooded river at sunset',

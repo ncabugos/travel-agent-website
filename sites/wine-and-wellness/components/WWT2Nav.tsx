@@ -70,7 +70,6 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
     {
       title: 'Cruises',
       links: [
-        { label: 'Yachts', href: `${base}/yachts` },
         ...CRUISE_TYPES.map((t) => ({ label: t.label, href: `${base}/${cruiseTypePath(t.slug)}` })),
         { label: 'All Cruise Lines', href: `${base}/find-cruise` },
       ],
