@@ -78,6 +78,7 @@ Every `/find-cruise/<slug>` page uses one layout, `pages/cruise-line.tsx`. The s
 
 - Section headings change with the type of ship: `cruise-line-copy.ts`.
 - The large number beside a ship is read from its description ("95 suites", "Up to 199 guests"). No figure in the text means no number.
+- Ship stories are in `ship-stories.ts` and replace the short shared descriptions on this site only. Each is a figure and a story, with facts checked in December 2026 against the line's own pages and cruise trade sites. A null figure means none was confirmed. "S.S. Sacy" (Uniworld) and "AmaKaia" (AmaWaterways) are not on the current fleet pages we checked, and "River Beatrice" is now "S.S. Beatrice".
 - A ship without a photo shows one from the line, labelled "Pictured: <line>".
 - The offer banner shows only when there is a live promo. The footer carries the closing call to action.
 

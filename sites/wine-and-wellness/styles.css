@@ -592,7 +592,7 @@
 /* Fleet */
 .wwt2-page .wwt-cl-fleet { padding-block: clamp(4.5rem, 9vw, 8rem); }
 .wwt2-page .wwt-cl-stage { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); background: var(--wwt-night-2); }
-.wwt2-page .wwt-cl-stage-photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
+.wwt2-page .wwt-cl-stage-photo { position: relative; aspect-ratio: 3 / 2; min-height: 100%; overflow: hidden; }
 .wwt2-page .wwt-cl-stage-photo img, .wwt2-page .wwt-cl-benefits-photo img {
   object-fit: cover; opacity: 0; transition: opacity 800ms var(--wwt-ease);
 }
