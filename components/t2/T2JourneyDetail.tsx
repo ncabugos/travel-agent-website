@@ -31,6 +31,8 @@ interface Props {
 export function T2JourneyDetail({ journey: j, agentId, indexHref, indexLabel }: Props) {
   const base = `/t2/${agentId}`
   const fromPrice = formatFromPrice(j.price_from_usd)
+  // A jet operator with no published itineraries is on-demand charter.
+  const isCharter = j.journey_type === 'jet' && j.sample_journeys.length === 0
 
   return (
     <>
@@ -205,8 +207,10 @@ export function T2JourneyDetail({ journey: j, agentId, indexHref, indexLabel }: 
       {j.experiences.length > 0 && (
         <T2BenefitsGrid
           benefits={j.experiences}
-          heading={j.journey_type === 'jet' ? 'On board the aircraft.' : 'What the operator brings.'}
-          label="The Experience"
+          heading={
+            isCharter ? 'Aircraft available.' : j.journey_type === 'jet' ? 'What to expect.' : 'What the operator brings.'
+          }
+          label={isCharter ? 'The Fleet' : 'The Experience'}
         />
       )}
 
@@ -230,8 +234,12 @@ export function T2JourneyDetail({ journey: j, agentId, indexHref, indexLabel }: 
       {/* ── Enquiry ────────────────────────────────────────────────────── */}
       <T2LeadForm
         agentId={agentId}
-        heading={`Plan a ${j.name} journey`}
-        subheading={`Tell us roughly when and how long. We'll come back with the departures still open, what they include, and what they actually cost.`}
+        heading={isCharter ? 'Request a charter quote' : `Plan a ${j.name} journey`}
+        subheading={
+          isCharter
+            ? `Tell us the route, the dates and the number of passengers. We'll come back with aircraft options and a price.`
+            : `Tell us roughly when and how long. We'll come back with the departures still open, what they include, and what they actually cost.`
+        }
       />
 
       <section style={{ textAlign: 'center', padding: '0 24px clamp(64px, 8vw, 96px)' }}>
