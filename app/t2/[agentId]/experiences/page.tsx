@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { getSupplierProducts } from '@/lib/collections'
 import { getHotelPrograms } from '@/lib/hotel-programs'
+import { getHotel } from '@/lib/hotels'
 import { T2ExperiencesGrid } from '@/components/t2/T2ExperiencesGrid'
 import { T2BenefitsGrid } from '@/components/t2/T2BenefitsGrid'
 import { T2LeadFormLight } from '@/components/t2/T2LeadFormLight'
@@ -62,6 +63,44 @@ const WELLNESS_BRANDS: { slug: string; focus: string; image: string }[] = [
     slug: 'montage-hotels',
     focus: 'Spa Montage — large American spa floors with full hydrotherapy circuits.',
     image: '/media/hotel-programs/montage/montage-cabo-spa_pool-1500.jpg',
+  },
+]
+
+/**
+ * All-inclusive wellness resort brands. These are not preferred-partner
+ * programmes, so they have no `hotel_programs` row: each resort is a row in
+ * `luxury_hotels` and the card links to the resort pages. The list is
+ * intersected with the live directory below, so a resort that is deactivated
+ * drops off the card, and a brand with no live resort is not shown.
+ *
+ * `focus` is taken from what each operator publishes about its own resorts.
+ */
+const WELLNESS_RESORT_BRANDS: {
+  name: string
+  focus: string
+  image: string
+  resorts: { slug: string; label: string }[]
+}[] = [
+  {
+    name: 'Miraval Resorts & Spas',
+    focus: 'All-inclusive wellness resorts for adults. Meals, daily classes, and a resort credit for spa treatments and private sessions are part of the stay.',
+    image: '/media/wellness/miraval/miraval-arizona.jpg',
+    resorts: [
+      { slug: 'miraval-arizona-resort-spa-united-states', label: 'Arizona' },
+      { slug: 'miraval-austin-united-states', label: 'Austin' },
+      { slug: 'miraval-berkshires-united-states', label: 'Berkshires' },
+      { slug: 'miraval-the-red-sea-saudi-arabia', label: 'The Red Sea' },
+    ],
+  },
+  {
+    name: 'Canyon Ranch',
+    focus: 'All-inclusive wellness resorts with physicians, nutritionists, and exercise experts on staff. Canyon Ranch Tucson holds Three Michelin Keys.',
+    image: '/media/wellness/canyon-ranch/canyon-ranch-tucson-fire-pit.jpg',
+    resorts: [
+      { slug: 'canyon-ranch-tucson-united-states', label: 'Tucson' },
+      { slug: 'canyon-ranch-lenox-united-states', label: 'Lenox' },
+      { slug: 'canyon-ranch-austin-united-states', label: 'Austin' },
+    ],
   },
 ]
 
@@ -183,7 +222,16 @@ export default async function ExperiencesPage({ params }: PageProps) {
   if (isWwt) {
     // Intersect the curated list with the live catalogue so the page can never
     // advertise a programme the operator has switched off.
-    const programs = await getHotelPrograms()
+    const [programs, resortBrands] = await Promise.all([
+      getHotelPrograms(),
+      Promise.all(
+        WELLNESS_RESORT_BRANDS.map(async (b) => {
+          const live = await Promise.all(b.resorts.map((r) => getHotel(r.slug)))
+          return { ...b, resorts: b.resorts.filter((_, i) => live[i]) }
+        }),
+      ),
+    ])
+    const resortBrandsLive = resortBrands.filter((b) => b.resorts.length > 0)
     const bySlug = new Map(programs.map((p) => [p.slug, p]))
     const houses = WELLNESS_BRANDS.flatMap((h) => {
       const program = bySlug.get(h.slug)
@@ -211,6 +259,21 @@ export default async function ExperiencesPage({ params }: PageProps) {
                   path: `book-hotel/${h.slug}`,
                 })),
               }),
+              ...(resortBrandsLive.length > 0
+                ? [
+                    itemListSchema(agent, {
+                      name: 'All-inclusive wellness resorts',
+                      path: 'experiences',
+                      items: resortBrandsLive.flatMap((b) =>
+                        b.resorts.map((r) => ({
+                          name: `${b.name}: ${r.label}`,
+                          description: b.focus,
+                          path: `hotels/${r.slug}`,
+                        })),
+                      ),
+                    }),
+                  ]
+                : []),
               faqSchema(WELLNESS_FAQS.map((f) => ({ q: f.q, a: f.a }))),
               breadcrumbSchema(agent, [
                 { name: 'Home', path: '' },
@@ -311,6 +374,53 @@ export default async function ExperiencesPage({ params }: PageProps) {
           </div>
         </section>
 
+        {/* ── All-inclusive wellness resorts ───────────────────────────── */}
+        {resortBrandsLive.length > 0 && (
+          <section className="t2-section" style={{ paddingTop: 0 }}>
+            <div style={{ textAlign: 'center', maxWidth: 680, margin: '0 auto clamp(48px, 6vw, 76px)' }}>
+              <h2 className="t2-heading t2-heading-lg" style={{ margin: 0 }}>
+                All-inclusive wellness resorts
+              </h2>
+              <p className="t2-body" style={{ marginTop: 22 }}>
+                Miraval and Canyon Ranch are Virtuoso hotels. A stay booked through us carries
+                Virtuoso amenities, such as an upgrade when available and a credit to spend at the
+                resort. We confirm what applies to your dates.
+              </p>
+            </div>
+
+            <div className="t2-wellness-grid">
+              {resortBrandsLive.map((b) => (
+                <div key={b.name} className="t2-wellness-card">
+                  <div className="t2-wellness-media">
+                    <Image
+                      src={b.image}
+                      alt={b.name}
+                      fill
+                      style={{ objectFit: 'cover' }}
+                      sizes="(max-width: 700px) 100vw, (max-width: 1040px) 50vw, 33vw"
+                      unoptimized
+                    />
+                  </div>
+                  <h3 className="t2-wellness-name">{b.name}</h3>
+                  <p className="t2-wellness-focus" style={{ marginBottom: 0 }}>{b.focus}</p>
+                  <div className="t2-wellness-resorts">
+                    {b.resorts.map((r) => (
+                      <Link
+                        key={r.slug}
+                        href={`${base}/hotels/${r.slug}`}
+                        className="t2-wellness-cue"
+                        aria-label={`${b.name}: ${r.label}`}
+                      >
+                        {r.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* ── Disciplines ──────────────────────────────────────────────── */}
         <section className="t2-section" style={{ background: 'var(--t2-bg-alt)', maxWidth: 'none' }}>
           <div style={{ maxWidth: 'var(--t2-content-max, 1280px)', margin: '0 auto' }}>
@@ -399,7 +509,10 @@ export default async function ExperiencesPage({ params }: PageProps) {
             font-family: var(--t2-font-sans); font-size: 10.5px; font-weight: 500;
             letter-spacing: 0.2em; text-transform: uppercase; color: var(--t2-accent);
             border-bottom: 1px solid currentColor; padding-bottom: 3px;
+            text-decoration: none;
           }
+          .t2-wellness-resorts { display: flex; flex-wrap: wrap; gap: 2px 22px; }
+          .t2-wellness-resorts a { padding-top: 16px; }
 
           .t2-discipline-grid {
             display: grid; grid-template-columns: repeat(2, 1fr);
