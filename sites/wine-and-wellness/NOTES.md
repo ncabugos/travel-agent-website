@@ -184,3 +184,13 @@ Cunard and Azamara have few onboard photos, because their sites could not be dow
 | `viking-credit.jpg` | https://assets.viking.com/is/image/viking/Torshavn-Sea-Chairs-Bar-Counter-1:16x9-widest?wid=1600&fmt=jpg |
 | `viking-dining.jpg` | https://assets.viking.com/is/image/viking/Aquavit-Terrace-Sea-Table-Settings-1:16x9-widest?wid=1600&fmt=jpg |
 | `viking-spa.jpg` | https://assets.viking.com/is/image/viking/Nordic-Spa-Ocean-Ship-Thermal-Pool-RND-1:16x9-widest?wid=1600&fmt=jpg |
+
+## Ship photos that were not of the ship (Dec 2026)
+
+The shared ship cards for these three showed a railway timetable, a museum report and a selfie. Replaced on this site only, from each line's own site on Dec 30, 2026, cropped to 16:10:
+
+| File in `public/sites/wine-and-wellness/cruises/` | Source |
+| --- | --- |
+| `scenic-eclipse-ii-sunset.jpg` | scenic.cruises, Scenic Eclipse II page, `scenic_eclipse_ii_sunset_australia_1400x700` |
+| `lindblad-national-geographic-explorer.jpg` | expeditions.com, National Geographic Explorer page, `Ship-NG-Explorer-Exterior-EXP122a` |
+| `holland-america-nieuw-statendam.jpg` | hollandamerica.com, Nieuw Statendam page, `c134-nieuw-statendam-ship-hero.jpg` |

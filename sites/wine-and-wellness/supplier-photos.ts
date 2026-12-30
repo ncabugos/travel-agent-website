@@ -46,6 +46,9 @@ const CRUISE_CARD_PHOTOS: Record<string, Record<string, string>> = {
     'The Greek Isles': `${CRUISES}/star-clippers-greek-fortress.jpg`,
     'The Riviera & Corsica': `${CRUISES}/star-clippers-bandol.jpg`,
   },
+  scenic: { 'Scenic Eclipse II': `${CRUISES}/scenic-eclipse-ii-sunset.jpg` },
+  lindblad: { 'National Geographic Explorer': `${CRUISES}/lindblad-national-geographic-explorer.jpg` },
+  'holland-america': { 'Nieuw Statendam': `${CRUISES}/holland-america-nieuw-statendam.jpg` },
 }
 
 const JOURNEY_PHOTOS: Record<string, Pick<PrivateJourney, 'hero_image_url' | 'card_image_url' | 'slider_images'>> = {
