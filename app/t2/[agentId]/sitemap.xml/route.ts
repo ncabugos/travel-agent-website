@@ -8,6 +8,7 @@ import { featureAllowed, tierAllows, type Tier } from '@/lib/tier-features'
 import { canonicalUrl } from '@/lib/seo'
 import { bespokeBlocksSection, isRelaxury } from '@/sites/relaxury/content'
 import { RELAXURY_DESTINATIONS } from '@/sites/relaxury/destinations'
+import { CRUISE_TYPES, cruiseTypePath } from '@/sites/wine-and-wellness/cruise-types'
 import { SB_HOTELS, SB_PATH, SB_UPDATED } from '@/sites/wine-and-wellness/santa-barbara-content'
 
 export const dynamic = 'force-dynamic'
@@ -72,6 +73,9 @@ export async function GET(_req: Request, { params }: RouteContext) {
   }
 
   if (agent.bespoke_layout === 'wwt') {
+    for (const t of CRUISE_TYPES) {
+      urls.push({ loc: canonicalUrl(agent, cruiseTypePath(t.slug)), changefreq: 'monthly', priority: 0.7 })
+    }
     urls.push({ loc: canonicalUrl(agent, SB_PATH), lastmod: SB_UPDATED.iso, changefreq: 'monthly', priority: 0.8 })
     for (const hotel of SB_HOTELS) {
       urls.push({ loc: canonicalUrl(agent, `hotels/${hotel.slug}`), changefreq: 'monthly', priority: 0.6 })

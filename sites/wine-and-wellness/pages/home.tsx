@@ -37,8 +37,8 @@ const STYLES: { label: string; path: string; line: string; image: string; alt: s
     alt: 'Open-air spa courtyard with a reflecting pool',
   },
   {
-    label: 'Wine River Cruises',
-    path: 'find-cruise',
+    label: 'River Cruises',
+    path: 'find-cruise/types/river',
     line: 'River cruises through the wine regions of Europe.',
     image: '/media/cruises/uniworld/uniworld-sunset-hero-2000.jpg',
     alt: 'River cruise ship on a wooded river at sunset',

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { CRUISE_TYPES, cruiseTypePath } from '@/sites/wine-and-wellness/cruise-types'
 
 interface NavLink {
   label: string
@@ -70,7 +71,8 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
       title: 'Cruises',
       links: [
         { label: 'Yachts', href: `${base}/yachts` },
-        { label: 'Wine River Cruises', href: `${base}/find-cruise` },
+        ...CRUISE_TYPES.map((t) => ({ label: t.label, href: `${base}/${cruiseTypePath(t.slug)}` })),
+        { label: 'All Cruise Lines', href: `${base}/find-cruise` },
       ],
     },
     {
