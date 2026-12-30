@@ -29,11 +29,9 @@ export function WWT2Journal({ posts, base }: WWT2JournalProps) {
       <div className="wwt-shell">
         <Reveal className="wwt2-journal-head">
           <div className="wwt2-journal-headings">
-            <p className="wwt-eyebrow">Inspiration</p>
-            <h2 className="wwt-display wwt-h2 wwt2-journal-title">From the journal.</h2>
+            <h2 className="wwt-display wwt-h1 wwt2-journal-title">Journal</h2>
             <p className="wwt-body wwt2-journal-lede">
-              Wine regions, wellness resorts, and the properties worth the detour — written
-              after we have been there.
+              Notes on hotels, wellness resorts, wine regions and new itineraries.
             </p>
           </div>
           <Link href={`${base}/journal`} className="wwt-link wwt2-journal-all">
@@ -70,8 +68,7 @@ export function WWT2Journal({ posts, base }: WWT2JournalProps) {
         ) : (
           <Reveal className="wwt2-journal-empty">
             <p className="wwt2-journal-empty-text">
-              New stories are published throughout the season — from the cellars, spas, and tables
-              we visit.
+              New stories are published throughout the year.
             </p>
             <Link href={`${base}/journal`} className="wwt-btn">
               Visit the Journal
@@ -87,7 +84,7 @@ export function WWT2Journal({ posts, base }: WWT2JournalProps) {
            ever saw partial words clipped at both edges. A standard section
            header carries the same job without the overflow. */
         .wwt2-journal-headings { max-width: 46ch; }
-        .wwt2-journal-title { margin: 1.1rem 0 0.9rem; }
+        .wwt2-page .wwt2-journal-title { margin: 0 0 0.9rem; }
         .wwt2-journal-lede { max-width: 44ch; margin: 0; }
 
         .wwt2-journal-head {

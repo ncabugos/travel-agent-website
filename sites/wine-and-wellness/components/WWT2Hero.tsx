@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 interface WWT2HeroProps {
-  eyebrow: string
+  eyebrow?: string
   headline: string
   /** Optional second line set in italic serif. */
   headlineItalic?: string
@@ -71,7 +71,7 @@ export function WWT2Hero({
 
       <div className="wwt2-hs-panel">
         <div className="wwt2-hs-content">
-          <p className="wwt-eyebrow wwt2-hs-eyebrow">{eyebrow}</p>
+          {eyebrow && <p className="wwt-eyebrow wwt2-hs-eyebrow">{eyebrow}</p>}
           <h1 className="wwt2-hs-title">
             <span className="wwt2-hs-title-main">{headline}</span>
             {headlineItalic && <span className="wwt2-hs-title-italic">{headlineItalic}</span>}

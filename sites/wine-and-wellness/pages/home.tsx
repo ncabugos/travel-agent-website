@@ -1,249 +1,243 @@
+import Image from 'next/image'
 import Link from 'next/link'
-import { getAgentProfile } from '@/lib/suppliers'
-import { getCruiseLines } from '@/lib/cruise-lines'
-import { getHotelPrograms } from '@/lib/hotel-programs'
-import { getAllVillas } from '@/lib/villas'
 import { getBlogPosts } from '@/lib/blog'
 import { WWT2Hero } from '@/sites/wine-and-wellness/components/WWT2Hero'
-import { WWT2RiverJourney } from '@/sites/wine-and-wellness/components/WWT2RiverJourney'
-import { WWT2StaysPanels } from '@/sites/wine-and-wellness/components/WWT2StaysPanels'
-import { WWT2Atlas } from '@/sites/wine-and-wellness/components/WWT2Atlas'
 import { WWT2Virtuoso } from '@/sites/wine-and-wellness/components/WWT2Virtuoso'
-import { WWT2Villas } from '@/sites/wine-and-wellness/components/WWT2Villas'
 import { WWT2Journal } from '@/sites/wine-and-wellness/components/WWT2Journal'
-import { WWT2ChapterRail } from '@/sites/wine-and-wellness/components/WWT2ChapterRail'
-import { WWT2HeadlineReveal } from '@/sites/wine-and-wellness/components/WWT2HeadlineReveal'
-import { WWT2Parallax } from '@/sites/wine-and-wellness/components/WWT2Parallax'
 import { Reveal } from '@/sites/wine-and-wellness/components/Reveal'
 
 interface PageProps {
   params: Promise<{ agentId: string }>
 }
 
-const CHAPTERS = [
-  { id: 'ch-intro', label: 'Why us' },
-  { id: 'ch-advisor', label: 'Your advisor' },
-  { id: 'ch-river', label: 'River cruises' },
-  { id: 'ch-stays', label: 'Hotels' },
-  { id: 'ch-atlas', label: 'Regions' },
-  { id: 'ch-virtuoso', label: 'Virtuoso' },
-  { id: 'ch-villas', label: 'Villas' },
-  { id: 'ch-journal', label: 'Journal' },
+/**
+ * Trip styles, one tile per page the site has. Labels match WWT2Nav and
+ * WWT2Footer; keep the three in sync.
+ */
+const STYLES: { label: string; path: string; line: string; image: string; alt: string }[] = [
+  {
+    label: 'The Collection',
+    path: 'book-hotel',
+    line: 'Hotels and resorts booked with Virtuoso benefits.',
+    image: '/media/hero%20images/four-seasons-taormina-pool-hero.jpg',
+    alt: 'Hotel pool terrace above the coast in Taormina, Sicily',
+  },
+  {
+    label: 'Villas',
+    path: 'book-villa',
+    line: 'Private villas for families and groups.',
+    image: '/media/hotel-programs/one-and-only/One&Only_Mandarina_Accomm_VillaPacifico_Pool_1000.jpg',
+    alt: 'Private villa pool and terrace above the ocean',
+  },
+  {
+    label: 'Wellness',
+    path: 'experiences',
+    line: 'Spa and wellness resorts, including Six Senses, Aman and COMO.',
+    image: '/media/hotel-programs/six-senses/Six_Senses-Featured%20Slider%201500.jpg',
+    alt: 'Open-air spa courtyard with a reflecting pool',
+  },
+  {
+    label: 'Wine River Cruises',
+    path: 'find-cruise',
+    line: 'River cruises through the wine regions of Europe.',
+    image: '/media/cruises/uniworld/uniworld-sunset-hero-2000.jpg',
+    alt: 'River cruise ship on a wooded river at sunset',
+  },
+  {
+    label: 'Yachts',
+    path: 'yachts',
+    line: 'Yacht cruises from Four Seasons, Ritz-Carlton and Aman.',
+    image: '/media/hero%20images/four-seasons-yacht-hero.jpg',
+    alt: 'Pool deck of a yacht at sea',
+  },
+  {
+    label: 'Private Jets',
+    path: 'private-jets',
+    line: 'Group journeys by private jet, and private charter.',
+    image: '/media/private-jets/four-seasons-private-jet/african-wonders/jet/jet-exterior-a321neo-runway-sunset.jpg',
+    alt: 'Four Seasons Private Jet on the runway at sunset',
+  },
+  {
+    label: 'Safaris',
+    path: 'safaris',
+    line: 'Kenya, Tanzania, Botswana and South Africa, in a small group or privately.',
+    image: '/media/safaris/abercrombie-kent/kenya-and-tanzania-safari-adventure.jpg',
+    alt: 'Elephants crossing a track in Amboseli, Kenya',
+  },
+  {
+    label: 'Santa Barbara',
+    path: 'santa-barbara',
+    line: 'Hotels, wine tours and outdoor activities in Santa Barbara.',
+    image: '/sites/wine-and-wellness/santa-barbara/hero.jpg',
+    alt: 'Santa Barbara coastline and Stearns Wharf from the air',
+  },
 ]
 
 /**
- * Wine & Wellness Travel — bespoke flagship homepage (v2, "digital experience"
- * build). One continuous editorial journey: a chapter rail tracks progress and
- * every module carries its own signature interaction — split crossfade hero,
- * line-mask manifesto, spoken-word advisor quote, pinned river scrollytelling,
- * hover-expand stay panels, hover-driven region atlas, counting Virtuoso
- * ledger, parallax villa triptych, journal marquee, curtain finale. All data
- * reads live DB; chrome/tokens live in sites/wine-and-wellness/styles.css.
+ * Safari companies shown on the home page. Static on purpose: the photos ship
+ * with the site, so this section never waits on the private_journeys cache.
+ * Slugs match private_journeys.slug.
+ */
+const SAFARIS: { slug: string; name: string; line: string; image: string; alt: string }[] = [
+  {
+    slug: 'micato-safaris',
+    name: 'Micato Safaris',
+    line: 'Small groups led by a Micato Safari Director, with all gratuities included.',
+    image: '/media/safaris/micato-safaris/hero-2000.jpg',
+    alt: 'Lions resting in a tree on the savannah',
+  },
+  {
+    slug: 'abercrombie-kent',
+    name: 'Abercrombie & Kent',
+    line: 'Small group safaris of up to 18 guests, or the same routes planned privately.',
+    image: '/media/safaris/abercrombie-kent/hero-2000.jpg',
+    alt: 'Giraffe on the Maasai Mara with hot air balloons behind',
+  },
+  {
+    slug: 'african-travel',
+    name: 'African Travel',
+    line: 'Private tailor-made safaris, plus escorted and small group departures.',
+    image: '/media/safaris/african-travel/hero-2000.jpg',
+    alt: 'Zebra and wildebeest herds on the plains',
+  },
+]
+
+const TILE_SIZES = '(max-width: 1000px) 50vw, 25vw'
+const SAFARI_SIZES = '(max-width: 760px) 100vw, 33vw'
+
+/**
+ * Wine & Wellness Travel home page. Five parts: hero, the trip styles as one
+ * grid, safaris, Virtuoso benefits, journal. The closing call to action and
+ * footer render from the layout. Wine is one style among eight, not the frame.
  */
 export default async function WWTHomeV2({ params }: PageProps) {
   const { agentId } = await params
-  const [agent, riverLines, programs, allVillas, posts] = await Promise.all([
-    getAgentProfile(agentId),
-    getCruiseLines('river'),
-    getHotelPrograms(),
-    getAllVillas(),
-    getBlogPosts(agentId),
-  ])
-
+  const posts = await getBlogPosts(agentId)
   const base = `/t2/${agentId}`
-  const agencyName = agent?.agency_name ?? 'Wine & Wellness Travel'
-  const advisorName =
-    agent?.full_name && agent.full_name !== 'Your Advisor' ? agent.full_name : 'Your Advisor'
-
-  // Wine-country villas for the Custom-tier villa module — Italian (Tuscany,
-  // Piemonte, Umbria) lead the trio; French Provence/Bordeaux fill in.
-  const WINE_REGIONS = ['Tuscany', 'Piemonte', 'Piedmont', 'Umbria', 'Provence', 'Bordeaux', 'Arezzo']
-  const isWineCountry = (region: string | null) =>
-    !!region && WINE_REGIONS.some((r) => region.toLowerCase().includes(r.toLowerCase()))
-  const withCover = allVillas.filter((v) => v.cover_image_url)
-  const villas = [
-    ...withCover.filter((v) => v.country === 'Italy' && isWineCountry(v.city_region)),
-    ...withCover.filter((v) => v.country === 'Italy' && !isWineCountry(v.city_region)),
-    ...withCover.filter((v) => v.country === 'France'),
-  ]
 
   return (
     <>
-      <WWT2ChapterRail chapters={CHAPTERS} />
-
       <WWT2Hero
-        eyebrow="Wine · Wellness · Private Travel"
-        headline="The world's great wine regions,"
-        headlineItalic="expertly planned."
-        sub="Private cellar dinners in Piemonte. A spa week in Tuscany. A river cruise through Bordeaux. Your advisor plans every detail and secures Virtuoso benefits at every stay."
+        headline="Luxury travel,"
+        headlineItalic="personally planned."
+        sub="Hotels and villas, wellness resorts, wine regions, yachts, private jets and safaris. Your advisor plans the trip and adds Virtuoso benefits to every stay."
         images={[
-          '/media/hotel-programs/como-hotels/Como-hero-tuscany-2200.jpg',
           '/media/hero%20images/four-seasons-taormina-pool-hero.jpg',
-          '/media/hero%20images/four-seasons-CapFerrat_garden-hero.jpg',
+          '/media/hotel-programs/six-senses/Six_Senses-Featured%20Slider%201500.jpg',
+          '/media/safaris/abercrombie-kent/kenya-and-tanzania-safari-adventure.jpg',
         ]}
         primaryCta={{ label: 'Start Planning', href: `${base}/contact` }}
+        secondaryCta={{ label: 'Ways to travel', href: '#ways' }}
       />
 
-      {/* ── I · Manifesto — line-mask reveal + parallax figure ─────────────── */}
-      <section id="ch-intro" className="wwt-section">
-        <div className="wwt-shell wwt2-intro">
-          <div className="wwt2-intro-copy">
-            <Reveal className="wwt2-chmark">
-              <span className="wwt2-chmark-numeral">I</span>
-              <span className="wwt2-chmark-line" aria-hidden="true" />
-              <span className="wwt-eyebrow">Why travel with us</span>
-            </Reveal>
-            <div className="wwt2-intro-head">
-              <WWT2HeadlineReveal
-                as="h2"
-                className="wwt-display wwt-h1 wwt2-intro-line"
-                text="Every detail handled."
-                stagger={80}
-              />
-              <WWT2HeadlineReveal
-                as="p"
-                className="wwt-display wwt-h1 wwt2-intro-line"
-                text="Every stay with benefits"
-                delay={250}
-                stagger={80}
-              />
-              <WWT2HeadlineReveal
-                as="p"
-                className="wwt-display wwt-h1 wwt2-intro-line"
-                text="you can't book online."
-                delay={500}
-                stagger={80}
-              />
-            </div>
-            <Reveal delay={700}>
-              <p className="wwt-body wwt2-intro-body">
-                We plan a limited number of journeys each year and work only with properties we know
-                firsthand. As a Virtuoso member agency, every reservation includes room upgrades when
-                available, hotel credits, daily breakfast, and VIP recognition on arrival. One call
-                starts the process — your advisor handles the rest, from first idea to final night.
-              </p>
-              <Link href={`${base}/contact`} className="wwt-link wwt2-intro-link">
-                Start the Conversation
-              </Link>
-            </Reveal>
-          </div>
-
-          <div className="wwt2-intro-figure">
-            <WWT2Parallax
-              src="/media/hotel-programs/belmond-bellini-club/bel-cam-first-light-mallorca02_960x1198.jpg"
-              alt="First light over the Mediterranean"
-              aspect="4 / 5"
-              strength={0.3}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── II · The signature band — spoken-word quote ────────────────────── */}
-      <section id="ch-advisor" className="wwt-section wwt-band-night">
+      <section id="ways" className="wwt-section wwt-home-ways">
         <div className="wwt-shell">
-          <Reveal className="wwt2-note">
-            <div className="wwt2-chmark on-night">
-              <span className="wwt2-chmark-numeral">II</span>
-              <span className="wwt2-chmark-line" aria-hidden="true" />
-              <span className="wwt-eyebrow">From your advisor</span>
-            </div>
-            <WWT2HeadlineReveal
-              as="blockquote"
-              className="wwt-display wwt2-note-quote"
-              text="“After years of building relationships with winemakers, hoteliers, and spa directors across the world's great wine regions, I know exactly who to call — and they answer. That access becomes yours the moment we start planning.”"
-              stagger={36}
-            />
-            <div className="wwt2-note-sign">
-              <span className="wwt2-note-name">{advisorName}</span>
-              <svg
-                className="wwt2-sig"
-                viewBox="0 0 220 14"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path
-                  d="M2 9 C 40 2, 70 13, 105 7 S 175 3, 218 8"
-                  pathLength="1"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span className="wwt2-note-role">{agencyName} · Virtuoso Member</span>
-            </div>
+          <Reveal className="wwt-home-head">
+            <h2 className="wwt-display wwt-h1">Ways to travel</h2>
+            <p className="wwt-body">
+              Choose a starting point. Most trips combine two or three of these.
+            </p>
           </Reveal>
+          <ul className="wwt-home-tiles">
+            {STYLES.map((s) => (
+              <li key={s.path}>
+                <Link href={`${base}/${s.path}`} className="wwt-home-tile">
+                  <span className="wwt-home-photo">
+                    <Image src={s.image} alt={s.alt} fill sizes={TILE_SIZES} />
+                  </span>
+                  <span className="wwt-display wwt-home-tile-name">{s.label}</span>
+                  <span className="wwt-home-tile-line">{s.line}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* ── III · Pinned river scrollytelling (DB: cruise_lines) ───────────── */}
-      <WWT2RiverJourney lines={riverLines} base={base} />
+      <section className="wwt-section wwt-band-alt wwt-home-safaris">
+        <div className="wwt-shell">
+          <Reveal className="wwt-home-head wwt-home-head-split">
+            <div>
+              <h2 className="wwt-display wwt-h1">Safaris</h2>
+              <p className="wwt-body">
+                Three safari companies in Kenya, Tanzania, Botswana, South Africa and beyond. Published
+                2027 prices start at $7,895 per person.
+              </p>
+            </div>
+            <Link href={`${base}/safaris`} className="wwt-link">
+              All safaris
+            </Link>
+          </Reveal>
+          <ul className="wwt-home-safari-grid">
+            {SAFARIS.map((s) => (
+              <li key={s.slug}>
+                <Link href={`${base}/safaris/${s.slug}`} className="wwt-home-tile">
+                  <span className="wwt-home-photo wwt-home-photo-wide">
+                    <Image src={s.image} alt={s.alt} fill sizes={SAFARI_SIZES} />
+                  </span>
+                  <span className="wwt-display wwt-home-tile-name">{s.name}</span>
+                  <span className="wwt-home-tile-line">{s.line}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      {/* ── IV · Hover-expand stay panels (DB: hotel_programs) ─────────────── */}
-      <WWT2StaysPanels programs={programs} base={base} />
-
-      {/* ── V · The Atlas — hover-driven region explorer ────────────────────── */}
-      <WWT2Atlas base={base} />
-
-      {/* ── VI · The Virtuoso ledger ────────────────────────────────────────── */}
       <WWT2Virtuoso />
 
-      {/* ── VII · Parallax villa triptych (DB: villas) ─────────────────────── */}
-      <WWT2Villas villas={villas} base={base} />
-
-      {/* ── VIII · The Journal dispatch (DB: blog_posts) ───────────────────── */}
       <WWT2Journal posts={posts} base={base} />
 
-      {/* Curtain finale + footer render from the layout (shared across WWT pages). */}
+      {/* Closing call to action and footer render from the layout. */}
 
       <style>{`
         .wwt2-page main { padding-top: 0; }
+        .wwt2-page .wwt-home-ways,
+        .wwt2-page .wwt-home-safaris { padding-block: clamp(4.5rem, 9vw, 8rem); scroll-margin-top: 4rem; }
 
-        .wwt2-intro {
-          display: grid;
-          grid-template-columns: 1.05fr 0.95fr;
-          gap: clamp(2.5rem, 6vw, 6rem);
-          align-items: center;
-        }
-        .wwt2-intro-head { margin: 1.4rem 0 1.8rem; }
-        .wwt2-intro-line { max-width: 20ch; }
-        .wwt2-intro-body { margin-bottom: 2.2rem; }
-        @media (max-width: 860px) {
-          .wwt2-intro { grid-template-columns: 1fr; }
-          .wwt2-intro-figure { order: -1; }
+        .wwt-home-head { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+        .wwt2-page .wwt-home-head .wwt-body { margin: 0.9rem 0 0; max-width: 52ch; }
+        .wwt-home-head-split {
+          display: flex; justify-content: space-between; align-items: flex-end;
+          flex-wrap: wrap; gap: 1.5rem;
         }
 
-        .wwt2-note { max-width: none; }
-        .wwt2-note-quote {
-          font-size: clamp(1.6rem, 3.4vw, 2.9rem);
-          font-weight: 300;
-          line-height: 1.28;
-          max-width: 26ch;
-          margin: 1.6rem 0 2.4rem;
-          color: var(--wwt-on-night);
+        .wwt-home-tiles, .wwt-home-safari-grid {
+          list-style: none; margin: 0; padding: 0; display: grid;
+          gap: clamp(2.2rem, 4vw, 3.5rem) clamp(1rem, 2.2vw, 2rem);
         }
-        .wwt2-note-sign { display: flex; flex-direction: column; gap: 0.3rem; }
-        .wwt2-note-name {
-          font-family: var(--wwt-serif); font-style: italic;
-          font-size: 1.5rem; color: var(--wwt-on-night);
+        .wwt-home-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .wwt-home-safari-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+        .wwt-home-tile { display: block; text-decoration: none; color: inherit; }
+        .wwt-home-photo {
+          position: relative; display: block; aspect-ratio: 4 / 5;
+          overflow: hidden; background: var(--wwt-sand);
         }
-        .wwt2-sig {
-          width: 200px; height: 14px; color: rgba(255,255,255,0.65);
+        .wwt-home-photo-wide { aspect-ratio: 4 / 3; }
+        .wwt-home-photo img { object-fit: cover; transition: transform 900ms var(--wwt-ease); }
+        .wwt-home-tile:hover .wwt-home-photo img { transform: scale(1.04); }
+        .wwt2-page .wwt-home-tile-name {
+          display: block; font-size: var(--wwt-t-h3); line-height: 1.2; margin-top: 1.1rem;
         }
-        .wwt2-sig path {
-          stroke-dasharray: 1;
-          stroke-dashoffset: 1;
-          transition: stroke-dashoffset 1400ms var(--wwt-ease) 600ms;
+        .wwt-home-tile-line {
+          display: block; margin-top: 0.4rem; max-width: 34ch;
+          font-family: var(--wwt-sans); font-weight: 300; font-size: 0.9375rem;
+          line-height: 1.55; color: var(--wwt-ink-soft);
         }
-        .wwt2-note[data-inview='true'] .wwt2-sig path { stroke-dashoffset: 0; }
+
+        @media (max-width: 1000px) {
+          .wwt-home-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 760px) {
+          .wwt-home-safari-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+          .wwt-home-tile-line { font-size: 0.875rem; }
+        }
         @media (prefers-reduced-motion: reduce) {
-          .wwt2-sig path { transition: none; stroke-dashoffset: 0; }
-        }
-        .wwt2-note-role {
-          font-family: var(--wwt-sans); font-size: 0.72rem; font-weight: 500;
-          text-transform: uppercase; letter-spacing: 0.24em; color: rgba(255,255,255,0.55);
-          margin-top: 0.5rem;
+          .wwt-home-photo img { transition: none; }
+          .wwt-home-tile:hover .wwt-home-photo img { transform: none; }
         }
       `}</style>
     </>

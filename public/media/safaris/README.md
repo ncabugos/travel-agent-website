@@ -1,8 +1,9 @@
 # Private jet & safari imagery — drop zone
 
 These operators are seeded in `private_journeys` with copy, itineraries and
-pricing, but **no photography** — the pages render a typographic hero and skip
-the gallery until files land here.
+pricing. The safari folders hold a hero and one photo per itinerary, taken from
+each operator's public site (see `SOURCES.md`). None has gallery photos yet, so
+the pages skip the gallery until `slider-*` files land here.
 
 Source from the supplier's partner/media portal, not the public marketing site.
 
@@ -17,7 +18,8 @@ Per operator directory:
 
 - `public/media/private-jets/four-seasons-private-jet/`
 - `public/media/safaris/abercrombie-kent/`
-- `public/media/safaris/micato/`
+- `public/media/safaris/micato-safaris/`
+- `public/media/safaris/african-travel/`
 
 ## Wiring them up
 
@@ -26,10 +28,10 @@ needs to change:
 
 ```sql
 update private_journeys set
-  hero_image_url = '/media/safaris/micato/hero-2000.jpg',
+  hero_image_url = '/media/safaris/micato-safaris/hero-2000.jpg',
   slider_images  = to_jsonb(array[
-    '/media/safaris/micato/slider-1-1500.jpg',
-    '/media/safaris/micato/slider-2-1500.jpg'
+    '/media/safaris/micato-safaris/slider-1-1500.jpg',
+    '/media/safaris/micato-safaris/slider-2-1500.jpg'
   ])
 where slug = 'micato-safaris';
 ```

@@ -10,6 +10,26 @@
 
 Moved here 2026-12-07 from `components/t2/wwt2/`, `components/t2/wwt/`, `app/t2/wwt2.css` and `app/t2/[agentId]/wwt-home*.tsx`. Older notes may still use those paths.
 
+## Home page (Dec 2026)
+
+`pages/home.tsx` was simplified so wine is one trip style among several. Sections, in order:
+
+1. Hero
+2. Ways to travel: eight tiles that link to the existing pages (The Collection, Villas, Wellness,
+   Wine River Cruises, Yachts, Private Jets, Safaris, Santa Barbara). Labels match the nav.
+3. Safaris: Micato Safaris, Abercrombie & Kent and African Travel. This block is static (names,
+   lines and image paths are in the file). The safari pages read `private_journeys`.
+4. Virtuoso benefits
+5. Journal
+
+The scrollytelling sections from the June 2026 redesign (river journey, stays panels, atlas,
+villas, chapter rail, parallax, count-up) were removed with their components.
+`notes/flagship-redesign.md` describes them as history only.
+
+Safari photos are in `public/media/safaris/<slug>/`, with every source in
+`public/media/safaris/SOURCES.md`. They come from the operators' public sites. Swap in files from
+the partner portals when available.
+
 ## Santa Barbara page (Dec 2026)
 
 Goal: activity leads that Nick forwards to Gold Coast Adventure Co., and bookings for local hotels. Plan: `tasks/santa-barbara-page.md`.
