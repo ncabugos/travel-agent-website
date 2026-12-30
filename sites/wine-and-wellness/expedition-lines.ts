@@ -213,7 +213,7 @@ export const EXPEDITION_LINES: SiteLine[] = [
   {
     name: 'Intrepid Travel', slug: 'intrepid',
     tagline: 'Small boats, local company',
-    description: 'Adventure cruises with fewer than 36 people on board, led by someone who lives there.',
+    description: 'Adventure cruises with no more than 36 guests on board, led by someone who lives there.',
     hero: photo('intrepid-hero'),
     intro: {
       eyebrow: 'Intrepid Travel',
