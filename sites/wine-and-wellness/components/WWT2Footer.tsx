@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { CRUISE_TYPES, cruiseTypePath } from '@/sites/wine-and-wellness/cruise-types'
+import { MenuLink } from './MenuLink'
 import { Reveal } from './Reveal'
 import { WWT2HeadlineReveal } from './WWT2HeadlineReveal'
 
@@ -117,9 +118,9 @@ export function WWT2Footer({
               <div key={g.title} className="wwt2-foot-col">
                 <p className="wwt2-foot-col-title">{g.title}</p>
                 {g.links.map((l) => (
-                  <Link key={l.href} href={l.href} className="wwt2-foot-link">
+                  <MenuLink key={l.href} href={l.href} className="wwt2-foot-link">
                     {l.label}
-                  </Link>
+                  </MenuLink>
                 ))}
                 {g.title === 'Connect' && instagram && (
                   <a href={instagram} target="_blank" rel="noopener noreferrer" className="wwt2-foot-link">

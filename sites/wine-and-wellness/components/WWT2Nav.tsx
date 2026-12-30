@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { MenuLink } from './MenuLink'
 import { CRUISE_TYPES, cruiseTypePath } from '@/sites/wine-and-wellness/cruise-types'
 import { WWT2Mark } from './WWT2Mark'
 
@@ -135,9 +136,9 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
               <ul className="wwt2-overlay-list">
                 {g.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="wwt2-overlay-link" onClick={() => setOpen(false)}>
+                    <MenuLink href={l.href} className="wwt2-overlay-link" onNavigate={() => setOpen(false)}>
                       {l.label}
-                    </Link>
+                    </MenuLink>
                   </li>
                 ))}
               </ul>
