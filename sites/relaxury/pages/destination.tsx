@@ -25,7 +25,7 @@ interface HotelCard {
 const usable = (url: string | null | undefined) =>
   url && (url.startsWith('/') || url.includes('.supabase.co/')) ? url : null
 
-/** Josie's own six, in her order, under her names. */
+/** Josie's own picks, in her order, under her names. */
 async function pickedHotels(picks: RelaxuryHotelPick[], base: string): Promise<HotelCard[]> {
   return Promise.all(
     picks.map(async (p) => {
