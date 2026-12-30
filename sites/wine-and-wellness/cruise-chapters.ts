@@ -80,8 +80,8 @@ export const CRUISE_CHAPTERS: CruiseChapter[] = [
     image: `${MEDIA}/uniworld/uniworld-sunset-hero-2000.jpg`,
     alt: 'A river ship sailing between hills at dusk',
     focus: '50% 62%',
-    lead: 'Europe at the pace of the water. Unpack once and let the vineyards, castles and old towns come to you.',
-    body: 'River ships dock in the heart of things, so the market square is a walk and not a transfer. Mornings are for cellars and cathedrals, afternoons are for the sundeck, and dinner is poured from the hillsides you passed that day. For wine lovers, there is no better seat.',
+    lead: 'The world at the pace of the water. Unpack once and let the vineyards, temples and old towns come to you.',
+    body: 'River ships dock in the heart of things, so the market square is a walk and not a transfer. Mornings are for cellars and cathedrals, afternoons are for the sundeck, and dinner is poured from the hillsides you passed that day. For wine lovers, there is no better seat. Then follow the idea farther: a barge through Burgundy, the Nile at sunset, the Mekong, the Amazon, or the Mississippi close to home.',
     boxes: [
       {
         slug: 'viking', size: '378 to 998 guests at sea', shape: 'big', focus: '30% 50%',
@@ -89,6 +89,15 @@ export const CRUISE_CHAPTERS: CruiseChapter[] = [
       },
       { slug: 'uniworld', size: 'Boutique river ships', image: `${MEDIA}/uniworld/uniworld-seine-france.jpg` },
       { slug: 'amawaterways', size: '158 guests', focus: '55% 60%' },
+      { slug: 'tauck', size: '84 to 130 guests', focus: '40% 60%' },
+      { slug: 'riverside', size: 'Three river ships', focus: '60% 70%' },
+      { slug: 'belmond', size: '6 to 12 guests', focus: '60% 60%' },
+      { slug: 'french-country-waterways', size: '8 to 12 guests', focus: '30% 50%', image: '/sites/wine-and-wellness/cruises/river/fcwl-horizon.jpg' },
+      { slug: 'avalon-waterways', size: 'Panorama Suite ships', focus: '60% 50%' },
+      { slug: 'american-cruise-lines', size: '150 to 180 guests', focus: '55% 50%', image: '/sites/wine-and-wellness/cruises/river/american-columbia-ship.jpg' },
+      { slug: 'aqua-expeditions', size: '32 to 40 guests', focus: '62% 50%' },
+      { slug: 'heritage-line', size: '10 to 26 cabins', focus: '65% 60%' },
+      { slug: 'abercrombie-kent', size: '12 to 80 guests', shape: 'pair', focus: '45% 50%' },
     ],
   },
   {

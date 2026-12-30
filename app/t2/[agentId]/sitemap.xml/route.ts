@@ -3,6 +3,7 @@ import { getBlogPosts } from '@/lib/blog'
 import { getAgentHotelPrograms } from '@/lib/hotel-programs'
 import { getCruiseLines } from '@/lib/cruise-lines'
 import { getCruiseCollections } from '@/lib/cruise-itineraries'
+import { getRiverLines } from '@/sites/wine-and-wellness/river-lines'
 import { getPrivateJourneys } from '@/lib/private-journeys'
 import { featureAllowed, tierAllows, type Tier } from '@/lib/tier-features'
 import { canonicalUrl } from '@/lib/seo'
@@ -102,7 +103,8 @@ export async function GET(_req: Request, { params }: RouteContext) {
       priority: 0.6,
     })
   }
-  for (const cruise of cruises) {
+  const siteLines = getRiverLines(agent).filter((r) => !cruises.some((c) => c.slug === r.slug))
+  for (const cruise of [...cruises, ...siteLines]) {
     urls.push({
       loc: canonicalUrl(agent, `find-cruise/${cruise.slug}`),
       changefreq: 'monthly',
