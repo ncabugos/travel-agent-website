@@ -16,7 +16,7 @@ interface PageProps {
  */
 const STYLES: { label: string; path: string; line: string; image: string; alt: string }[] = [
   {
-    label: 'The Collection',
+    label: 'Hotels',
     path: 'book-hotel',
     line: 'Hotels and resorts booked with Virtuoso benefits.',
     image: '/media/hero%20images/four-seasons-taormina-pool-hero.jpg',
