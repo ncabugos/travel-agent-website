@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { CRUISE_TYPES, cruiseTypePath } from '@/sites/wine-and-wellness/cruise-types'
 import { Reveal } from './Reveal'
 import { WWT2HeadlineReveal } from './WWT2HeadlineReveal'
 
@@ -41,7 +42,7 @@ export function WWT2Footer({
       title: 'Journeys',
       links: [
         { label: 'Yachts', href: `${base}/yachts` },
-        { label: 'Wine River Cruises', href: `${base}/find-cruise` },
+        ...CRUISE_TYPES.map((t) => ({ label: t.label, href: `${base}/${cruiseTypePath(t.slug)}` })),
         { label: 'Private Jets', href: `${base}/private-jets` },
         { label: 'Safaris', href: `${base}/safaris` },
         { label: 'Wellness', href: `${base}/experiences` },
