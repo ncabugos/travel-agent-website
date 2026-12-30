@@ -48,6 +48,13 @@ export interface JourneyBenefit {
   icon?: string
 }
 
+/** An operator film. `url` is a YouTube or Vimeo link; the player loads on click. */
+export interface JourneyVideo {
+  url: string
+  title?: string | null
+  poster_url?: string | null
+}
+
 export type JourneyType = 'jet' | 'safari' | 'tour'
 
 export interface PrivateJourney {
@@ -62,6 +69,7 @@ export interface PrivateJourney {
   /** Photo for this operator's row on the index page. Null falls back to hero_image_url. */
   card_image_url: string | null
   slider_images: string[]
+  videos: JourneyVideo[]
   tagline: string | null
   description: string | null
   intro: JourneyIntro | null
@@ -98,6 +106,7 @@ function hydrate(row: any): PrivateJourney {
   return {
     ...row,
     slider_images: row.slider_images ?? [],
+    videos: row.videos ?? [],
     destinations: row.destinations ?? [],
     experiences: row.experiences ?? [],
     sample_journeys: row.sample_journeys ?? [],

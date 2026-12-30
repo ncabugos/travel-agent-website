@@ -16,13 +16,13 @@ Replace them with partner portal files when those are available (see README.md).
 | `african-travel/a-taste-of-south-africa.jpg` | https://africantravelinc.com/sites/default/files/Simbavati-Camp-George-elephant-web_0.png | https://africantravelinc.com/safari/a-taste-of-south-africa |
 | `african-travel/captivating-kenya.jpg` | https://africantravelinc.com/sites/default/files/Sarara_1-banner.jpg | https://africantravelinc.com/safari/captivating-kenya |
 | `african-travel/discover-rwanda.jpg` | https://africantravelinc.com/sites/default/files/Discover%20Rwanda%20Hero.jpg | https://africantravelinc.com/safari/discover-rwanda |
-| `african-travel/discover-the-wonders-of-tanzania.jpg` | https://africantravelinc.com/sites/default/files/AdobeStock_371110682-cheetah-banner_0.jpg | https://africantravelinc.com/safari/discover-the-wonders-of-tanzania |
+| `african-travel/discover-the-wonders-of-tanzania.jpg` | https://africantravelinc.com/sites/default/files/Tanzania-Hero.jpg | https://africantravelinc.com/destination/tanzania |
 | `african-travel/egypt-exclusively-yours.jpg` | https://africantravelinc.com/sites/default/files/Egypt-WEB-Abu-Simbel-AdobeStock_565584077_0.jpg | https://africantravelinc.com/safari/egypt-exclusively-yours |
 | `african-travel/essential-botswana.jpg` | https://africantravelinc.com/sites/default/files/Sable-alley-kpr-mokoro_safari-banner.jpg | https://africantravelinc.com/safari/essential-botswana |
 | `african-travel/hero-2000.jpg` | https://media.virtuoso.com/m/Images/Brochures/2631_2_22.jpg | https://www.virtuoso.com/travel/luxury-tours/tour-operators/2631/african-travel-inc |
-| `african-travel/namibia-desert-escape.jpg` | https://africantravelinc.com/sites/default/files/Wilderness%20Little%20Kulala_12.jpg | https://africantravelinc.com/safaris/featured-safaris |
+| `african-travel/namibia-desert-escape.jpg` | https://africantravelinc.com/sites/default/files/Wilderness%20Little%20Kulala_12.jpg | https://africantravelinc.com/destination/namibia |
 | `african-travel/southern-explorer.jpg` | https://africantravelinc.com/sites/default/files/Sabi-Sabi-game-drive-flip-web_0.jpg | https://africantravelinc.com/safari/southern-explorer |
-| `african-travel/the-great-migration-an-ultimate-safari.jpg` | https://africantravelinc.com/sites/default/files/GettyImages-918855102_0.jpg | https://africantravelinc.com/safari/ultimate-migration-escorted |
+| `african-travel/the-great-migration-an-ultimate-safari.jpg` | https://africantravelinc.com/sites/default/files/Nimali%20Serengeti%20-%20Tanzania%20Highlights%20Hero_0.jpg | https://africantravelinc.com/destination/tanzania |
 | `african-travel/ugandas-nile-falls-and-primates.jpg` | https://africantravelinc.com/sites/default/files/Bwindi%20Lodge_2-banner.jpg | https://africantravelinc.com/safari/Uganda-Nile-Falls-Primates |
 | `micato-safaris/african-splendour.jpg` | https://s3.amazonaws.com/cdn.micato.com/wp-content/uploads/2018/09/07204857/african-splendour-2-scaled.jpg | https://www.micato.com/luxury-african-safari/african-splendour/ |
 | `micato-safaris/botswanas-timeless-wilderness.jpg` | https://s3.amazonaws.com/cdn.micato.com/wp-content/uploads/2018/09/07204840/botswana-timeless-wilderness-scaled.jpg | https://www.micato.com/luxury-african-safari/botswana-timeless-wilderness/ |
@@ -39,3 +39,5 @@ Replace them with partner portal files when those are available (see README.md).
 | `micato-safaris/the-hemingway-wing-safari.jpg` | https://s3.amazonaws.com/cdn.micato.com/wp-content/uploads/2018/09/07234704/hemingway-wing-2.jpg | https://www.micato.com/luxury-african-safari/the-hemingway-wing-safari/ |
 | `micato-safaris/the-micato-grand-safari.jpg` | https://s3.amazonaws.com/cdn.micato.com/wp-content/uploads/2018/09/07204853/micato-grand-2-scaled.jpg | https://www.micato.com/luxury-african-safari/the-micato-grand-safari/ |
 | `micato-safaris/the-soul-of-india.jpg` | https://s3.amazonaws.com/cdn.micato.com/wp-content/uploads/2018/09/06204638/the-soul-of-india-header-1440X550-scaled.jpg | https://www.micato.com/luxury-india-tours/the-soul-of-india/ |
+| `african-travel/film-a-day-on-safari.jpg` | https://i.ytimg.com/vi/9iUhhI6uldE/maxresdefault.jpg | https://africantravelinc.com/campaigns/ati (poster frame of the YouTube film "African Travel Presents: A Day on Safari") |
+| `african-travel/film-50-years.jpg` | https://i.ytimg.com/vi/qN2SH7FjjjE/maxresdefault.jpg | https://africantravelinc.com/campaigns/ati (poster frame of the YouTube film "African Travel - 50 years of luxury safaris") |
