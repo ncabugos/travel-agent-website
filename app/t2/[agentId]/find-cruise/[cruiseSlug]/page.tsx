@@ -351,7 +351,7 @@ export default async function CruiseDetailPage({ params }: PageProps) {
               <h2 className="t2-heading" style={{ fontSize: 48, margin: 0 }}>Featured Ships</h2>
             </div>
             
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 32 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: 32 }}>
             {cruise.ships.map((ship, i) => (
               <div
                 key={i}
