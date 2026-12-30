@@ -243,7 +243,7 @@ export default async function YachtsPage({ params }: PageProps) {
                       alt={y.name}
                       fill
                       style={{ objectFit: 'cover' }}
-                      sizes="(max-width: 900px) 100vw, 56vw"
+                      sizes="(max-width: 900px) 100vw, 50vw"
                       unoptimized
                     />
                   )}
@@ -319,7 +319,7 @@ export default async function YachtsPage({ params }: PageProps) {
         }
         .t2-yacht-row {
           display: grid;
-          grid-template-columns: 1.15fr 1fr;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
           gap: clamp(32px, 4vw, 64px);
           align-items: center;
         }
@@ -329,7 +329,8 @@ export default async function YachtsPage({ params }: PageProps) {
           .t2-yacht-row[data-flip='true'] .t2-yacht-media { order: 0; }
         }
         .t2-yacht-media {
-          position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+          /* Square, so the photo stands taller than the text beside it. */
+          position: relative; aspect-ratio: 1 / 1; overflow: hidden;
           display: block; background: var(--t2-divider);
         }
         .t2-yacht-media img { transition: transform 1000ms var(--t2-ease, ease); }
