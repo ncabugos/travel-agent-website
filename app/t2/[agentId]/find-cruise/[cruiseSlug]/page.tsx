@@ -1,4 +1,4 @@
-import { withCruisePhotos } from '@/sites/wine-and-wellness/supplier-photos'
+import { withBenefitPhotos, withCruisePhotos } from '@/sites/wine-and-wellness/supplier-photos'
 import { DEFAULT_CRUISE_BENEFITS, getCruiseLine, getAllCruiseLineSlugs } from '@/lib/cruise-lines'
 import { getSupplierPromo } from '@/lib/supplier-promos'
 import { getAgentProfile } from '@/lib/suppliers'
@@ -97,9 +97,9 @@ export default async function CruiseDetailPage({ params }: PageProps) {
 
   // DB-sourced benefits, falling back to the standard Virtuoso Voyages perks so
   // every existing cruise line keeps its block until enriched in the DB.
-  const benefits = (cruise.benefits && cruise.benefits.length > 0)
+  const benefits = withBenefitPhotos((cruise.benefits && cruise.benefits.length > 0)
     ? cruise.benefits
-    : DEFAULT_CRUISE_BENEFITS
+    : DEFAULT_CRUISE_BENEFITS, cruise.slug, agent)
 
   return (
     <>

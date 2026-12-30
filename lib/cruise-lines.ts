@@ -54,6 +54,7 @@ export interface CruiseShip {
 export interface CruiseBenefit {
   title: string
   description: string
+  image?: string
 }
 
 export interface CruiseIntro {

@@ -1,5 +1,6 @@
-import type { CruiseLine } from '@/lib/cruise-lines'
+import type { CruiseBenefit, CruiseLine } from '@/lib/cruise-lines'
 import type { PrivateJourney } from '@/lib/private-journeys'
+import { CRUISE_BENEFIT_PHOTOS } from './cruise-benefit-photos'
 
 /**
  * Photos Nick chose for Wine & Wellness Travel. `cruise_lines` and
@@ -74,6 +75,13 @@ export function withCruisePhotos<T extends CruiseLine | null>(line: T, agent: Ag
     experiences: line.experiences?.map((e) => ({ ...e, image_url: cards[e.title] ?? e.image_url })),
     sample_journeys: line.sample_journeys?.map((j) => ({ ...j, image_url: cards[j.name] ?? j.image_url })),
   }
+}
+
+/** Gives each benefit card a photo from that cruise line, by card order. */
+export function withBenefitPhotos(benefits: CruiseBenefit[], slug: string, agent: AgentLayout | null): CruiseBenefit[] {
+  const photos = CRUISE_BENEFIT_PHOTOS[slug]
+  if (!photos || agent?.bespoke_layout !== 'wwt') return benefits
+  return benefits.map((b, i) => ({ ...b, image: photos[i] ?? b.image }))
 }
 
 export function withJourneyPhotos<T extends PrivateJourney | null>(journey: T, agent: AgentLayout | null): T {
