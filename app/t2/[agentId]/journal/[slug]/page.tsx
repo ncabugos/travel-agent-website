@@ -6,6 +6,7 @@ import { sanitizeRichText } from '@/lib/sanitize-html'
 import { getAgentProfile } from '@/lib/suppliers'
 import { buildMetadata } from '@/lib/seo'
 import { JsonLd, articleSchema, breadcrumbSchema } from '@/components/seo/JsonLd'
+import { JournalBookingBanner } from '@/sites/wine-and-wellness/components/JournalBookingBanner'
 import type { GalleryImage } from '@/types/index'
 import type { Metadata } from 'next'
 
@@ -213,6 +214,10 @@ export default async function T2JournalPostPage({ params }: PageProps) {
                 ))}
               </div>
             </div>
+          )}
+
+          {agent?.bespoke_layout === 'wwt' && (
+            <JournalBookingBanner post={post} base={agent.custom_domain ? '' : base} />
           )}
         </article>
 

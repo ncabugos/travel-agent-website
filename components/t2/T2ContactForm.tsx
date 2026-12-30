@@ -11,6 +11,8 @@ interface T2ContactFormProps {
   /** Arrived via /contact?intent=advisor — frames the form as a direct
    *  "connect with an advisor" request and tags the advisor email. */
   advisorIntent?: boolean
+  /** Pre-fills "Destination of Interest". The visitor can change it. */
+  destination?: string
 }
 
 const initialState: ContactFormState = {}
@@ -25,7 +27,7 @@ const initialState: ContactFormState = {}
  * `?hotel=<name>` — surfaces it as a visible chip and as a hidden
  * `hotel_name` form field that becomes the advisor email's subject tag.
  */
-export function T2ContactForm({ agentId, hotel, advisorIntent }: T2ContactFormProps) {
+export function T2ContactForm({ agentId, hotel, advisorIntent, destination }: T2ContactFormProps) {
   const [state, formAction, isPending] = useActionState(submitContactForm, initialState)
 
   if (state.success) {
@@ -94,7 +96,7 @@ export function T2ContactForm({ agentId, hotel, advisorIntent }: T2ContactFormPr
       </div>
       <T2Input name="email" type="email" placeholder="Email Address *" required style={{ marginBottom: 16 }} error={state.fieldErrors?.email} />
       <T2Input name="phone" type="tel" placeholder="Phone Number" style={{ marginBottom: 16 }} />
-      <T2Input name="destination" placeholder="Destination of Interest" style={{ marginBottom: 16 }} />
+      <T2Input name="destination" placeholder="Destination of Interest" defaultValue={destination} style={{ marginBottom: 16 }} />
       <textarea
         name="message"
         placeholder={hotel
@@ -123,6 +125,7 @@ function T2Input({
   name,
   type = 'text',
   placeholder,
+  defaultValue,
   required,
   style,
   error,
@@ -130,6 +133,7 @@ function T2Input({
   name: string
   type?: string
   placeholder: string
+  defaultValue?: string
   required?: boolean
   style?: React.CSSProperties
   error?: string
@@ -140,6 +144,7 @@ function T2Input({
         name={name}
         type={type}
         placeholder={placeholder}
+        defaultValue={defaultValue}
         required={required}
         className="t2-input"
         style={error ? { borderColor: '#C0392B' } : undefined}
