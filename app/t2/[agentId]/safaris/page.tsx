@@ -40,7 +40,7 @@ const SAFARI_FAQS: Faq[] = [
   },
   {
     q: 'Which safari company should I choose?',
-    a: 'Micato runs small groups that average 12 to 14 guests, led by a Micato Safari Director, with all gratuities included. Abercrombie & Kent runs groups of 14 to 18 with a Resident Tour Director, at lower published prices. African Travel is the most flexible, with private tailor-made itineraries as well as escorted and small group departures. All three can plan a private safari.',
+    a: 'Micato runs small groups that average 12 to 14 guests, led by a Micato Safari Director, with all gratuities included. Abercrombie & Kent limits its groups to 14, 16 or 18 guests depending on the safari, with a Resident Tour Director, at lower published prices. African Travel offers private tailor-made itineraries as well as escorted and small group departures. All three can plan a private safari.',
   },
   {
     q: 'How far in advance should I book a safari?',
