@@ -21,6 +21,30 @@ const CRUISE_PHOTOS: Record<string, Pick<CruiseLine, 'hero_image_url' | 'slider_
       `${CRUISES}/windstar-wind-surf-at-sea.jpg`,
     ],
   },
+  'star-clippers': {
+    hero_image_url: `${CRUISES}/star-clippers-royal-clipper-sailing.jpg`,
+    slider_images: [
+      `${CRUISES}/star-clippers-twin-ships.jpg`,
+      `${CRUISES}/star-clippers-royal-clipper-cliffs.jpg`,
+      `${CRUISES}/star-clippers-deck-golden-hour.jpg`,
+      '/media/cruises/star-clippers/star_clippers-hero_v2-2000.jpg',
+    ],
+  },
+}
+
+/** Photos inside a cruise line's page, by the name on each card. The copy stays in the database. */
+const CRUISE_CARD_PHOTOS: Record<string, Record<string, string>> = {
+  'star-clippers': {
+    'Royal Clipper': `${CRUISES}/star-clippers-royal-clipper.jpg`,
+    'Star Clipper': `${CRUISES}/star-clippers-star-clipper.jpg`,
+    'Star Flyer': `${CRUISES}/star-clippers-star-flyer.jpg`,
+    'The Caribbean': `${CRUISES}/star-clippers-caribbean-beach.jpg`,
+    'Life Under Sail': `${CRUISES}/star-clippers-bowsprit.jpg`,
+    'Watersports & Hidden Coves': `${CRUISES}/star-clippers-snorkel.jpg`,
+    'The Grenadines': `${CRUISES}/star-clippers-royal-clipper-cliffs.jpg`,
+    'The Greek Isles': `${CRUISES}/star-clippers-greek-fortress.jpg`,
+    'The Riviera & Corsica': `${CRUISES}/star-clippers-bandol.jpg`,
+  },
 }
 
 const JOURNEY_PHOTOS: Record<string, Pick<PrivateJourney, 'hero_image_url' | 'card_image_url' | 'slider_images'>> = {
@@ -40,7 +64,16 @@ const JOURNEY_PHOTOS: Record<string, Pick<PrivateJourney, 'hero_image_url' | 'ca
 
 export function withCruisePhotos<T extends CruiseLine | null>(line: T, agent: AgentLayout | null): T {
   if (!line || agent?.bespoke_layout !== 'wwt') return line
-  return { ...line, ...CRUISE_PHOTOS[line.slug] }
+  const swapped = { ...line, ...CRUISE_PHOTOS[line.slug] }
+  const cards = CRUISE_CARD_PHOTOS[line.slug]
+  if (!cards) return swapped
+  return {
+    ...swapped,
+    ships: line.ships?.map((s) => ({ ...s, image: cards[s.name] ?? s.image })),
+    destinations: line.destinations?.map((d) => ({ ...d, image_url: cards[d.name] ?? d.image_url })),
+    experiences: line.experiences?.map((e) => ({ ...e, image_url: cards[e.title] ?? e.image_url })),
+    sample_journeys: line.sample_journeys?.map((j) => ({ ...j, image_url: cards[j.name] ?? j.image_url })),
+  }
 }
 
 export function withJourneyPhotos<T extends PrivateJourney | null>(journey: T, agent: AgentLayout | null): T {

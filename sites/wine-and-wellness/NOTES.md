@@ -97,3 +97,20 @@ Book now opens `/contact?trip=<type>`, which fills in "Destination of Interest" 
 | `windstar-wind-surf-santorini.jpg` | `Carousel_WHERE_WILL_YOU_GO_Greece1.webp` |
 | `windstar-yacht-sunset.jpg` | `Wind-Spirit.jpg` |
 | `windstar-wind-surf-at-sea.jpg` | `SU_SEA_087.jpg` |
+
+Star Clippers photos came from starclippers.com the same day. Paths are under `https://www.starclippers.com/images/`:
+
+| File in `public/sites/wine-and-wellness/cruises/` | Source file on Star Clippers' site |
+| --- | --- |
+| `star-clippers-royal-clipper-sailing.jpg` | `our-fleet/Roya-Clipper-Sailing.png` |
+| `star-clippers-twin-ships.jpg` | `our-fleet/Twin-Tall-Ships-Across-the-Open-Sea.png` |
+| `star-clippers-royal-clipper-cliffs.jpg` | `homepage/royal-clipper-social.jpg` |
+| `star-clippers-deck-golden-hour.jpg` | `homepage/Come-Closer-to-the-Sea/fewer-guests.webp` |
+| `star-clippers-royal-clipper.jpg` | `photogallery/royal-clipper/Full_Sails.jpg` |
+| `star-clippers-star-clipper.jpg` | `photogallery/star-clipper-flyer/Full_Sail.jpg` |
+| `star-clippers-star-flyer.jpg` | `photogallery/star-clipper-flyer/At_Sea.jpg` |
+| `star-clippers-caribbean-beach.jpg` | `homepage/destinations/destinations-caribbean.webp` |
+| `star-clippers-bowsprit.jpg` | `homepage/Come-Closer-to-the-Sea/standing-on-bowsprit.webp` |
+| `star-clippers-snorkel.jpg` | `homepage/Come-Closer-to-the-Sea/water-sports-snorkel.webp` |
+| `star-clippers-greek-fortress.jpg` | `photogallery/star-clipper-flyer/Square_Sails.jpg` |
+| `star-clippers-bandol.jpg` | `photogallery/royal-clipper/Anchoring_in_Bandol.jpg`, cropped |

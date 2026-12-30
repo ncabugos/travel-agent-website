@@ -73,8 +73,8 @@ export function WWT2Virtuoso() {
     <section id="ch-virtuoso" className="wwt2-virt">
       <div className="wwt2-virt-photo">
         <Image
-          src="/media/hero%20images/four-seasons-CapFerrat-pool-hero.jpg"
-          alt="Hotel pool above the sea at Cap Ferrat"
+          src="/media/hotel-programs/featured/como-hotels/06-como-castello-del-nero.jpg"
+          alt="Sun breaking over the hills and cypress trees around a Tuscan hotel"
           fill
           sizes="100vw"
         />
