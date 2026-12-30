@@ -110,6 +110,7 @@ const WWT_FACTS: AgentSeoFacts = {
     { name: 'Virtuoso' },
     { name: 'Montecito Village Travel', url: 'https://www.montecitovillagetravel.com' },
   ],
+  favicon: '/sites/wine-and-wellness/logo/ww-icon.png',
   // Public CST from the live wineandwellnesstravel.com footer. Confirm before launch.
   identifier: 'CST #2019108-10',
 }

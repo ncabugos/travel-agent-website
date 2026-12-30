@@ -92,16 +92,25 @@ export function WWT2Footer({
       <div className="wwt2-foot">
         <div className="wwt-shell wwt2-foot-grid">
           <div className="wwt2-foot-brand">
-            <p className="wwt2-foot-name">{agencyName}</p>
             <Image
-              src="/assets/virtuoso-footer.png"
-              alt="Virtuoso Member"
-              width={595}
-              height={287}
-              className="wwt2-foot-virtuoso"
+              src="/sites/wine-and-wellness/logo/ww-seal-gold.svg"
+              alt={agencyName}
+              width={400}
+              height={400}
+              className="wwt2-foot-seal"
               unoptimized
             />
-            <p className="wwt2-foot-aff">An affiliate of Montecito Village Travel</p>
+            <div>
+              <Image
+                src="/assets/virtuoso-footer.png"
+                alt="Virtuoso Member"
+                width={595}
+                height={287}
+                className="wwt2-foot-virtuoso"
+                unoptimized
+              />
+              <p className="wwt2-foot-aff">An affiliate of Montecito Village Travel</p>
+            </div>
           </div>
 
           <nav className="wwt2-foot-nav" aria-label="Footer">
@@ -191,10 +200,12 @@ export function WWT2Footer({
           padding-bottom: clamp(3rem, 6vw, 4.5rem);
           border-bottom: 1px solid rgba(255,255,255,0.14);
         }
-        .wwt2-foot-name { font-family: var(--wwt-serif); font-size: 1.7rem; margin: 0 0 1.4rem; color: var(--wwt-on-night); }
+        /* Side by side, so the seal adds no height: the footer must fit one screen (styles.css). */
+        .wwt2-foot-brand { display: flex; align-items: center; align-self: start; gap: 1.2rem; }
+        .wwt2-foot-seal { display: block; width: 140px; height: auto; flex-shrink: 0; }
         /* Source PNG is grey for light grounds — knock it to white on the night band. */
         .wwt2-foot-virtuoso { display: block; width: 112px; height: auto; filter: brightness(0) invert(1); opacity: 0.85; }
-        .wwt2-foot-aff { font-family: var(--wwt-sans); font-weight: 300; font-size: 0.85rem; color: rgba(255,255,255,0.6); margin: 0.9rem 0 0; }
+        .wwt2-foot-aff { font-family: var(--wwt-sans); font-weight: 300; font-size: 0.85rem; color: rgba(255,255,255,0.6); margin: 0.9rem 0 0; max-width: 17ch; }
         .wwt2-foot-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
         .wwt2-foot-col { display: flex; flex-direction: column; gap: 0.85rem; }
         .wwt2-foot-col-title {
