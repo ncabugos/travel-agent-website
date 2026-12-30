@@ -9,6 +9,7 @@ import type { SupplierPromo } from '@/lib/supplier-promos'
 import { cruiseItineraryPath, templatePath } from '@/lib/tenant-paths'
 import type { BlogPost } from '@/types/index'
 import { cruiseLineCopy } from '@/sites/wine-and-wellness/cruise-line-copy'
+import { withShipStories } from '@/sites/wine-and-wellness/ship-stories'
 import { Reveal } from '@/sites/wine-and-wellness/components/Reveal'
 import { WWT2Benefits } from '@/sites/wine-and-wellness/components/WWT2Benefits'
 import { WWT2Fleet } from '@/sites/wine-and-wellness/components/WWT2Fleet'
@@ -40,7 +41,7 @@ export function CruiseLineView({
     ...(cruise.experiences ?? []).map((e) => ({ name: e.title, line: e.blurb, image: e.image_url, alt: e.title })),
     ...suites.map((s) => ({ name: s.name, line: s.blurb, image: s.image_url, alt: s.name, label: 'Where you sleep' })),
   ].filter((c) => c.image)
-  const ships = cruise.ships ?? []
+  const ships = withShipStories(cruise.slug, cruise.ships ?? [])
   const journeys = cruise.sample_journeys ?? []
 
   return (
