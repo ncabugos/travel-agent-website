@@ -2,10 +2,11 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getBlogPost, getBlogPosts, renderShortcodes } from '@/lib/blog'
+import { extractFaqs } from '@/lib/blog-faq'
 import { sanitizeRichText } from '@/lib/sanitize-html'
 import { getAgentProfile } from '@/lib/suppliers'
 import { buildMetadata } from '@/lib/seo'
-import { JsonLd, articleSchema, breadcrumbSchema } from '@/components/seo/JsonLd'
+import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
 import type { GalleryImage } from '@/types/index'
 import type { Metadata } from 'next'
 
@@ -57,6 +58,7 @@ export default async function T2JournalPostPage({ params }: PageProps) {
 
   const rawBody = agent ? renderShortcodes(post.body_html, agent) : post.body_html
   const renderedBody = sanitizeRichText(autop(rawBody))
+  const faqs = extractFaqs(renderedBody)
   const gallery: GalleryImage[] = post.gallery_images ?? []
 
   const articleSchemas = agent
@@ -77,6 +79,7 @@ export default async function T2JournalPostPage({ params }: PageProps) {
           { name: 'Journal', path: 'journal' },
           { name: post.title, path: `journal/${post.slug}` },
         ]),
+        ...(faqs.length > 0 ? [faqSchema(faqs)] : []),
       ]
     : []
 
