@@ -20,13 +20,25 @@ interface WWT2NavProps {
 }
 
 /**
- * Four Seasons-style minimal header: solid paper from load on every page — no
- * imagery ever sits behind the chrome. A single "Enquire" link sits opposite
- * the wordmark; everything else lives behind a full-screen menu, grouped into
- * columns on desktop and a single scrolling list on small screens.
+ * Header: two thin lines and "Menu" on the left, the wordmark centred, an
+ * outlined Enquire button on the right. Solid paper on every page, except over
+ * a full-bleed hero (any element with data-wwt-hero), where it is transparent
+ * with light type until the page scrolls. Everything else lives behind a
+ * full-screen menu, grouped into columns on desktop and one list on phones.
  */
 export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
   const [open, setOpen] = useState(false)
+  const [stuck, setStuck] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setStuck(window.scrollY > 24)
+    const raf = requestAnimationFrame(onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -80,8 +92,7 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
 
   return (
     <>
-      {/* Solid paper bar; transparent while the dark overlay menu is open. */}
-      <header className="wwt2-nav" data-scrolled={open ? 'false' : 'true'} data-ondark={open ? 'true' : 'false'}>
+      <header className="wwt2-nav" data-stuck={stuck ? 'true' : 'false'} data-open={open ? 'true' : 'false'}>
         <div className="wwt2-nav-inner">
           <button
             className="wwt2-nav-trigger"
@@ -90,7 +101,7 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
             data-open={open ? 'true' : 'false'}
             onClick={() => setOpen((v) => !v)}
           >
-            {/* One line at rest; the second bar rotates 90° to form a plus. */}
+            {/* Two lines at rest; they cross into an X when the menu is open. */}
             <span className="wwt2-nav-trigger-glyph" aria-hidden="true">
               <span className="wwt2-nav-trigger-bar" />
               <span className="wwt2-nav-trigger-bar" />
@@ -134,17 +145,24 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
       <style>{`
         .wwt2-nav {
           position: fixed; top: var(--eah-banner-h, 0px); left: 0; right: 0; z-index: 1700;
-          transition: background 450ms var(--wwt-ease), box-shadow 450ms var(--wwt-ease);
-          background: transparent;
-        }
-        .wwt2-nav[data-scrolled='true'] {
-          background: var(--wwt-paper);
+          background: var(--wwt-paper); color: var(--wwt-ink);
           box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+          transition: background 450ms var(--wwt-ease), color 450ms var(--wwt-ease), box-shadow 450ms var(--wwt-ease);
+        }
+        /* Over a full-bleed hero: clear bar, light type, until the page scrolls. */
+        .wwt2-page:has([data-wwt-hero]) .wwt2-nav[data-stuck='false'][data-open='false'] {
+          background: transparent; color: var(--wwt-on-night); box-shadow: none;
+          text-shadow: 0 1px 14px rgba(0,0,0,0.55);
+        }
+        /* Menu open: solid dark bar so links scroll under it cleanly. */
+        .wwt2-page .wwt2-nav[data-open='true'] {
+          background: var(--wwt-night); color: var(--wwt-on-night); box-shadow: none;
         }
         .wwt2-nav-inner {
           max-width: var(--wwt-max);
           margin: 0 auto;
-          padding: 1.4rem var(--wwt-gutter);
+          padding: 0.8rem var(--wwt-gutter);
+          min-height: 67px;
           display: grid;
           grid-template-columns: 1fr auto 1fr;
           align-items: center;
@@ -157,58 +175,55 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
           font-weight: 400;
           font-size: clamp(1.05rem, 1.6vw, 1.35rem);
           letter-spacing: 0.02em;
-          text-transform: none;
           text-decoration: none;
-          color: var(--wwt-ink);
+          color: inherit;
           white-space: nowrap;
-          transition: color 450ms var(--wwt-ease);
         }
         .wwt2-nav-trigger {
           grid-column: 1; justify-self: start;
-          display: inline-flex; align-items: center; gap: 0.7rem;
+          display: inline-flex; align-items: center; gap: 1.1rem;
+          min-height: 44px;
           background: none; border: 0; cursor: pointer; padding: 0;
-          color: var(--wwt-ink);
+          color: inherit;
         }
         .wwt2-nav-trigger-glyph {
           position: relative;
-          display: block; width: 22px; height: 22px; flex-shrink: 0;
+          display: block; width: 36px; height: 9px; flex-shrink: 0;
         }
         .wwt2-nav-trigger-bar {
-          position: absolute; left: 0; right: 0; top: 50%;
+          position: absolute; left: 0; right: 0; top: 0;
           height: 1px; background: currentColor;
-          transition: transform 500ms var(--wwt-ease);
+          transition: transform 450ms var(--wwt-ease), top 450ms var(--wwt-ease), width 450ms var(--wwt-ease);
         }
-        .wwt2-nav-trigger:hover .wwt2-nav-trigger-bar:first-child { transform: scaleX(0.7); }
-        .wwt2-nav-trigger[data-open='true'] .wwt2-nav-trigger-bar:first-child,
-        .wwt2-nav-trigger[data-open='true']:hover .wwt2-nav-trigger-bar:first-child { transform: none; }
-        .wwt2-nav-trigger[data-open='true'] .wwt2-nav-trigger-bar:last-child {
-          transform: rotate(90deg);
-        }
+        .wwt2-nav-trigger-bar:last-child { top: 8px; }
+        .wwt2-nav-trigger:hover .wwt2-nav-trigger-bar:last-child { transform: scaleX(0.7); transform-origin: left; }
+        .wwt2-nav-trigger[data-open='true'] .wwt2-nav-trigger-bar,
+        .wwt2-nav-trigger[data-open='true']:hover .wwt2-nav-trigger-bar { top: 4px; transform: rotate(45deg) scaleX(0.72); transform-origin: center; }
+        .wwt2-nav-trigger[data-open='true'] .wwt2-nav-trigger-bar:last-child,
+        .wwt2-nav-trigger[data-open='true']:hover .wwt2-nav-trigger-bar:last-child { transform: rotate(-45deg) scaleX(0.72); }
         @media (prefers-reduced-motion: reduce) {
-          .wwt2-nav-trigger-bar { transition: none; }
+          .wwt2-nav, .wwt2-nav-trigger-bar { transition: none; }
         }
         .wwt2-nav-trigger-label,
         .wwt2-nav-enquire {
           font-family: var(--wwt-sans);
-          font-size: 0.75rem; font-weight: 500;
-          text-transform: uppercase; letter-spacing: 0.22em;
-          color: var(--wwt-ink); text-decoration: none;
+          font-size: 0.8125rem; font-weight: 400;
+          text-transform: uppercase; letter-spacing: 0.16em;
+          color: inherit; text-decoration: none;
         }
         .wwt2-nav-enquire {
           grid-column: 3; justify-self: end;
-          padding-bottom: 4px; border-bottom: 1px solid var(--wwt-clay);
-          transition: border-color 350ms var(--wwt-ease), color 450ms var(--wwt-ease);
+          display: inline-flex; align-items: center;
+          min-height: 44px; padding: 0 1.6rem;
+          border: 1px solid currentColor;
+          transition: background 350ms var(--wwt-ease), color 350ms var(--wwt-ease), border-color 350ms var(--wwt-ease);
         }
-        .wwt2-nav-enquire:hover { border-color: var(--wwt-ink); }
-
-        /* Over the hero: light chrome on dark imagery */
-        .wwt2-nav[data-ondark='true'] .wwt2-nav-brand,
-        .wwt2-nav[data-ondark='true'] .wwt2-nav-trigger,
-        .wwt2-nav[data-ondark='true'] .wwt2-nav-trigger-label,
-        .wwt2-nav[data-ondark='true'] .wwt2-nav-enquire { color: var(--wwt-on-night); }
-        .wwt2-nav[data-ondark='true'] .wwt2-nav-enquire { border-color: rgba(255,255,255,0.45); }
-        /* Menu open: solid dark bar so links scroll under it cleanly. */
-        .wwt2-nav[data-ondark='true'] { background: var(--wwt-night); }
+        .wwt2-nav-enquire:hover { background: var(--wwt-ink); border-color: var(--wwt-ink); color: var(--wwt-paper); }
+        .wwt2-page:has([data-wwt-hero]) .wwt2-nav[data-stuck='false'][data-open='false'] .wwt2-nav-enquire:hover,
+        .wwt2-nav[data-open='true'] .wwt2-nav-enquire:hover {
+          background: var(--wwt-on-night); border-color: var(--wwt-on-night); color: var(--wwt-ink);
+          text-shadow: none;
+        }
 
         /* Full-screen menu. Content starts below the bar and the overlay
            scrolls, so no link can sit under the wordmark or fall off-screen. */
@@ -266,11 +281,11 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
           .wwt2-overlay-group { opacity: 1; transform: none; }
         }
 
-        /* Mobile: hamburger only + smaller centered brand; Enquire lives in the
-           overlay menu, so drop it from the bar to avoid crowding. */
+        /* Phones: lines and wordmark only. Enquire is in the menu. */
         @media (max-width: 600px) {
-          .wwt2-nav-inner { padding: 1rem var(--wwt-gutter); }
-          .wwt2-nav-enquire { display: none; }
+          .wwt2-nav-inner { padding: 0.3rem var(--wwt-gutter); min-height: 54px; gap: 0.6rem; }
+          .wwt2-nav-enquire, .wwt2-nav-trigger-label { display: none; }
+          .wwt2-nav-trigger-glyph { width: 30px; }
           .wwt2-nav-brand { font-size: 1rem; letter-spacing: 0.01em; }
         }
       `}</style>

@@ -17,9 +17,9 @@ function fmtDate(iso: string): string {
 }
 
 /**
- * The Journal — DB-driven (blog_posts). Real posts render as a three-up
- * editorial grid; when the feed is still empty, a quiet invitation stands in
- * rather than fabricated entries.
+ * Journal, from blog_posts. A centred heading and button above three portrait
+ * cards, the middle one set lower. With no posts yet, one line and a button
+ * stand in; nothing is made up.
  */
 export function WWT2Journal({ posts, base }: WWT2JournalProps) {
   const featured = posts.slice(0, 3)
@@ -28,15 +28,15 @@ export function WWT2Journal({ posts, base }: WWT2JournalProps) {
     <section id="ch-journal" className="wwt-section wwt2-journal">
       <div className="wwt-shell">
         <Reveal className="wwt2-journal-head">
-          <div className="wwt2-journal-headings">
-            <h2 className="wwt-display wwt-h1 wwt2-journal-title">Journal</h2>
-            <p className="wwt-body wwt2-journal-lede">
-              Notes on hotels, wellness resorts, wine regions and new itineraries.
-            </p>
-          </div>
-          <Link href={`${base}/journal`} className="wwt-link wwt2-journal-all">
-            All entries
-          </Link>
+          <h2 className="wwt-display italic wwt-h1 wwt2-journal-title">Journal</h2>
+          <p className="wwt-body wwt2-journal-lede">
+            Notes on hotels, wellness resorts, wine regions and new itineraries.
+          </p>
+          {featured.length > 0 && (
+            <Link href={`${base}/journal`} className="wwt-btn">
+              All entries
+            </Link>
+          )}
         </Reveal>
 
         {featured.length > 0 ? (
@@ -79,23 +79,22 @@ export function WWT2Journal({ posts, base }: WWT2JournalProps) {
 
       <style>{`
         .wwt2-journal { overflow: hidden; }
-        /* The scrolling marquee that used to crown this section was removed: its
-           track measured 6,505px inside a 1,280px viewport, and a reader only
-           ever saw partial words clipped at both edges. A standard section
-           header carries the same job without the overflow. */
-        .wwt2-journal-headings { max-width: 46ch; }
-        .wwt2-page .wwt2-journal-title { margin: 0 0 0.9rem; }
-        .wwt2-journal-lede { max-width: 44ch; margin: 0; }
-
         .wwt2-journal-head {
-          display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem;
+          display: flex; flex-direction: column; align-items: center; text-align: center;
           margin-bottom: clamp(2.5rem, 5vw, 4rem);
         }
+        .wwt2-page .wwt2-journal-title { margin: 0 0 0.9rem; }
+        .wwt2-page .wwt2-journal-lede { max-width: 44ch; margin: 0 0 1.8rem; }
 
-        .wwt2-journal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
+        /* Flex, not grid, so one or two posts sit centred. */
+        .wwt2-journal-grid {
+          --gap: clamp(1.5rem, 3vw, 2.5rem);
+          display: flex; justify-content: center; align-items: flex-start; gap: var(--gap);
+        }
+        .wwt2-journal-card { flex: 0 1 calc((100% - 2 * var(--gap)) / 3); min-width: 0; }
         .wwt2-journal-link { display: block; text-decoration: none; color: inherit; }
         .wwt2-journal-img {
-          aspect-ratio: 4 / 3; background-size: cover; background-position: center;
+          aspect-ratio: 4 / 5; background-size: cover; background-position: center;
           background-color: var(--wwt-sand); transition: filter 600ms var(--wwt-ease);
         }
         .wwt2-journal-link:hover .wwt2-journal-img { filter: brightness(1.04); }
@@ -110,14 +109,19 @@ export function WWT2Journal({ posts, base }: WWT2JournalProps) {
           color: var(--wwt-ink-soft); margin-bottom: 1.1rem; max-width: 40ch;
         }
         .wwt2-journal-empty {
-          border-top: 1px solid var(--wwt-clay); padding-top: 2.4rem;
-          display: flex; flex-direction: column; align-items: flex-start; gap: 1.8rem;
+          display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.8rem;
         }
         .wwt2-journal-empty-text {
           font-family: var(--wwt-serif); font-weight: 300; font-size: clamp(1.4rem, 2.4vw, 2rem);
-          line-height: 1.4; color: var(--wwt-ink-soft); max-width: 30ch;
+          line-height: 1.4; color: var(--wwt-ink-soft); max-width: 30ch; margin: 0;
         }
-        @media (max-width: 820px) { .wwt2-journal-grid { grid-template-columns: 1fr; gap: 2.4rem; } }
+        @media (min-width: 821px) {
+          .wwt2-journal-card:nth-child(2) { margin-top: 2.5rem; }
+        }
+        @media (max-width: 820px) {
+          .wwt2-journal-grid { flex-direction: column; align-items: stretch; gap: 2.4rem; }
+          .wwt2-journal-card { flex: none; }
+        }
       `}</style>
     </section>
   )

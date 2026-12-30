@@ -64,7 +64,6 @@ export function WWT2Footer({
         <div className="wwt2-cta-scrim" />
         <div className="wwt-shell wwt2-cta-inner">
           <Reveal>
-            <p className="wwt-eyebrow wwt2-cta-eyebrow">Begin</p>
             <WWT2HeadlineReveal
               as="h2"
               className="wwt-display wwt2-cta-title"
@@ -73,10 +72,9 @@ export function WWT2Footer({
               stagger={110}
             />
             <p className="wwt2-cta-sub">
-              One conversation is all it takes. No fees to start, no obligation — a first step
-              toward a trip planned entirely around you.
+              One conversation is all it takes. No fees to start and no obligation.
             </p>
-            <Link href={`${base}/contact`} className="wwt-btn on-night">
+            <Link href={`${base}/contact`} className="wwt-btn light">
               Start Planning
             </Link>
           </Reveal>
@@ -161,11 +159,10 @@ export function WWT2Footer({
           background: linear-gradient(180deg, rgba(0,0,0,0.62), rgba(0,0,0,0.72));
         }
         .wwt2-cta-inner { position: relative; z-index: 2; }
-        .wwt2-cta .wwt2-cta-eyebrow { color: rgba(255,255,255,0.78); }
         .wwt2-cta .wwt2-cta-title {
           color: var(--wwt-on-night);
           font-size: var(--wwt-t-hero);
-          max-width: 18ch; margin: 1.4rem auto 1.6rem;
+          max-width: 18ch; margin: 0 auto 1.6rem;
           text-wrap: balance;
           text-shadow: 0 1px 40px rgba(0,0,0,0.35);
         }

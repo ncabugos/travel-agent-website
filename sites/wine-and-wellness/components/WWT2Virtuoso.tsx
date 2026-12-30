@@ -1,19 +1,17 @@
+import Image from 'next/image'
 import { Reveal } from './Reveal'
 
-/** Virtuoso benefits: a heading and three rows separated by hairlines. */
-const PERKS: { k: string; title: string; body: string }[] = [
+/** Virtuoso benefits: a wide photo with a panel set over its lower edge. */
+const PERKS: { title: string; body: string }[] = [
   {
-    k: '01',
     title: 'Upgraded on arrival',
     body: 'A complimentary room upgrade whenever available, confirmed before you land.',
   },
   {
-    k: '02',
     title: 'A credit to spend',
     body: 'A hotel or resort credit on most stays, for the spa, dinner or the wine list.',
   },
   {
-    k: '03',
     title: 'VIP recognition',
     body: 'Daily breakfast for two, early check-in and late check-out when available, and a welcome by name.',
   },
@@ -21,64 +19,61 @@ const PERKS: { k: string; title: string; body: string }[] = [
 
 export function WWT2Virtuoso() {
   return (
-    <section id="ch-virtuoso" className="wwt-section wwt-band-alt wwt2-virt">
+    <section id="ch-virtuoso" className="wwt2-virt">
+      <div className="wwt2-virt-photo">
+        <Image
+          src="/media/hero%20images/four-seasons-CapFerrat-pool-hero.jpg"
+          alt="Hotel pool above the sea at Cap Ferrat"
+          fill
+          sizes="100vw"
+        />
+      </div>
       <div className="wwt-shell">
-        <Reveal className="wwt2-virt-head">
-          <h2 className="wwt-display wwt-h1 wwt2-virt-title">Virtuoso benefits</h2>
-          <p className="wwt-body wwt2-virt-lede">
-            As a Virtuoso member agency, we book the same rooms you find online and add upgrades,
-            credits, breakfast and VIP recognition at more than 1,400 hotels.
-          </p>
+        <Reveal className="wwt2-virt-panel">
+          <div className="wwt2-virt-head">
+            <h2 className="wwt-display wwt-h2 wwt2-virt-title">Virtuoso benefits</h2>
+            <p className="wwt-body wwt2-virt-lede">
+              As a Virtuoso member agency, we book the same rooms you find online and add upgrades,
+              credits, breakfast and VIP recognition at more than 1,400 hotels.
+            </p>
+          </div>
+          <dl className="wwt2-virt-list">
+            {PERKS.map((p) => (
+              <div key={p.title}>
+                <dt>{p.title}</dt>
+                <dd>{p.body}</dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
-
-        <div className="wwt2-virt-ledger">
-          {PERKS.map((p, i) => (
-            <Reveal key={p.k} className="wwt2-virt-row" delay={i * 110}>
-              <span className="wwt2-virt-k">{p.k}</span>
-              <h3 className="wwt-display wwt2-virt-row-title">{p.title}</h3>
-              <p className="wwt2-virt-row-body">{p.body}</p>
-            </Reveal>
-          ))}
-        </div>
       </div>
 
       <style>{`
-        .wwt2-virt-head { max-width: 58ch; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-        .wwt2-page .wwt2-virt-title { margin: 0 0 0.9rem; }
-        .wwt2-page .wwt2-virt-lede { max-width: 52ch; margin: 0; line-height: 1.75; }
-
-        .wwt2-virt-ledger { display: flex; flex-direction: column; }
-        .wwt2-virt-row {
-          display: grid; grid-template-columns: 4rem 1fr 1.4fr;
-          gap: clamp(1rem, 3vw, 3rem); align-items: baseline;
-          padding: clamp(1.4rem, 2.6vw, 2.2rem) 0;
-          border-bottom: 1px solid var(--wwt-clay);
-          position: relative;
+        .wwt2-virt { background: var(--wwt-paper); }
+        .wwt2-virt-photo { position: relative; height: clamp(260px, 44vw, 560px); background: var(--wwt-sand); }
+        .wwt2-virt-photo img { object-fit: cover; }
+        .wwt2-virt-panel {
+          position: relative; z-index: 1;
+          margin-top: calc(-1 * clamp(3rem, 11vw, 9rem));
+          background: var(--wwt-paper-2);
+          padding: clamp(2rem, 5vw, 4.5rem);
+          display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+          gap: clamp(2rem, 6vw, 6rem);
         }
-        /* Hairline draws in as the row reveals. */
-        .wwt2-virt-row::after {
-          content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
-          background: var(--wwt-ink);
-          transform: scaleX(0); transform-origin: left;
-          transition: transform 1100ms var(--wwt-ease) 200ms;
+        .wwt2-page .wwt2-virt-title { margin: 0 0 1.1rem; }
+        .wwt2-page .wwt2-virt-lede { max-width: 40ch; margin: 0; line-height: 1.75; }
+        .wwt2-virt-list { margin: 0; display: grid; gap: clamp(1.4rem, 2.6vw, 2.2rem); align-content: start; }
+        .wwt2-virt-list dt {
+          font-family: var(--wwt-sans); font-size: 0.8125rem; font-weight: 500;
+          text-transform: uppercase; letter-spacing: 0.14em; color: var(--wwt-ink);
         }
-        .wwt2-virt-row[data-inview='true']::after { transform: scaleX(1); }
-        .wwt2-virt-k {
-          font-family: var(--wwt-sans); font-size: 0.72rem; font-weight: 500;
-          letter-spacing: 0.2em; color: var(--wwt-stone);
+        .wwt2-virt-list dd {
+          margin: 0.45rem 0 0; max-width: 46ch;
+          font-family: var(--wwt-sans); font-weight: 300; font-size: 0.9375rem;
+          color: var(--wwt-ink-soft); line-height: 1.7;
         }
-        .wwt2-virt-row-title { font-size: clamp(1.25rem, 2vw, 1.7rem); margin: 0; }
-        .wwt2-virt-row-body {
-          font-family: var(--wwt-sans); font-weight: 300;
-          color: var(--wwt-ink-soft); line-height: 1.7; margin: 0;
-        }
-
-        @media (max-width: 760px) {
-          .wwt2-virt-row { grid-template-columns: 3rem 1fr; }
-          .wwt2-virt-row-body { grid-column: 2; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .wwt2-virt-row::after { transition: none; transform: scaleX(1); }
+        @media (max-width: 820px) {
+          .wwt2-virt-panel { grid-template-columns: 1fr; }
         }
       `}</style>
     </section>

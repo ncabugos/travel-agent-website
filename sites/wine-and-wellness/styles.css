@@ -108,46 +108,64 @@
   max-width: var(--wwt-measure);
 }
 
-/* ── Quiet links / buttons (Aman: understated, letter-spaced) ────────────── */
+/* ── Links and buttons: tracked capitals with a long thin arrow ───────────── */
+.wwt2-page {
+  --wwt-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 9' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M0 4.5h23M19 .5l4 4-4 4'/%3E%3C/svg%3E");
+}
 .wwt2-page .wwt-link {
-  display: inline-block;
+  display: inline-flex; align-items: center; gap: 0.9rem;
   font-family: var(--wwt-sans);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   color: var(--wwt-ink);
   text-decoration: none;
   padding-bottom: 5px;
-  border-bottom: 1px solid var(--wwt-clay);
+  border-bottom: 1px solid transparent;
   transition: border-color 350ms var(--wwt-ease), opacity 350ms var(--wwt-ease);
 }
-.wwt2-page .wwt-link:hover { border-color: var(--wwt-ink); opacity: 0.78; }
-
-.wwt2-page .wwt-link.on-night { color: var(--wwt-on-night); border-color: rgba(255,255,255,0.4); }
-.wwt2-page .wwt-link.on-night:hover { border-color: var(--wwt-on-night); }
+.wwt2-page .wwt-link:hover { border-color: currentColor; }
+.wwt2-page .wwt-link.on-night { color: var(--wwt-on-night); }
 
 .wwt2-page .wwt-btn {
-  display: inline-block;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.9rem;
   font-family: var(--wwt-sans);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   color: var(--wwt-ink);
   text-decoration: none;
-  padding: 1rem 2.4rem;
+  min-height: 56px;
+  padding: 0.6rem 2.4rem;
   border: 1px solid var(--wwt-ink);
+  border-radius: 0;
   background: transparent;
   cursor: pointer;
   transition: background 350ms var(--wwt-ease), color 350ms var(--wwt-ease);
 }
+.wwt2-page .wwt-link:not(button)::after,
+.wwt2-page .wwt-btn::after {
+  content: ''; flex-shrink: 0; width: 24px; height: 9px;
+  background: currentColor;
+  -webkit-mask: var(--wwt-arrow) center / contain no-repeat;
+  mask: var(--wwt-arrow) center / contain no-repeat;
+  transition: transform 350ms var(--wwt-ease);
+}
+.wwt2-page .wwt-link:not(button):hover::after,
+.wwt2-page .wwt-btn:hover::after { transform: translateX(4px); }
 .wwt2-page .wwt-btn:hover { background: var(--wwt-ink); color: var(--wwt-paper); }
 .wwt2-page .wwt-btn.on-night { color: var(--wwt-on-night); border-color: var(--wwt-on-night); }
 .wwt2-page .wwt-btn.on-night:hover { background: var(--wwt-on-night); color: var(--wwt-night); }
-/* Solid black block CTA — Four Seasons "BOOK NOW". */
 .wwt2-page .wwt-btn.solid { background: var(--wwt-ink); color: #fff; border-color: var(--wwt-ink); }
 .wwt2-page .wwt-btn.solid:hover { background: transparent; color: var(--wwt-ink); }
+/* White block on a dark band. */
+.wwt2-page .wwt-btn.light { background: var(--wwt-on-night); color: var(--wwt-ink); border-color: var(--wwt-on-night); }
+.wwt2-page .wwt-btn.light:hover { background: transparent; color: var(--wwt-on-night); }
+@media (prefers-reduced-motion: reduce) {
+  .wwt2-page .wwt-link:not(button)::after, .wwt2-page .wwt-btn::after { transition: none; }
+}
 
 /* ── Layout helpers ──────────────────────────────────────────────────────── */
 .wwt2-page .wwt-shell {
@@ -284,7 +302,7 @@
 .wwt2-page .wwt-sb-grid h3 { font-size: var(--wwt-t-h3); line-height: 1.2; margin-top: 1.2rem; }
 .wwt2-page .wwt-sb-grid .wwt-sb-small + h3 { margin-top: 0.2rem; }
 .wwt2-page .wwt-sb-grid .wwt-body { margin: 0.5rem 0 1rem; line-height: 1.6; }
-.wwt2-page .wwt-sb-pick { background: none; border-width: 0 0 1px; padding-inline: 0; cursor: pointer; }
+.wwt2-page .wwt-sb-pick { background: none; border-width: 0 0 1px; border-color: var(--wwt-clay); padding-inline: 0; cursor: pointer; }
 .wwt2-page .wwt-sb-pick[aria-pressed='true'] { border-color: var(--wwt-ink); }
 
 .wwt2-page .wwt-sb-intro { padding-block: clamp(3rem, 6vw, 5rem) 0; }

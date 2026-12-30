@@ -1,9 +1,9 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { getBlogPosts } from '@/lib/blog'
 import { WWT2Hero } from '@/sites/wine-and-wellness/components/WWT2Hero'
 import { WWT2Virtuoso } from '@/sites/wine-and-wellness/components/WWT2Virtuoso'
 import { WWT2Journal } from '@/sites/wine-and-wellness/components/WWT2Journal'
+import { WWT2Rail } from '@/sites/wine-and-wellness/components/WWT2Rail'
 import { Reveal } from '@/sites/wine-and-wellness/components/Reveal'
 
 interface PageProps {
@@ -102,13 +102,10 @@ const SAFARIS: { slug: string; name: string; line: string; image: string; alt: s
   },
 ]
 
-const TILE_SIZES = '(max-width: 1000px) 50vw, 25vw'
-const SAFARI_SIZES = '(max-width: 760px) 100vw, 33vw'
-
 /**
- * Wine & Wellness Travel home page. Five parts: hero, the trip styles as one
- * grid, safaris, Virtuoso benefits, journal. The closing call to action and
- * footer render from the layout. Wine is one style among eight, not the frame.
+ * Wine & Wellness Travel home page: hero, a short introduction, the trip
+ * styles, safaris, Virtuoso benefits and the journal. The closing call to
+ * action and footer render from the layout. Wine is one style among eight.
  */
 export default async function WWTHomeV2({ params }: PageProps) {
   const { agentId } = await params
@@ -120,69 +117,56 @@ export default async function WWTHomeV2({ params }: PageProps) {
       <WWT2Hero
         headline="Luxury travel,"
         headlineItalic="personally planned."
-        sub="Hotels and villas, wellness resorts, wine regions, yachts, private jets and safaris. Your advisor plans the trip and adds Virtuoso benefits to every stay."
         images={[
           '/media/hero%20images/four-seasons-taormina-pool-hero.jpg',
           '/media/hotel-programs/six-senses/Six_Senses-Featured%20Slider%201500.jpg',
           '/media/safaris/abercrombie-kent/kenya-and-tanzania-safari-adventure.jpg',
         ]}
-        primaryCta={{ label: 'Start Planning', href: `${base}/contact` }}
-        secondaryCta={{ label: 'Ways to travel', href: '#ways' }}
+        cueHref="#intro"
+        cueLabel="Scroll to the introduction"
       />
 
-      <section id="ways" className="wwt-section wwt-home-ways">
-        <div className="wwt-shell">
-          <Reveal className="wwt-home-head">
-            <h2 className="wwt-display wwt-h1">Ways to travel</h2>
-            <p className="wwt-body">
-              Choose a starting point. Most trips combine two or three of these.
-            </p>
-          </Reveal>
-          <ul className="wwt-home-tiles">
-            {STYLES.map((s) => (
-              <li key={s.path}>
-                <Link href={`${base}/${s.path}`} className="wwt-home-tile">
-                  <span className="wwt-home-photo">
-                    <Image src={s.image} alt={s.alt} fill sizes={TILE_SIZES} />
-                  </span>
-                  <span className="wwt-display wwt-home-tile-name">{s.label}</span>
-                  <span className="wwt-home-tile-line">{s.line}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section id="intro" className="wwt-band-alt wwt-home-intro">
+        <Reveal className="wwt-shell">
+          <p className="wwt-display wwt-home-intro-lede">
+            Hotels and villas, wellness resorts, wine regions, yachts, private jets and safaris.
+          </p>
+          <p className="wwt-body">
+            Your advisor plans the trip and adds Virtuoso benefits to every stay.
+          </p>
+          <Link href={`${base}/contact`} className="wwt-btn solid">
+            Start Planning
+          </Link>
+        </Reveal>
       </section>
 
-      <section className="wwt-section wwt-band-alt wwt-home-safaris">
-        <div className="wwt-shell">
-          <Reveal className="wwt-home-head wwt-home-head-split">
-            <div>
-              <h2 className="wwt-display wwt-h1">Safaris</h2>
-              <p className="wwt-body">
-                Three safari companies in Kenya, Tanzania, Botswana, South Africa and beyond. Published
-                2027 prices start at $7,895 per person.
-              </p>
-            </div>
-            <Link href={`${base}/safaris`} className="wwt-link">
-              All safaris
-            </Link>
-          </Reveal>
-          <ul className="wwt-home-safari-grid">
-            {SAFARIS.map((s) => (
-              <li key={s.slug}>
-                <Link href={`${base}/safaris/${s.slug}`} className="wwt-home-tile">
-                  <span className="wwt-home-photo wwt-home-photo-wide">
-                    <Image src={s.image} alt={s.alt} fill sizes={SAFARI_SIZES} />
-                  </span>
-                  <span className="wwt-display wwt-home-tile-name">{s.name}</span>
-                  <span className="wwt-home-tile-line">{s.line}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <WWT2Rail
+        id="ways"
+        title="Ways to travel"
+        body="Choose a starting point. Most trips combine two or three of these."
+        link={{ label: 'Start planning', href: `${base}/contact` }}
+        cards={STYLES.map((s) => ({
+          href: `${base}/${s.path}`,
+          name: s.label,
+          line: s.line,
+          image: s.image,
+          alt: s.alt,
+        }))}
+      />
+
+      <WWT2Rail
+        alt
+        title="Safaris"
+        body="Three safari companies in Kenya, Tanzania, Botswana, South Africa and beyond. Published 2027 prices start at $7,895 per person."
+        link={{ label: 'All safaris', href: `${base}/safaris` }}
+        cards={SAFARIS.map((s) => ({
+          href: `${base}/safaris/${s.slug}`,
+          name: s.name,
+          line: s.line,
+          image: s.image,
+          alt: s.alt,
+        }))}
+      />
 
       <WWT2Virtuoso />
 
@@ -192,52 +176,81 @@ export default async function WWTHomeV2({ params }: PageProps) {
 
       <style>{`
         .wwt2-page main { padding-top: 0; }
-        .wwt2-page .wwt-home-ways,
-        .wwt2-page .wwt-home-safaris { padding-block: clamp(4.5rem, 9vw, 8rem); scroll-margin-top: 4rem; }
 
-        .wwt-home-head { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-        .wwt2-page .wwt-home-head .wwt-body { margin: 0.9rem 0 0; max-width: 52ch; }
-        .wwt-home-head-split {
-          display: flex; justify-content: space-between; align-items: flex-end;
-          flex-wrap: wrap; gap: 1.5rem;
+        .wwt-home-intro { padding-block: clamp(4rem, 8vw, 7rem); text-align: center; scroll-margin-top: 4rem; }
+        .wwt2-page .wwt-home-intro-lede {
+          font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.35;
+          max-width: 30ch; margin: 0 auto;
         }
+        .wwt2-page .wwt-home-intro .wwt-body { margin: 1.4rem auto 2.4rem; max-width: 46ch; }
 
-        .wwt-home-tiles, .wwt-home-safari-grid {
-          list-style: none; margin: 0; padding: 0; display: grid;
-          gap: clamp(2.2rem, 4vw, 3.5rem) clamp(1rem, 2.2vw, 2rem);
+        .wwt-home-rail-sec { padding-block: clamp(4.5rem, 9vw, 8rem); scroll-margin-top: 4rem; }
+        /* Text lines up with the page shell; the cards run to the right edge. */
+        .wwt-home-rail {
+          display: grid; align-items: center;
+          grid-template-columns: clamp(230px, 24vw, 340px) minmax(0, 1fr);
+          gap: clamp(2rem, 4.5vw, 4.5rem);
+          padding-left: max(var(--wwt-gutter), calc((100vw - var(--wwt-max)) / 2 + var(--wwt-gutter)));
         }
-        .wwt-home-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        .wwt-home-safari-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-        .wwt-home-tile { display: block; text-decoration: none; color: inherit; }
-        .wwt-home-photo {
-          position: relative; display: block; aspect-ratio: 4 / 5;
+        .wwt2-page .wwt-home-rail-text .wwt-body { margin: 1rem 0 1.8rem; }
+        .wwt-home-rail-arrows { display: flex; gap: 0.6rem; margin-top: 2.2rem; }
+        .wwt-home-rail-arrows button {
+          width: 48px; height: 48px; display: grid; place-items: center; cursor: pointer;
+          background: none; color: var(--wwt-ink); border: 1px solid var(--wwt-ink); border-radius: 0;
+          transition: background 350ms var(--wwt-ease), color 350ms var(--wwt-ease), opacity 350ms var(--wwt-ease);
+        }
+        .wwt-home-rail-arrows button span {
+          width: 24px; height: 9px; background: currentColor;
+          -webkit-mask: var(--wwt-arrow) center / contain no-repeat;
+          mask: var(--wwt-arrow) center / contain no-repeat;
+        }
+        .wwt-home-rail-arrows button:first-child span { transform: scaleX(-1); }
+        .wwt-home-rail-arrows button:hover:not(:disabled) { background: var(--wwt-ink); color: var(--wwt-paper); }
+        .wwt-home-rail-arrows button:disabled { opacity: 0.3; cursor: default; }
+        .wwt-home-rail-track {
+          list-style: none; margin: 0; padding: 0 var(--wwt-gutter) 0 0;
+          display: flex; gap: clamp(0.75rem, 1.4vw, 1.25rem);
+          overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+          scrollbar-width: none;
+        }
+        .wwt-home-rail-track::-webkit-scrollbar { display: none; }
+        .wwt-home-rail-track li { flex: 0 0 clamp(220px, 21vw, 300px); scroll-snap-align: start; }
+        .wwt-home-card {
+          position: relative; display: block; aspect-ratio: 3 / 4.3;
           overflow: hidden; background: var(--wwt-sand);
+          color: var(--wwt-on-night); text-decoration: none;
         }
-        .wwt-home-photo-wide { aspect-ratio: 4 / 3; }
-        .wwt-home-photo img { object-fit: cover; transition: transform 900ms var(--wwt-ease); }
-        .wwt-home-tile:hover .wwt-home-photo img { transform: scale(1.04); }
-        .wwt2-page .wwt-home-tile-name {
-          display: block; font-size: var(--wwt-t-h3); line-height: 1.2; margin-top: 1.1rem;
+        .wwt-home-card img { object-fit: cover; transition: transform 900ms var(--wwt-ease); }
+        .wwt-home-card:hover img { transform: scale(1.04); }
+        .wwt-home-card-cap {
+          position: absolute; left: 0; right: 0; bottom: 0;
+          padding: 5rem 1.2rem 1.2rem;
+          background: linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0.45) 45%, transparent);
         }
-        .wwt-home-tile-line {
-          display: block; margin-top: 0.4rem; max-width: 34ch;
-          font-family: var(--wwt-sans); font-weight: 300; font-size: 0.9375rem;
-          line-height: 1.55; color: var(--wwt-ink-soft);
+        .wwt2-page .wwt-home-card-name {
+          display: block; color: var(--wwt-on-night);
+          font-size: clamp(1.3rem, 1.7vw, 1.55rem); line-height: 1.2;
+        }
+        .wwt-home-card-line {
+          display: block; margin-top: 0.4rem;
+          font-family: var(--wwt-sans); font-weight: 300; font-size: 0.8125rem;
+          line-height: 1.5; color: rgba(255,255,255,0.88);
         }
 
-        @media (max-width: 1000px) {
-          .wwt-home-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        /* Three cards or fewer share the row instead of scrolling. */
+        @media (min-width: 901px) {
+          .wwt-home-rail-track.fit li { flex: 1 1 0; min-width: 0; max-width: 340px; }
         }
-        @media (max-width: 760px) {
-          .wwt-home-safari-grid { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 480px) {
-          .wwt-home-tile-line { font-size: 0.875rem; }
+        @media (max-width: 900px) {
+          .wwt-home-rail { grid-template-columns: 1fr; padding-left: 0; gap: 2rem; }
+          .wwt-home-rail-text { padding-inline: var(--wwt-gutter); }
+          .wwt-home-rail-arrows { display: none; }
+          .wwt-home-rail-track { padding-left: var(--wwt-gutter); scroll-padding-left: var(--wwt-gutter); }
+          .wwt-home-rail-track li { flex-basis: min(72vw, 300px); }
         }
         @media (prefers-reduced-motion: reduce) {
-          .wwt-home-photo img { transition: none; }
-          .wwt-home-tile:hover .wwt-home-photo img { transform: none; }
+          .wwt-home-card img { transition: none; }
+          .wwt-home-card:hover img { transform: none; }
         }
       `}</style>
     </>
