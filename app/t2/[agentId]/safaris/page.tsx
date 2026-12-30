@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     agent,
     title: 'Luxury Safaris in Africa',
     description:
-      'Book privately guided safaris with Abercrombie & Kent and Micato Safaris across Kenya, Tanzania, Botswana and South Africa. Micato itineraries run 10 to 17 days from $20,700 per person. Same price as booking direct.',
+      'Safaris with Micato Safaris, Abercrombie & Kent and African Travel in Kenya, Tanzania, Botswana, South Africa, Rwanda and Uganda. Published 2027 itineraries run 8 to 17 days, from $7,895 per person. Same price as booking direct.',
     path: 'safaris',
   })
 }
@@ -32,19 +32,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const SAFARI_FAQS: Faq[] = [
   {
     q: 'How much does a luxury safari cost?',
-    a: 'Micato publishes its rates: 10 to 17-day itineraries run from $20,700 to $45,100 per person, including camps, privately guided game drives, internal flights and most meals. Abercrombie & Kent prices each journey individually on request. Both figures assume double occupancy.',
+    a: 'Published 2027 prices start at $7,895 per person for an 8-day small group safari in South Africa with African Travel. Abercrombie & Kent small group safaris run from $10,945 to $26,295. Micato safaris run from $21,900 for 10 days in Tanzania to $48,800 for 17 days, and include all meals, all gratuities and flights within Africa. All prices are per person sharing a room. International flights are extra.',
   },
   {
     q: 'When is the best time to see the Great Migration?',
-    a: 'July through October for the Mara River crossings in Kenya, and January through March for the calving season on the southern Serengeti plains in Tanzania. The herds move continuously, so the right camp depends on the week you travel — which is the single decision that most affects what you see.',
+    a: 'July through October for the Mara River crossings in Kenya, and January through March for the calving season on the southern Serengeti plains in Tanzania. The herds move continuously, so the right camp depends on the week you travel. That choice affects what you see more than any other.',
   },
   {
-    q: 'Abercrombie & Kent or Micato — which should I choose?',
-    a: 'Micato is the specialist: family-run, Africa and India only, privately guided throughout, and a ten-time winner of Travel+Leisure\u2019s award for the world\u2019s best safari outfitter. Abercrombie & Kent is broader, operating on all seven continents with its own lodges and riverboats under A&K Sanctuary, and is the better choice if the safari is one leg of a longer journey.',
+    q: 'Which safari company should I choose?',
+    a: 'Micato runs small groups that average 12 to 14 guests, led by a Micato Safari Director, with all gratuities included. Abercrombie & Kent limits its groups to 14, 16 or 18 guests depending on the safari, with a Resident Tour Director, at lower published prices. African Travel offers private tailor-made itineraries as well as escorted and small group departures. All three can plan a private safari.',
   },
   {
     q: 'How far in advance should I book a safari?',
-    a: 'Twelve to eighteen months for migration season. The best camps are small — often under twenty tents — and the prime weeks are held a year out, so late enquiries usually mean compromising on camp rather than on date.',
+    a: 'Twelve to eighteen months for migration season. The best camps are small, often under twenty tents, and the prime weeks are held a year out. Late enquiries usually mean compromising on camp rather than on date.',
   },
   {
     q: 'Does booking a safari through a travel advisor cost more?',
@@ -59,7 +59,7 @@ const SAFARI_STEPS = [
   },
   {
     title: 'We work backwards from the herds',
-    body: 'Which weeks, which camps, which direction the crossing runs — then two or three itineraries with real pricing.',
+    body: 'We pick the weeks and the camps first, then send two or three itineraries with real pricing.',
   },
   {
     title: 'We hold the camps while you decide',
@@ -95,7 +95,7 @@ export default async function SafarisPage({ params }: PageProps) {
             categoryServiceSchema(agent, {
               name: `Luxury Safari Booking — ${agent.agency_name}`,
               description:
-                'Privately guided luxury safari booking with Abercrombie & Kent and Micato Safaris across Kenya, Tanzania, Botswana, South Africa, Rwanda and Namibia.',
+                'Luxury safari booking with Micato Safaris, Abercrombie & Kent and African Travel in Kenya, Tanzania, Botswana, South Africa, Rwanda, Uganda and Namibia.',
               path: 'safaris',
               serviceType: 'Luxury Safari Booking',
             }),
@@ -121,8 +121,9 @@ export default async function SafarisPage({ params }: PageProps) {
         agentId={agentId}
         segment="safaris"
         eyebrow="Safari"
-        heading="Luxury safaris, privately guided."
-        intro="Abercrombie & Kent and Micato Safaris across Kenya, Tanzania, Botswana and South Africa. Your own guide and vehicle throughout, not a shared game drive. Micato's published itineraries run 10 to 17 days from $20,700 per person."
+        heading="Luxury safaris in Africa."
+        intro="Micato Safaris, Abercrombie & Kent and African Travel in Kenya, Tanzania, Botswana, South Africa and beyond. Join a small group departure or travel privately on your own dates. Published 2027 prices start at $7,895 per person."
+        heroImage={journeys.find((j) => j.hero_image_url)?.hero_image_url ?? undefined}
         ctaHref={`${base}/contact`}
         ctaLabel="Plan my safari"
         trustLine="Virtuoso member · Same price as booking direct · Reply within one business day"
