@@ -10,6 +10,7 @@ import { CRUISE_BENEFIT_PHOTOS } from './cruise-benefit-photos'
 interface AgentLayout { bespoke_layout?: string | null }
 
 const CRUISES = '/sites/wine-and-wellness/cruises'
+const SHIPS = `${CRUISES}/ships`
 const FS_JET = '/media/private-jets/four-seasons-private-jet'
 
 const CRUISE_PHOTOS: Record<string, Pick<CruiseLine, 'hero_image_url' | 'slider_images'>> = {
@@ -47,8 +48,69 @@ const CRUISE_CARD_PHOTOS: Record<string, Record<string, string>> = {
     'The Riviera & Corsica': `${CRUISES}/star-clippers-bandol.jpg`,
   },
   scenic: { 'Scenic Eclipse II': `${CRUISES}/scenic-eclipse-ii-sunset.jpg` },
-  lindblad: { 'National Geographic Explorer': `${CRUISES}/lindblad-national-geographic-explorer.jpg` },
   'holland-america': { 'Nieuw Statendam': `${CRUISES}/holland-america-nieuw-statendam.jpg` },
+  amawaterways: {
+    'AmaSiena': `${SHIPS}/amawaterways-amasiena.jpg`,
+  },
+  celebrity: {
+    'Celebrity Beyond': `${SHIPS}/celebrity-celebrity-beyond.jpg`,
+    'Celebrity Xcite': `${SHIPS}/celebrity-celebrity-xcite.jpg`,
+  },
+  cunard: {
+    'Queen Mary 2': `${SHIPS}/cunard-queen-mary-2.jpg`,
+  },
+  lindblad: {
+    'National Geographic Resolution': `${SHIPS}/lindblad-national-geographic-resolution.jpg`,
+    'National Geographic Endurance': `${SHIPS}/lindblad-national-geographic-endurance.jpg`,
+    'National Geographic Venture': `${SHIPS}/lindblad-national-geographic-venture.jpg`,
+    'National Geographic Explorer': `${CRUISES}/lindblad-national-geographic-explorer.jpg`,
+  },
+  norwegian: {
+    'Norwegian Prima': `${SHIPS}/norwegian-norwegian-prima.jpg`,
+    'Norwegian Aqua': `${SHIPS}/norwegian-norwegian-aqua.jpg`,
+    'Norwegian Luna': `${SHIPS}/norwegian-norwegian-luna.jpg`,
+    'Norwegian Viva': `${SHIPS}/norwegian-norwegian-viva.jpg`,
+    'Norwegian Bliss': `${SHIPS}/norwegian-norwegian-bliss.jpg`,
+    'Pride of America': `${SHIPS}/norwegian-pride-of-america.jpg`,
+  },
+  oceania: {
+    'Vista': `${SHIPS}/oceania-vista.jpg`,
+    'Allura': `${SHIPS}/oceania-allura.jpg`,
+  },
+  princess: {
+    'Sun Princess': `${SHIPS}/princess-sun-princess.jpg`,
+    'Star Princess': `${SHIPS}/princess-star-princess.jpg`,
+  },
+  'regent-seven-seas': {
+    'Seven Seas Prestige': `${SHIPS}/regent-seven-seas-seven-seas-prestige.jpg`,
+    'Seven Seas Splendor': `${SHIPS}/regent-seven-seas-seven-seas-splendor.jpg`,
+    'Seven Seas Grandeur': `${SHIPS}/regent-seven-seas-seven-seas-grandeur.jpg`,
+  },
+  'royal-caribbean': {
+    'Star of the Seas': `${SHIPS}/royal-caribbean-star-of-the-seas.jpg`,
+    'Legend of the Seas': `${SHIPS}/royal-caribbean-legend-of-the-seas.jpg`,
+  },
+  silversea: {
+    'Silver Nova': `${SHIPS}/silversea-silver-nova.jpg`,
+    'Silver Ray': `${SHIPS}/silversea-silver-ray.jpg`,
+  },
+  uncruise: {
+    'Wilderness Legacy': `${SHIPS}/uncruise-wilderness-legacy.jpg`,
+    'Safari Endeavour': `${SHIPS}/uncruise-safari-endeavour.jpg`,
+    'Wilderness Discoverer': `${SHIPS}/uncruise-wilderness-discoverer.jpg`,
+    'Wilderness Explorer': `${SHIPS}/uncruise-wilderness-explorer.jpg`,
+    'Safari Voyager': `${SHIPS}/uncruise-safari-voyager.jpg`,
+    'Wilderness Adventurer': `${SHIPS}/uncruise-wilderness-adventurer.jpg`,
+    'La Pinta': `${SHIPS}/uncruise-la-pinta.jpg`,
+    'Safari Explorer': `${SHIPS}/uncruise-safari-explorer.jpg`,
+    'Safari Quest': `${SHIPS}/uncruise-safari-quest.jpg`,
+  },
+  windstar: {
+    'Wind Star': `${SHIPS}/windstar-wind-star.jpg`,
+    'Star Pride': `${SHIPS}/windstar-star-pride.jpg`,
+    'Star Seeker': `${SHIPS}/windstar-star-seeker.jpg`,
+    'Star Explorer': `${SHIPS}/windstar-star-explorer.jpg`,
+  },
 }
 
 const JOURNEY_PHOTOS: Record<string, Pick<PrivateJourney, 'hero_image_url' | 'card_image_url' | 'slider_images'>> = {
