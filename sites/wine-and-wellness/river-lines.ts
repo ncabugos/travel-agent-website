@@ -1,23 +1,12 @@
-import type { CruiseLine } from '@/lib/cruise-lines'
+import { sitePhoto, SUPPLIER_LOGOS as LOGOS, type SiteLine } from './site-lines-shared'
 
 /**
- * Nine river lines on this site only (Dec 2026). `cruise_lines` is shared by
- * every advisor, so these stay out of the database. If one is added there
- * later with the same slug, the database row wins and this copy is ignored.
- * Photo sources and fact sources are in NOTES.md.
+ * Nine river lines on this site only (Dec 2026). See site-lines.ts for how they
+ * are merged in. Photo and fact sources are in NOTES.md.
  */
-interface AgentLayout { bespoke_layout?: string | null }
+const photo = sitePhoto('river')
 
-const P = '/sites/wine-and-wellness/cruises/river'
-const LOGOS = '/assets/supplier logos'
-const photo = (name: string) => `${P}/${name}.jpg`
-
-type RiverLine = Pick<CruiseLine, 'name' | 'slug' | 'tagline' | 'description'>
-  & Required<Pick<CruiseLine, 'intro' | 'benefits' | 'ships'>>
-  & Pick<CruiseLine, 'destinations' | 'experiences'>
-  & { hero: string; gallery: string[]; logos?: { white: string; black: string } }
-
-const LINES: RiverLine[] = [
+export const RIVER_LINES: SiteLine[] = [
   {
     name: 'Tauck River Cruising', slug: 'tauck',
     tagline: 'Everything arranged, nothing to sign for',
@@ -257,21 +246,3 @@ const LINES: RiverLine[] = [
     gallery: ['ak-aswan', 'ak-luxor', 'ak-ship', 'ak-dining'].map(photo),
   },
 ]
-
-const RIVER_LINES: CruiseLine[] = LINES.map(({ hero, gallery, logos, ...line }, i) => ({
-  ...line,
-  id: `wwt-${line.slug}`,
-  logo_url: logos?.black ?? null,
-  logo_url_white: logos?.white ?? null,
-  logo_url_black: logos?.black ?? null,
-  hero_image_url: hero,
-  cruise_types: ['river'],
-  highlights: [],
-  slider_images: gallery,
-  sort_order: 1000 + i,
-}))
-
-/** The lines that exist only on this site. Empty for every other advisor. */
-export function getRiverLines(agent: AgentLayout | null): CruiseLine[] {
-  return agent?.bespoke_layout === 'wwt' ? RIVER_LINES : []
-}
