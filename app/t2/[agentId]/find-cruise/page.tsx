@@ -9,7 +9,7 @@ import { featureAllowed, type Tier } from '@/lib/tier-features'
 import { buildMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { withCruisePhotos } from '@/sites/wine-and-wellness/supplier-photos'
+import FindCruiseView from '@/sites/wine-and-wellness/pages/find-cruise'
 import { LidoFindCruise } from '@/demos/lido-collective/pages/find-cruise'
 
 interface PageProps {
@@ -37,12 +37,14 @@ export default async function FindCruisePage({ params }: PageProps) {
     return <LidoFindCruise agentId={agentId} />
   }
 
-  const [cruiseLines, agent, collections] = await Promise.all([
+  // ── Wine & Wellness Travel — four chapters by type of ship ─────────────────
+  const agent = await getAgentProfile(agentId)
+  if (agent?.bespoke_layout === 'wwt') return <FindCruiseView agent={agent} />
+
+  const [allCruises, collections] = await Promise.all([
     getCruiseLines(),
-    getAgentProfile(agentId),
     getCruiseCollections(agentId),
   ])
-  const allCruises = cruiseLines.map((line) => withCruisePhotos(line, agent))
 
   // Entitlement-aware split:
   //   Base plan → curated T2CruisePartnersGrid (non-searchable list of
