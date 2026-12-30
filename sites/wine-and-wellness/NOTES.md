@@ -119,3 +119,68 @@ Star Clippers photos came from starclippers.com the same day. Paths are under `h
 | `star-clippers-snorkel.jpg` | `homepage/Come-Closer-to-the-Sea/water-sports-snorkel.webp` |
 | `star-clippers-greek-fortress.jpg` | `photogallery/star-clipper-flyer/Square_Sails.jpg` |
 | `star-clippers-bandol.jpg` | `photogallery/royal-clipper/Anchoring_in_Bandol.jpg`, cropped |
+
+## Benefit card photos on the cruise line pages (Dec 2026)
+
+The six numbered Virtuoso Voyages cards show photos from that cruise line, on this site only. The list is in `cruise-benefit-photos.ts`, in card order; `withBenefitPhotos` in `supplier-photos.ts` applies it. Paths under `/media/cruises/` were already in the shared library. The others were downloaded from each line's own site on Dec 30, 2026 and cropped to 3:2, 1200px wide or less. A new cruise line shows the shared photos until it gets an entry.
+
+Cunard and Azamara have few onboard photos, because their sites could not be downloaded from. Most of their cards show ships and ports.
+
+| File in `public/sites/wine-and-wellness/cruises/benefits/` | Source |
+| --- | --- |
+| `windstar-host.jpg` | windstarcruises.com photo library, bridge visit |
+| `windstar-reception.jpg` | windstarcruises.com photo library, bartender |
+| `windstar-credit.jpg` | windstarcruises.com photo library, Compass Rose bar |
+| `windstar-shore.jpg` | windstarcruises.com photo library, Bora Bora beach party |
+| `windstar-dining.jpg` | windstarcruises.com photo library, Amphorae dinner, Star Seeker |
+| `windstar-spa.jpg` | windstarcruises.com photo library, spa, Star Seeker |
+| `regent-seven-seas-reception.jpg` | https://www.rssc.com/sites/default/files/Explorer_LeadGen_Desktop.jpg |
+| `regent-seven-seas-dining.jpg` | https://www.rssc.com/sites/default/files/C138_EXP_Prime_7_Desktop.jpg |
+| `regent-seven-seas-spa.jpg` | https://www.rssc.com/sites/default/files/M2_Body-Beauty_1440x434.jpg |
+| `silversea-host.jpg` | https://cdn.sanity.io/images/rd0y3pad/production/2ee5bde7f94bfe74f90aa31fb775de41f669ac40-8192x5464.jpg?w=1600&q=85&fm=jpg |
+| `silversea-reception.jpg` | https://cdn.sanity.io/images/rd0y3pad/production/8f6c0d56c02945d19e12b74b5e92c1f710a1075d-5120x3415.jpg?w=1600&q=85&fm=jpg |
+| `silversea-credit.jpg` | https://cdn.sanity.io/images/rd0y3pad/production/8cfa3b7f43d453209d7905fbd70622bf88eb9b57-5120x3413.jpg?w=1600&q=85&fm=jpg |
+| `silversea-dining.jpg` | https://cdn.sanity.io/images/rd0y3pad/production/e4c0f440b075358d4ad9f978a2993042cba147ec-3800x1500.jpg?w=1600&q=85&fm=jpg |
+| `silversea-spa.jpg` | https://cdn.sanity.io/images/rd0y3pad/production/11133d65cb2a98164558aee6da77fb1f097e5e2c-5120x3415.jpg?w=1600&q=85&fm=jpg |
+| `seabourn-dining.jpg` | https://www.seabourn.com/content/sbn/us/en/onboard-experiences/activity/the-restaurant/_jcr_content/root/container/hero/image.coreimg.jpeg/1746028403663/c030-dining-onboardactivitytile-therestaurant-v1-191015-compressor.jpeg |
+| `seabourn-spa.jpg` | https://www.seabourn.com/content/sbn/us/en/onboard-experiences/activity/the-spa-at-seabourn/_jcr_content/root/container/hero/image.coreimg.jpeg/1764110755512/sbn-spa-female-massage-2864x1047.jpeg |
+| `oceania-host.jpg` | https://www.oceaniacruises.com/sites/default/files/library-736x520_0.jpg |
+| `oceania-reception.jpg` | https://www.oceaniacruises.com/sites/default/files/the-ultimate-beverage-package-right-Mobile-736x520.jpg |
+| `oceania-credit.jpg` | https://www.oceaniacruises.com/sites/default/files/bar-and-lounges-736x520.jpg |
+| `oceania-shore.jpg` | https://www.oceaniacruises.com/sites/default/files/life-on-board-Left-Mobile-736x414.jpg |
+| `oceania-dining.jpg` | https://www.oceaniacruises.com/sites/default/files/life-on-board-cusine-Left-Mobile-736x414.jpg |
+| `celebrity-spa.jpg` | https://assets.dm.rccl.com/is/image/RoyalCaribbeanCruises/celebrity/new-images/CEL-BY-yoga-2560x1440.jpg?wid=1600&fmt=jpg |
+| `holland-america-dining.jpg` | https://www.hollandamerica.com/content/hal/us/en/onboard-experiences/dining/pinnacle-grill/_jcr_content/root/container/competitorlist/image.coreimg.jpeg/1782862243494/c138-pinnacle-grill-background.jpeg |
+| `norwegian-spa.jpg` | https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--54938b4b-1adc-4f45-a891-4bd9958af12e/ncl-viva-cruise-thermal-suite-relaxation-area.jpg?quality=85&width=1600 |
+| `royal-caribbean-dining.jpg` | https://assets.dm.rccl.com/is/image/RoyalCaribbeanCruises/chops-grille-couple-wine-steak-date-night-vacation?wid=1600&fmt=jpg |
+| `lindblad-host.jpg` | https://assets.lindblad.com/transform/7feb97f7-d562-471e-a02e-c7babfd5a947/Ship-NG-Islander-II-Interior-Cove-Lounge-MR00126?io=transform:fill,width:1200,height:800 |
+| `lindblad-credit.jpg` | https://assets.lindblad.com/transform/c884f669-f7d5-40b4-900b-8097513d7a91/Ship-NG-Endurance-Resolution-Exterior-Igloo-Antarctica-ANT22-20409?io=transform:fill,width:1200,height:800 |
+| `lindblad-dining.jpg` | https://assets.lindblad.com/transform/626179a3-0273-4d57-844e-f69fc969781e/Ship-NG-Resolution-Interior-Kitchen-Galley-DV-F-309?io=transform:fill,width:3000,height:1500 |
+| `lindblad-spa.jpg` | https://assets.lindblad.com/transform/9c43bc85-ede2-434d-aa4b-cebb0a4f8d01/Ship-Delfin-III-Interior-Spa-DAC-016?io=transform:fill,width:1200,height:800 |
+| `uncruise-host.jpg` | https://uncruise.com/cdn/shop/files/UnCruise-5737.jpg?width=1600 |
+| `uncruise-reception.jpg` | https://uncruise.com/cdn/shop/files/Safari_Quest_lounge_2.jpg?width=1600 |
+| `uncruise-credit.jpg` | https://uncruise.com/cdn/shop/files/image_1_1.webp?width=1600 |
+| `uncruise-dining.jpg` | https://uncruise.com/cdn/shop/files/Sustainable_Dining.jpg?width=1600 |
+| `uncruise-spa.jpg` | https://uncruise.com/cdn/shop/files/Wellness_Fitness_Relaxation.jpg?width=1600 |
+| `princess-reception.jpg` | https://assets.princess.com/is/image/princesscruises/crown-grill-hands-toasting?wid=1600&fmt=jpg |
+| `princess-credit.jpg` | https://assets.princess.com/is/image/princesscruises/crown-grill-wine-tasting?wid=1600&fmt=jpg |
+| `princess-shore.jpg` | https://assets.princess.com/is/image/princesscruises/Kayaking-Alaska-Princess-Cruises:16x9?wid=1600&fmt=jpg |
+| `princess-dining.jpg` | https://assets.princess.com/is/image/princesscruises/crown-grill-tables?wid=1600&fmt=jpg |
+| `princess-spa.jpg` | https://assets.princess.com/is/image/princesscruises/wellness-couple-massage?wid=1600&fmt=jpg |
+| `star-clippers-host.jpg` | https://www.starclippers.com/images/photogallery/star-clipper-flyer/Bridge.jpg |
+| `star-clippers-reception.jpg` | https://www.starclippers.com/images/homepage/Come-Closer-to-the-Sea/smaller-ports.webp |
+| `star-clippers-credit.jpg` | https://www.starclippers.com/images/photogallery/star-clipper-flyer/Edwardian_Library.jpg |
+| `star-clippers-shore.jpg` | https://www.starclippers.com/images/photogallery/royal-clipper/Watersports.jpg |
+| `star-clippers-dining.jpg` | https://www.starclippers.com/images/photogallery/royal-clipper/Dining_Service.jpg |
+| `star-clippers-spa.jpg` | https://www.starclippers.com/images/photogallery/royal-clipper/Spa.jpg |
+| `explora-journeys-host.jpg` | https://dm.explorajourneys.com/is/image/ExploraProd/The-Perfect-Host-2?wid=1600&fmt=jpg |
+| `explora-journeys-reception.jpg` | https://dm.explorajourneys.com/is/image/ExploraProd/Wine-Tasting-22?wid=1600&fmt=jpg |
+| `explora-journeys-credit.jpg` | https://dm.explorajourneys.com/is/image/ExploraProd/The-Cellar-4?wid=1600&fmt=jpg |
+| `explora-journeys-shore.jpg` | https://dm.explorajourneys.com/is/image/ExploraProd/Serene-Med-KV?wid=1600&fmt=jpg |
+| `explora-journeys-dining.jpg` | https://dm.explorajourneys.com/is/image/ExploraProd/Anthology-9-1?wid=1600&fmt=jpg |
+| `explora-journeys-spa.jpg` | https://dm.explorajourneys.com/is/image/ExploraProd/Hero-17?wid=1600&fmt=jpg |
+| `viking-host.jpg` | https://assets.viking.com/is/image/viking/Living-Room-Star-Chair-Library-1:16x9-widest?wid=1600&fmt=jpg |
+| `viking-reception.jpg` | https://assets.viking.com/is/image/viking/Wintergarden-Star-Tea-Service-1:16x9-widest?wid=1600&fmt=jpg |
+| `viking-credit.jpg` | https://assets.viking.com/is/image/viking/Torshavn-Sea-Chairs-Bar-Counter-1:16x9-widest?wid=1600&fmt=jpg |
+| `viking-dining.jpg` | https://assets.viking.com/is/image/viking/Aquavit-Terrace-Sea-Table-Settings-1:16x9-widest?wid=1600&fmt=jpg |
+| `viking-spa.jpg` | https://assets.viking.com/is/image/viking/Nordic-Spa-Ocean-Ship-Thermal-Pool-RND-1:16x9-widest?wid=1600&fmt=jpg |
