@@ -1,9 +1,9 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { getBlogPosts } from '@/lib/blog'
 import { WWT2Hero } from '@/sites/wine-and-wellness/components/WWT2Hero'
 import { WWT2Virtuoso } from '@/sites/wine-and-wellness/components/WWT2Virtuoso'
 import { WWT2Journal } from '@/sites/wine-and-wellness/components/WWT2Journal'
+import { WWT2Rail } from '@/sites/wine-and-wellness/components/WWT2Rail'
 import { Reveal } from '@/sites/wine-and-wellness/components/Reveal'
 
 interface PageProps {
@@ -102,53 +102,6 @@ const SAFARIS: { slug: string; name: string; line: string; image: string; alt: s
   },
 ]
 
-const CARD_SIZES = '(max-width: 900px) 72vw, 24vw'
-
-interface RailCard {
-  href: string
-  name: string
-  line: string
-  image: string
-  alt: string
-}
-
-/** A heading and link on the left; portrait photo cards that scroll sideways on the right. */
-function Rail(props: {
-  id?: string
-  alt?: boolean
-  title: string
-  body: string
-  link: { label: string; href: string }
-  cards: RailCard[]
-}) {
-  return (
-    <section id={props.id} className={`wwt-home-rail-sec${props.alt ? ' wwt-band-alt' : ''}`}>
-      <div className="wwt-home-rail">
-        <Reveal className="wwt-home-rail-text">
-          <h2 className="wwt-display wwt-h2">{props.title}</h2>
-          <p className="wwt-body">{props.body}</p>
-          <Link href={props.link.href} className="wwt-link">
-            {props.link.label}
-          </Link>
-        </Reveal>
-        <ul className="wwt-home-rail-track">
-          {props.cards.map((c) => (
-            <li key={c.href}>
-              <Link href={c.href} className="wwt-home-card">
-                <Image src={c.image} alt={c.alt} fill sizes={CARD_SIZES} />
-                <span className="wwt-home-card-cap">
-                  <span className="wwt-display wwt-home-card-name">{c.name}</span>
-                  <span className="wwt-home-card-line">{c.line}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
 /**
  * Wine & Wellness Travel home page: hero, a short introduction, the trip
  * styles, safaris, Virtuoso benefits and the journal. The closing call to
@@ -187,7 +140,7 @@ export default async function WWTHomeV2({ params }: PageProps) {
         </Reveal>
       </section>
 
-      <Rail
+      <WWT2Rail
         id="ways"
         title="Ways to travel"
         body="Choose a starting point. Most trips combine two or three of these."
@@ -201,7 +154,7 @@ export default async function WWTHomeV2({ params }: PageProps) {
         }))}
       />
 
-      <Rail
+      <WWT2Rail
         alt
         title="Safaris"
         body="Three safari companies in Kenya, Tanzania, Botswana, South Africa and beyond. Published 2027 prices start at $7,895 per person."
@@ -240,6 +193,20 @@ export default async function WWTHomeV2({ params }: PageProps) {
           padding-left: max(var(--wwt-gutter), calc((100vw - var(--wwt-max)) / 2 + var(--wwt-gutter)));
         }
         .wwt2-page .wwt-home-rail-text .wwt-body { margin: 1rem 0 1.8rem; }
+        .wwt-home-rail-arrows { display: flex; gap: 0.6rem; margin-top: 2.2rem; }
+        .wwt-home-rail-arrows button {
+          width: 48px; height: 48px; display: grid; place-items: center; cursor: pointer;
+          background: none; color: var(--wwt-ink); border: 1px solid var(--wwt-ink); border-radius: 0;
+          transition: background 350ms var(--wwt-ease), color 350ms var(--wwt-ease), opacity 350ms var(--wwt-ease);
+        }
+        .wwt-home-rail-arrows button span {
+          width: 24px; height: 9px; background: currentColor;
+          -webkit-mask: var(--wwt-arrow) center / contain no-repeat;
+          mask: var(--wwt-arrow) center / contain no-repeat;
+        }
+        .wwt-home-rail-arrows button:first-child span { transform: scaleX(-1); }
+        .wwt-home-rail-arrows button:hover:not(:disabled) { background: var(--wwt-ink); color: var(--wwt-paper); }
+        .wwt-home-rail-arrows button:disabled { opacity: 0.3; cursor: default; }
         .wwt-home-rail-track {
           list-style: none; margin: 0; padding: 0 var(--wwt-gutter) 0 0;
           display: flex; gap: clamp(0.75rem, 1.4vw, 1.25rem);
@@ -270,9 +237,14 @@ export default async function WWTHomeV2({ params }: PageProps) {
           line-height: 1.5; color: rgba(255,255,255,0.88);
         }
 
+        /* Three cards or fewer share the row instead of scrolling. */
+        @media (min-width: 901px) {
+          .wwt-home-rail-track.fit li { flex: 1 1 0; min-width: 0; max-width: 340px; }
+        }
         @media (max-width: 900px) {
           .wwt-home-rail { grid-template-columns: 1fr; padding-left: 0; gap: 2rem; }
           .wwt-home-rail-text { padding-inline: var(--wwt-gutter); }
+          .wwt-home-rail-arrows { display: none; }
           .wwt-home-rail-track { padding-left: var(--wwt-gutter); scroll-padding-left: var(--wwt-gutter); }
           .wwt-home-rail-track li { flex-basis: min(72vw, 300px); }
         }

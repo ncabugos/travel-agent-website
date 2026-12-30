@@ -302,7 +302,7 @@
 .wwt2-page .wwt-sb-grid h3 { font-size: var(--wwt-t-h3); line-height: 1.2; margin-top: 1.2rem; }
 .wwt2-page .wwt-sb-grid .wwt-sb-small + h3 { margin-top: 0.2rem; }
 .wwt2-page .wwt-sb-grid .wwt-body { margin: 0.5rem 0 1rem; line-height: 1.6; }
-.wwt2-page .wwt-sb-pick { background: none; border-width: 0 0 1px; padding-inline: 0; cursor: pointer; }
+.wwt2-page .wwt-sb-pick { background: none; border-width: 0 0 1px; border-color: var(--wwt-clay); padding-inline: 0; cursor: pointer; }
 .wwt2-page .wwt-sb-pick[aria-pressed='true'] { border-color: var(--wwt-ink); }
 
 .wwt2-page .wwt-sb-intro { padding-block: clamp(3rem, 6vw, 5rem) 0; }

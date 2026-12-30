@@ -222,6 +222,7 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
         .wwt2-page:has([data-wwt-hero]) .wwt2-nav[data-stuck='false'][data-open='false'] .wwt2-nav-enquire:hover,
         .wwt2-nav[data-open='true'] .wwt2-nav-enquire:hover {
           background: var(--wwt-on-night); border-color: var(--wwt-on-night); color: var(--wwt-ink);
+          text-shadow: none;
         }
 
         /* Full-screen menu. Content starts below the bar and the overlay
