@@ -1,3 +1,4 @@
+import { withCruisePhotos } from '@/sites/wine-and-wellness/supplier-photos'
 import { DEFAULT_CRUISE_BENEFITS, getCruiseLine, getAllCruiseLineSlugs } from '@/lib/cruise-lines'
 import { getSupplierPromo } from '@/lib/supplier-promos'
 import { getAgentProfile } from '@/lib/suppliers'
@@ -49,10 +50,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { agentId, cruiseSlug } = await params
-  const [cruise, agent] = await Promise.all([
+  const [line, agent] = await Promise.all([
     getCruiseLine(cruiseSlug),
     getAgentProfile(agentId),
   ])
+  const cruise = withCruisePhotos(line, agent)
   if (!cruise || !agent) return {}
   const agencyName = agent.agency_name?.trim() || 'us'
   return buildMetadata({
@@ -70,12 +72,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function CruiseDetailPage({ params }: PageProps) {
   const { agentId, cruiseSlug } = await params
-  const [cruise, promo, relatedPosts, agent] = await Promise.all([
+  const [line, promo, relatedPosts, agent] = await Promise.all([
     getCruiseLine(cruiseSlug, agentId),
     getSupplierPromo('cruise_line', cruiseSlug),
     getBlogPostsBySupplier(`cruise:${cruiseSlug}`, agentId),
     getAgentProfile(agentId),
   ])
+  const cruise = withCruisePhotos(line, agent)
   if (!cruise) notFound()
 
   const base = `/t2/${agentId}`

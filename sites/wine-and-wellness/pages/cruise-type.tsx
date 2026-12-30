@@ -3,6 +3,7 @@ import { getCruiseLines } from '@/lib/cruise-lines'
 import type { AgentProfile } from '@/lib/suppliers'
 import { T2CruisePartnersGrid } from '@/components/t2/T2CruisePartnersGrid'
 import { T2LeadForm } from '@/components/t2/T2LeadForm'
+import { withCruisePhotos } from '@/sites/wine-and-wellness/supplier-photos'
 import type { CruiseTypePage } from '@/sites/wine-and-wellness/cruise-types'
 
 /** One cruise type: same hero as /find-cruise, then only the lines of that type. */
@@ -31,7 +32,7 @@ export default async function CruiseTypePageView({ agent, type }: { agent: Agent
       {/* The card badge shows the first type, so list only this page's type. */}
       <T2CruisePartnersGrid
         agentId={agent.id}
-        lines={lines.map((line) => ({ ...line, cruise_types: [type.slug] }))}
+        lines={lines.map((line) => ({ ...withCruisePhotos(line, agent), cruise_types: [type.slug] }))}
         eyebrow={type.label}
         heading={type.heading}
       />

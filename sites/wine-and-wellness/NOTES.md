@@ -78,3 +78,14 @@ The wellness page is `app/t2/[agentId]/experiences/page.tsx` (the `isWwt` branch
 Every article ends with a photo, a headline, a proof line for that type of travel and a Book now button. Copy, photos and the rules that pick the type: `booking-banners.ts`. Layout: `components/JournalBookingBanner.tsx`. It shows only when `bespoke_layout = wwt`.
 
 Book now opens `/contact?trip=<type>`, which fills in "Destination of Interest" so the enquiry email names the type of trip.
+
+## Windstar and Four Seasons jet photos (Dec 2026)
+
+`cruise_lines` and `private_journeys` are shared by every advisor. `supplier-photos.ts` swaps in Nick's photos on this site only (`bespoke_layout = wwt`). Four Seasons photos come from the advisor brochures already in `public/media/private-jets/`. Windstar photos were downloaded from windstarcruises.com on Dec 30, 2026, resized to 2400px or less:
+
+| File in `public/sites/wine-and-wellness/cruises/` | Source file on Windstar's site |
+| --- | --- |
+| `windstar-tahiti-yachts.jpg` | `S_Spirit_Breeze_Tahiti_03-Edited-2.jpg` |
+| `windstar-wind-surf-santorini.jpg` | `Carousel_WHERE_WILL_YOU_GO_Greece1.webp` |
+| `windstar-yacht-sunset.jpg` | `Wind-Spirit.jpg` |
+| `windstar-wind-surf-at-sea.jpg` | `SU_SEA_087.jpg` |

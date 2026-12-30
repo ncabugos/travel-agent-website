@@ -54,8 +54,8 @@ const STYLES: { label: string; path: string; line: string; image: string; alt: s
     label: 'Private Jets',
     path: 'private-jets',
     line: 'Group journeys by private jet, and private charter.',
-    image: '/media/private-jets/four-seasons-private-jet/african-wonders/jet/jet-exterior-a321neo-runway-sunset.jpg',
-    alt: 'Four Seasons Private Jet on the runway at sunset',
+    image: '/media/private-jets/four-seasons-private-jet/ancient-explorer/jet/window-wing-sunset.jpg',
+    alt: 'Sunset over the wing of the Four Seasons Private Jet',
   },
   {
     label: 'Safaris',
