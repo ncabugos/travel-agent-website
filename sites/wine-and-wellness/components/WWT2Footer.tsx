@@ -131,7 +131,14 @@ export function WWT2Footer({
               Privacy Policy
             </Link>
           </div>
-          <span className="wwt2-foot-base-meta">Custom-built on Elite Advisor Hub</span>
+          <a
+            href="https://www.eliteadvisorhub.com"
+            target="_blank"
+            rel="noopener"
+            className="wwt2-foot-base-link wwt2-foot-base-meta"
+          >
+            Custom-built on Elite Advisor Hub
+          </a>
         </div>
       </div>
 
