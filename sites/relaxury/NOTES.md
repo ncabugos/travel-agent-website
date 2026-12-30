@@ -241,5 +241,7 @@ Josie sent her own six hotels for Italy, Greece, Patagonia and Japan. They are i
 - The same migration replaced the cover photos for Baglioni Hotel Luna, Awasi Patagonia, Mykonos Grand and Il San
   Pietro di Positano.
 - Room counts left blank: Pristine (its site says 6 in one place and 8 in another) and Korinkyo (not on its site).
+- Italy has seven: Josie asked for Castiglion del Bosco (Montalcino, Tuscany) on top of her six. It was already in
+  the directory. It sits after Florence.
 - Blog page: Josie wants one, after launch.
 - Launch day asked for: Tuesday, January 5, 2027.

@@ -34,7 +34,7 @@ export interface RelaxuryDestination {
   faqs: RelaxuryFaq[]
   /** Which rows of `luxury_hotels` belong to this destination. */
   hotels: { country?: string; regions?: string[] }
-  /** Josie's own six, in her order. When set, these are shown instead of the `hotels` filter. */
+  /** Josie's own picks, in her order. When set, these are shown instead of the `hotels` filter. */
   hotelPicks?: RelaxuryHotelPick[]
   image: string
   imageAlt: string
@@ -66,6 +66,7 @@ export const RELAXURY_DESTINATIONS: RelaxuryDestination[] = [
     hotelPicks: [
       { name: 'Hotel de la Ville', place: 'Rome', slug: 'hotel-de-la-ville-a-rocco-forte-hotel-italy' },
       { name: 'Hotel Savoy', place: 'Florence', slug: 'hotel-savoy-a-rocco-forte-hotel-italy' },
+      { name: 'Castiglion del Bosco', place: 'Montalcino, Tuscany', slug: 'castiglion-del-bosco-a-rosewood-hotel-italy' },
       { name: 'Baglioni Hotel Luna', place: 'Venice', slug: 'baglioni-hotel-luna-italy' },
       { name: 'Il San Pietro di Positano', place: 'Amalfi Coast', slug: 'il-san-pietro-di-positano-italy' },
       { name: 'Caruso', place: 'Ravello, Amalfi Coast', slug: 'caruso-a-belmond-hotel-amalfi-coast-italy' },
