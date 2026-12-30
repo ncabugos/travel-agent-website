@@ -8,6 +8,7 @@ import {
   JsonLd, faqSchema, categoryServiceSchema, itemListSchema, breadcrumbSchema,
 } from '@/components/seo/JsonLd'
 import { buildMetadata } from '@/lib/seo'
+import { withJourneyPhotos } from '@/sites/wine-and-wellness/supplier-photos'
 import type { Metadata } from 'next'
 
 interface PageProps {
@@ -73,10 +74,11 @@ const JET_STEPS = [
 
 export default async function PrivateJetsPage({ params }: PageProps) {
   const { agentId } = await params
-  const [journeys, agent] = await Promise.all([
+  const [sharedJourneys, agent] = await Promise.all([
     getPrivateJourneys('jet'),
     getAgentProfile(agentId),
   ])
+  const journeys = sharedJourneys.map((j) => withJourneyPhotos(j, agent))
   const base = `/t2/${agentId}`
 
   return (

@@ -3,6 +3,7 @@ import { getPrivateJourney, getPrivateJourneySlugs } from '@/lib/private-journey
 import { getAgentProfile } from '@/lib/suppliers'
 import { T2JourneyDetail } from '@/components/t2/T2JourneyDetail'
 import { buildMetadata } from '@/lib/seo'
+import { withJourneyPhotos } from '@/sites/wine-and-wellness/supplier-photos'
 import type { Metadata } from 'next'
 
 interface PageProps {
@@ -36,7 +37,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function PrivateJetDetailPage({ params }: PageProps) {
   const { agentId, journeySlug } = await params
-  const journey = await getPrivateJourney(journeySlug)
+  const [shared, agent] = await Promise.all([
+    getPrivateJourney(journeySlug),
+    getAgentProfile(agentId),
+  ])
+  const journey = withJourneyPhotos(shared, agent)
   if (!journey || journey.journey_type !== 'jet') notFound()
 
   return (
