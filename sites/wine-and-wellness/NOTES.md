@@ -45,6 +45,10 @@ Safari photos are in `public/media/safaris/<slug>/`, with every source in
 `public/media/safaris/SOURCES.md`. They come from the operators' public sites. Swap in files from
 the partner portals when available.
 
+## Logo (Dec 2026)
+
+Nick's W mark is `components/WWT2Mark.tsx` (takes the text color). The header shows the mark and name, then the mark alone after scrolling and on phones. The footer shows the gold seal and the browser tab shows `ww-icon.png`, both in `public/sites/wine-and-wellness/logo/`.
+
 ## Cruise types (Dec 2026)
 
 The menu and footer have the same four groups. Cruises lists Yachts, then River, Ocean and Expedition Cruises from `cruise-types.ts`. Each has a page at

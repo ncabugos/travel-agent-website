@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { CRUISE_TYPES, cruiseTypePath } from '@/sites/wine-and-wellness/cruise-types'
+import { WWT2Mark } from './WWT2Mark'
 
 interface NavLink {
   label: string
@@ -21,7 +22,8 @@ interface WWT2NavProps {
 }
 
 /**
- * Header: two thin lines and "Menu" on the left, the wordmark centred, an
+ * Header: two thin lines and "Menu" on the left, the W mark and name centred
+ * (the mark alone once the page scrolls, and on phones), an
  * outlined Enquire button on the right. Solid paper on every page, except over
  * a full-bleed hero (any element with data-wwt-hero), where it is transparent
  * with light type until the page scrolls. Everything else lives behind a
@@ -111,8 +113,9 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
             <span className="wwt2-nav-trigger-label">{open ? 'Close' : 'Menu'}</span>
           </button>
 
-          <Link href={base} className="wwt2-nav-brand" onClick={() => setOpen(false)}>
-            {agencyName}
+          <Link href={base} className="wwt2-nav-brand" aria-label={agencyName} onClick={() => setOpen(false)}>
+            <WWT2Mark className="wwt2-nav-mark" />
+            <span className="wwt2-nav-name">{agencyName}</span>
           </Link>
 
           <Link href={`${base}/contact`} className="wwt2-nav-enquire">
@@ -173,6 +176,8 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
         .wwt2-nav-brand {
           grid-column: 2;
           justify-self: center;
+          display: inline-flex; align-items: center;
+          min-height: 44px;
           font-family: var(--wwt-serif);
           font-weight: 400;
           font-size: clamp(1.05rem, 1.6vw, 1.35rem);
@@ -180,6 +185,15 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
           text-decoration: none;
           color: inherit;
           white-space: nowrap;
+        }
+        .wwt2-nav-mark { display: block; height: 38px; width: auto; flex-shrink: 0; }
+        .wwt2-nav-name {
+          max-width: 20rem; padding-left: 0.9rem; overflow: hidden;
+          transition: max-width 450ms var(--wwt-ease), padding 450ms var(--wwt-ease), opacity 300ms var(--wwt-ease);
+        }
+        .wwt2-nav[data-stuck='true'][data-open='false'] .wwt2-nav-name { max-width: 0; padding-left: 0; opacity: 0; }
+        .wwt2-page:has([data-wwt-hero]) .wwt2-nav[data-stuck='false'][data-open='false'] .wwt2-nav-mark {
+          filter: drop-shadow(0 1px 7px rgba(0,0,0,0.45));
         }
         .wwt2-nav-trigger {
           grid-column: 1; justify-self: start;
@@ -204,7 +218,7 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
         .wwt2-nav-trigger[data-open='true'] .wwt2-nav-trigger-bar:last-child,
         .wwt2-nav-trigger[data-open='true']:hover .wwt2-nav-trigger-bar:last-child { transform: rotate(-45deg) scaleX(0.72); }
         @media (prefers-reduced-motion: reduce) {
-          .wwt2-nav, .wwt2-nav-trigger-bar { transition: none; }
+          .wwt2-nav, .wwt2-nav-trigger-bar, .wwt2-nav-name { transition: none; }
         }
         .wwt2-nav-trigger-label,
         .wwt2-nav-enquire {
@@ -283,12 +297,13 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
           .wwt2-overlay-group { opacity: 1; transform: none; }
         }
 
-        /* Phones: lines and wordmark only. Enquire is in the menu. */
+        /* Phones: lines and mark only. Enquire is in the menu. */
         @media (max-width: 600px) {
           .wwt2-nav-inner { padding: 0.3rem var(--wwt-gutter); min-height: 54px; gap: 0.6rem; }
           .wwt2-nav-enquire, .wwt2-nav-trigger-label { display: none; }
           .wwt2-nav-trigger-glyph { width: 30px; }
-          .wwt2-nav-brand { font-size: 1rem; letter-spacing: 0.01em; }
+          .wwt2-nav-name { display: none; }
+          .wwt2-nav-mark { height: 32px; }
         }
       `}</style>
     </>
