@@ -14,13 +14,28 @@ Moved here 2026-12-07 from `components/t2/wwt2/`, `components/t2/wwt/`, `app/t2/
 
 `pages/home.tsx` was simplified so wine is one trip style among several. Sections, in order:
 
-1. Hero
-2. Ways to travel: eight tiles that link to the existing pages (The Collection, Villas, Wellness,
-   Wine River Cruises, Yachts, Private Jets, Safaris, Santa Barbara). Labels match the nav.
-3. Safaris: Micato Safaris, Abercrombie & Kent and African Travel. This block is static (names,
-   lines and image paths are in the file). The safari pages read `private_journeys`.
-4. Virtuoso benefits
-5. Journal
+1. Hero: full-screen photos, two-line headline low in the frame, scroll cue.
+2. Introduction: one sentence, one line, Start Planning button.
+3. Ways to travel: heading and link on the left, eight portrait cards that scroll sideways (The
+   Collection, Villas, Wellness, Wine River Cruises, Yachts, Private Jets, Safaris, Santa Barbara).
+   Labels match the nav.
+4. Safaris: same layout with Micato Safaris, Abercrombie & Kent and African Travel. This block is
+   static (names, lines and image paths are in the file). The safari pages read `private_journeys`.
+5. Virtuoso benefits: wide photo with a panel over its lower edge.
+6. Journal: centred heading and button, up to three portrait cards.
+
+Layout reference (Dec 2026): miravalresorts.com, at Nick's request. Only the layout was taken: the
+header (two lines and Menu, outlined Enquire, clear over the hero), the hero, the card rails, the
+panel over a photo, and square buttons with a long arrow. Colours and fonts are unchanged
+(`--wwt-*` tokens, Cormorant and Inter), and no Miraval photos or wording are used.
+
+The header is transparent only on pages that contain an element with `data-wwt-hero` (the home
+hero today) and turns solid once the page scrolls. Every other page keeps the solid bar. To give
+another page the clear header, put `data-wwt-hero` on its full-bleed dark hero and remove that
+page's top offset.
+
+`.wwt-btn` and `.wwt-link` in `styles.css` add the arrow on every bespoke page. Shared t2 pages
+(safaris, hotels, contact and so on) still use the shared t2 buttons.
 
 The scrollytelling sections from the June 2026 redesign (river journey, stays panels, atlas,
 villas, chapter rail, parallax, count-up) were removed with their components.
