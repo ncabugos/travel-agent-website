@@ -219,14 +219,19 @@ const SHIP_STORIES: Record<string, Record<string, Story>> = {
   },
 }
 
+/** Ships in the shared table that Nick asked to leave off this site. */
+const HIDDEN: Record<string, string[]> = { uniworld: ['S.S. Sacy'] }
+/** Ships the line has renamed since the shared table was filled in. */
+const RENAMED: Record<string, string> = { 'River Beatrice': 'S.S. Beatrice' }
+
 /** Swaps the shared descriptions for the stories above. A ship without one keeps what it has. */
 export function withShipStories(slug: string, ships: CruiseShip[]): CruiseShip[] {
   const stories = SHIP_STORIES[slug]
   if (!stories) return ships
-  return ships.map((ship) => {
+  return ships.filter((ship) => !HIDDEN[slug]?.includes(ship.name)).map((ship) => {
     const found = stories[ship.name]
     if (!found) return ship
     const [figure, story] = found
-    return { ...ship, description: figure ? `${figure} — ${story}` : story }
+    return { ...ship, name: RENAMED[ship.name] ?? ship.name, description: figure ? `${figure} — ${story}` : story }
   })
 }
