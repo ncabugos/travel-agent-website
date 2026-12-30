@@ -34,7 +34,7 @@ insert into public.luxury_hotels (
   $q$Tucson$q$, $q$Arizona$q$, $q$United States$q$, $q$Tucson$q$,
   $q$Hyatt Hotels Corporation$q$, $q$Hotel or Resort$q$, 145, $q$Indigenous$q$,
   $q$Zen$q$, array[$q$Adventure$q$, $q$Seclusion$q$, $q$Wellness$q$],
-  $q$Miraval Arizona is an all-inclusive wellness resort for adults on 400 acres of Sonoran Desert near Tucson. A stay includes meals, a daily schedule of yoga, fitness, hiking and meditation, use of the Life in Balance Spa, and a resort credit for spa treatments and private sessions. A shared shuttle from Tucson International Airport is included, and the resort is gratuity-free.$q$,
+  $q$Miraval Arizona is a wellness resort for adults on 400 acres of Sonoran Desert near Tucson. A stay includes all meals, a daily schedule of yoga, fitness, hiking and meditation, use of the Life in Balance Spa, and a resort credit for spa treatments and private sessions. A shared shuttle from Tucson International Airport is included, and the resort is gratuity-free.$q$,
   $q$/media/wellness/miraval/miraval-arizona.jpg$q$,
   $q$https://www.virtuoso.com/hotels/6163665/miraval-arizona-resort-spa$q$, true, 1818
 ),
@@ -43,7 +43,7 @@ insert into public.luxury_hotels (
   $q$Austin$q$, $q$Texas$q$, $q$United States$q$, null,
   $q$Hyatt Hotels Corporation$q$, $q$Hotel or Resort$q$, 121, $q$Contemporary$q$,
   $q$Zen$q$, array[$q$Adventure$q$, $q$Seclusion$q$, $q$Wellness$q$],
-  $q$Miraval Austin is an all-inclusive wellness resort for adults in the Texas Hill Country, near the Balcones Canyonlands Preserve. A stay includes meals, a daily schedule of wellbeing classes, use of the Life in Balance Spa, and a resort credit for spa treatments and private sessions. The resort has its own farm, runs a shared shuttle from Austin-Bergstrom International Airport, and is gratuity-free.$q$,
+  $q$Miraval Austin is a wellness resort for adults in the Texas Hill Country, near the Balcones Canyonlands Preserve. A stay includes all meals, a daily schedule of wellbeing classes, use of the Life in Balance Spa, and a resort credit for spa treatments and private sessions. The resort has its own farm, runs a shared shuttle from Austin-Bergstrom International Airport, and is gratuity-free.$q$,
   $q$/media/wellness/miraval/miraval-austin.jpg$q$,
   $q$https://www.virtuoso.com/hotels/16050866/miraval-austin$q$, true, 1819
 ),

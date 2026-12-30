@@ -67,7 +67,7 @@ const WELLNESS_BRANDS: { slug: string; focus: string; image: string }[] = [
 ]
 
 /**
- * All-inclusive wellness resort brands. These are not preferred-partner
+ * Wellness resort brands. These are not preferred-partner
  * programmes, so they have no `hotel_programs` row: each resort is a row in
  * `luxury_hotels` and the card links to the resort pages. The list is
  * intersected with the live directory below, so a resort that is deactivated
@@ -77,13 +77,16 @@ const WELLNESS_BRANDS: { slug: string; focus: string; image: string }[] = [
  */
 const WELLNESS_RESORT_BRANDS: {
   name: string
+  /** Short brand name, used in the section heading and intro. */
+  short: string
   focus: string
   image: string
   resorts: { slug: string; label: string }[]
 }[] = [
   {
     name: 'Miraval Resorts & Spas',
-    focus: 'All-inclusive wellness resorts for adults. Meals, daily classes, and a resort credit for spa treatments and private sessions are part of the stay.',
+    short: 'Miraval',
+    focus: 'Wellness resorts for adults. The rate includes meals, daily classes, gratuities, and a resort credit for spa treatments and private sessions.',
     image: '/media/wellness/miraval/miraval-arizona.jpg',
     resorts: [
       { slug: 'miraval-arizona-resort-spa-united-states', label: 'Arizona' },
@@ -94,6 +97,7 @@ const WELLNESS_RESORT_BRANDS: {
   },
   {
     name: 'Canyon Ranch',
+    short: 'Canyon Ranch',
     focus: 'All-inclusive wellness resorts with physicians, nutritionists, and exercise experts on staff. Canyon Ranch Tucson holds Three Michelin Keys.',
     image: '/media/wellness/canyon-ranch/canyon-ranch-tucson-fire-pit.jpg',
     resorts: [
@@ -232,6 +236,7 @@ export default async function ExperiencesPage({ params }: PageProps) {
       ),
     ])
     const resortBrandsLive = resortBrands.filter((b) => b.resorts.length > 0)
+    const resortBrandNames = resortBrandsLive.map((b) => b.short).join(' and ')
     const bySlug = new Map(programs.map((p) => [p.slug, p]))
     const houses = WELLNESS_BRANDS.flatMap((h) => {
       const program = bySlug.get(h.slug)
@@ -262,7 +267,7 @@ export default async function ExperiencesPage({ params }: PageProps) {
               ...(resortBrandsLive.length > 0
                 ? [
                     itemListSchema(agent, {
-                      name: 'All-inclusive wellness resorts',
+                      name: 'Wellness resorts',
                       path: 'experiences',
                       items: resortBrandsLive.flatMap((b) =>
                         b.resorts.map((r) => ({
@@ -374,17 +379,18 @@ export default async function ExperiencesPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* ── All-inclusive wellness resorts ───────────────────────────── */}
+        {/* ── Wellness resorts: Miraval and Canyon Ranch ───────────────── */}
         {resortBrandsLive.length > 0 && (
           <section className="t2-section" style={{ paddingTop: 0 }}>
             <div style={{ textAlign: 'center', maxWidth: 680, margin: '0 auto clamp(48px, 6vw, 76px)' }}>
               <h2 className="t2-heading t2-heading-lg" style={{ margin: 0 }}>
-                All-inclusive wellness resorts
+                {resortBrandNames}
               </h2>
               <p className="t2-body" style={{ marginTop: 22 }}>
-                Miraval and Canyon Ranch are Virtuoso hotels. A stay booked through us carries
-                Virtuoso amenities, such as an upgrade when available and a credit to spend at the
-                resort. We confirm what applies to your dates.
+                Wellness resorts where meals and daily classes are part of the rate. These resorts
+                are Virtuoso hotels, so a stay booked through us carries Virtuoso amenities, such
+                as an upgrade when available and a credit to spend at the resort. We confirm what
+                applies to your dates.
               </p>
             </div>
 
