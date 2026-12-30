@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { T2BenefitsGrid } from '@/components/t2/T2BenefitsGrid'
 import { T2HotelGallery } from '@/components/t2/T2HotelGallery'
 import { T2LeadForm } from '@/components/t2/T2LeadForm'
+import { T2VideoFilm } from '@/components/t2/T2VideoFilm'
 import { formatFromPrice, type PrivateJourney } from '@/lib/private-journeys'
 
 interface Props {
@@ -222,6 +223,17 @@ export function T2JourneyDetail({ journey: j, agentId, indexHref, indexLabel }: 
         />
       )}
 
+      {/* ── Films ──────────────────────────────────────────────────────── */}
+      {j.videos.map((v) => (
+        <T2VideoFilm
+          key={v.url}
+          videoUrl={v.url}
+          posterUrl={v.poster_url ?? j.hero_image_url}
+          eyebrow="Film"
+          heading={v.title ?? undefined}
+        />
+      ))}
+
       {/* ── What we add ────────────────────────────────────────────────── */}
       {j.benefits.length > 0 && (
         <T2BenefitsGrid
@@ -234,7 +246,7 @@ export function T2JourneyDetail({ journey: j, agentId, indexHref, indexLabel }: 
       {/* ── Enquiry ────────────────────────────────────────────────────── */}
       <T2LeadForm
         agentId={agentId}
-        heading={isCharter ? 'Request a charter quote' : `Plan a ${j.name} journey`}
+        heading={isCharter ? 'Request a charter quote' : `Plan ${/^[aeiou]/i.test(j.name) ? 'an' : 'a'} ${j.name} journey`}
         subheading={
           isCharter
             ? `Tell us the route, the dates and the number of passengers. We'll come back with aircraft options and a price.`
