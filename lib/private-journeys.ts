@@ -59,6 +59,8 @@ export interface PrivateJourney {
   logo_url_white: string | null
   logo_url_black: string | null
   hero_image_url: string | null
+  /** Photo for this operator's row on the index page. Null falls back to hero_image_url. */
+  card_image_url: string | null
   slider_images: string[]
   tagline: string | null
   description: string | null

@@ -67,12 +67,13 @@ export function T2JourneyIndex({
             {journeys.map((j) => {
               const price = formatFromPrice(j.price_from_usd)
               const count = j.sample_journeys.length
+              const cardImage = j.card_image_url ?? j.hero_image_url
               return (
                 <Link key={j.slug} href={`${base}/${segment}/${j.slug}`} className="t2-jindex-card">
-                  <div className="t2-jindex-media" data-photo={j.hero_image_url ? 'true' : 'false'}>
-                    {j.hero_image_url ? (
+                  <div className="t2-jindex-media" data-photo={cardImage ? 'true' : 'false'}>
+                    {cardImage ? (
                       <Image
-                        src={j.hero_image_url}
+                        src={cardImage}
                         alt={j.name}
                         fill
                         style={{ objectFit: 'cover' }}
