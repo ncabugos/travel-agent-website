@@ -194,3 +194,49 @@ The shared ship cards for these three showed a railway timetable, a museum repor
 | `scenic-eclipse-ii-sunset.jpg` | scenic.cruises, Scenic Eclipse II page, `scenic_eclipse_ii_sunset_australia_1400x700` |
 | `lindblad-national-geographic-explorer.jpg` | expeditions.com, National Geographic Explorer page, `Ship-NG-Explorer-Exterior-EXP122a` |
 | `holland-america-nieuw-statendam.jpg` | hollandamerica.com, Nieuw Statendam page, `c134-nieuw-statendam-ship-hero.jpg` |
+
+## Ship cards that were repeated, generic or empty (Dec 2026)
+
+Each ship below had no photo, a photo shared with another ship, or a photo of something else. Replaced on this site only, from each line's own site on Dec 30, 2026, cropped to 16:9. The Legend of the Seas and Star Explorer files are named as renders by their lines (Star Explorer as an AI render), and other new ships may be renders too. Swap in real photos once the lines publish them.
+
+Still without a good photo: Azamara Quest and Onward, Queen Anne, Le Boréal, River Beatrice, S.S. Emilie, AmaKaia and Regatta. Their sites had no usable photo or refused the download.
+
+| File in `public/sites/wine-and-wellness/cruises/ships/` | Source |
+| --- | --- |
+| `amawaterways-amasiena.jpg` | https://cdn.builder.io/api/v1/assets/eddad68ed57b4f8fb3d8a9411b32c38a/germany-cologne-amasiena-sun-deck-bridge.jpg?width=1600&quality=85&format=webp |
+| `celebrity-celebrity-beyond.jpg` | https://assets.dm.rccl.com/is/image/RoyalCaribbeanCruises/beyond_edge_900x900?wid=1600&fmt=jpg |
+| `celebrity-celebrity-xcite.jpg` | https://assets.dm.rccl.com/is/image/RoyalCaribbeanCruises/xcite_edge_900x900?wid=1600&fmt=jpg |
+| `cunard-queen-mary-2.jpg` | Already in the shared library: `/media/cruises/cunard/cunard-featured-new_york-1200x628.jpg`, cropped |
+| `lindblad-national-geographic-resolution.jpg` | https://assets.lindblad.com/transform/cb1be0bd-0620-4328-b42d-b11d270d6529/Ship-NG-Resolution-Exterior-Chile-Tierra-del-Fuego-Beagle-Channel-DV-CL24-429?io=transform:fill,width:1600,height:1000 |
+| `lindblad-national-geographic-endurance.jpg` | https://assets.lindblad.com/transform/54f6a143-bec1-40a7-973e-0eb19b708358/Ship-NG-Endurance-Exterior-END0031?io=transform:fill,width:1600,height:1000 |
+| `lindblad-national-geographic-venture.jpg` | https://assets.lindblad.com/transform/437a7caf-5895-42aa-a2ad-ec7c56e3334c/Ship_NG_Venture_Exterior_060?io=transform:fill,width:1600,height:1000 |
+| `norwegian-norwegian-prima.jpg` | https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--a0cd15d3-45f5-48da-affb-dd7eec7812c5/NCL-Prima-Exterior-ship-CF000286-edit-jpg.webp?width=1600 |
+| `norwegian-norwegian-aqua.jpg` | https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--7875b57f-31ff-4606-9188-947a3e044e04/NCL-Aqua-Aerials-SeaTrial-057-jpg.webp?width=1600 |
+| `norwegian-norwegian-luna.jpg` | https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--7f62d659-72d1-4079-ad65-e797152c47a6/NCL-Luna-Cruise-Hero-shippage-jpg.webp?width=1600 |
+| `norwegian-norwegian-viva.jpg` | https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--d175ea5c-4a46-421a-bbdc-a9c3eeffeb06/NCL-Viva-Cruise-Hero-shippage-jpg.webp?width=1600 |
+| `norwegian-norwegian-bliss.jpg` | https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--cf5919c8-4be6-46dc-a2b6-6fcf0f896788/NCL-Bliss-Cruise-Hero-shippage-jpg.webp?width=1600 |
+| `norwegian-pride-of-america.jpg` | https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--4a43313c-76c2-4d2e-9edb-fbceea144f56/NCL-POA-Cruise-Aerial-At-Sea-jpg.webp |
+| `oceania-vista.jpg` | https://www.oceaniacruises.com/sites/default/files/vista-Module-Left-Mobile-736x414.jpg |
+| `oceania-allura.jpg` | https://www.oceaniacruises.com/sites/default/files/Hero-Mobile-767x480-oceania-allura.jpg |
+| `princess-sun-princess.jpg` | https://assets.princess.com/is/image/princesscruises/princess-sun-banner |
+| `princess-star-princess.jpg` | https://assets.princess.com/is/image/princesscruises/star-princess-dewas-glacier-alaska-1220x686?wid=1600&fmt=jpg |
+| `regent-seven-seas-seven-seas-prestige.jpg` | https://www.rssc.com/sites/default/files/ShipsLanding_Prestige_Desktop.jpg |
+| `regent-seven-seas-seven-seas-splendor.jpg` | https://www.rssc.com/sites/default/files/SPL_Desktop_654x344.jpg |
+| `regent-seven-seas-seven-seas-grandeur.jpg` | https://www.rssc.com/sites/default/files/ShipsLanding_Grandeur_Desktop_new.jpg |
+| `royal-caribbean-star-of-the-seas.jpg` | https://assets.dm.rccl.com/is/image/RoyalCaribbeanCruises/star-of-the-seas-sailing-900-900?wid=1600&fmt=jpg |
+| `royal-caribbean-legend-of-the-seas.jpg` | https://assets.dm.rccl.com/is/image/RoyalCaribbeanCruises/legend-of-the-seas-daytime-aft-view-vertical-render-700-530-2-2?wid=1600&fmt=jpg |
+| `silversea-silver-nova.jpg` | https://cdn.sanity.io/images/rd0y3pad/production/6feba447f9e14d81e18d82a43b538bd5aef0a31b-8192x6144.jpg?w=1600&q=85&fm=jpg |
+| `silversea-silver-ray.jpg` | https://cdn.sanity.io/images/rd0y3pad/production/3429871fc3f45cc59f40be12faebf62ca56db6b4-4939x3550.jpg?w=1600&q=85&fm=jpg |
+| `uncruise-wilderness-legacy.jpg` | https://uncruise.com/cdn/shop/articles/Wilderness_Legacy.png |
+| `uncruise-safari-endeavour.jpg` | https://uncruise.com/cdn/shop/files/SEN_Nav.jpg |
+| `uncruise-wilderness-discoverer.jpg` | https://uncruise.com/cdn/shop/articles/Wilderness_Discoverer.png |
+| `uncruise-wilderness-explorer.jpg` | https://uncruise.com/cdn/shop/files/Wilderness_Explorer.png |
+| `uncruise-safari-voyager.jpg` | https://uncruise.com/cdn/shop/files/SVO_Nav.jpg |
+| `uncruise-wilderness-adventurer.jpg` | https://uncruise.com/cdn/shop/articles/Wilderness_Adventurer.png |
+| `uncruise-la-pinta.jpg` | https://uncruise.com/cdn/shop/articles/La_Pinta.png |
+| `uncruise-safari-explorer.jpg` | https://uncruise.com/cdn/shop/files/SFX_Nav_1.jpg |
+| `uncruise-safari-quest.jpg` | https://uncruise.com/cdn/shop/articles/Safari_Quest.png |
+| `windstar-wind-star.jpg` | https://vault.windstarcruises.com/image/upload/t_powerpoint-16x9/v1660859716/Ships/Wind%20Class/Wind%20Star-Wind%20Spirit/Exterior/SP_ST_SEA_036_cc.jpg |
+| `windstar-star-pride.jpg` | https://vault.windstarcruises.com/image/upload/t_powerpoint-16x9/v1681842610/Ships/Star%20Plus%20Class/Exterior/Star%20Pride/Destinations/Europe/Star_Pride_in_Argostoli_04.jpg |
+| `windstar-star-seeker.jpg` | https://media.internal.windstarcruises.com/5KSeeker_Miami_Aerial_0066_2_CLEAN11520x6480-2.jpg |
+| `windstar-star-explorer.jpg` | https://vault.windstarcruises.com/image/upload/t_web-1440x602/v1757442063/2025%20Campaigns/2025_Q3_EBO_Summer_2027/Photo/Northern_Europe/StarExplorer_Andalsnes_AI_Render.jpg |
