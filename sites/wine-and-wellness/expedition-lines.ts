@@ -47,7 +47,7 @@ export const EXPEDITION_LINES: SiteLine[] = [
     ],
     destinations: [
       { name: 'The Poles', blurb: 'Zodiacs into Antarctic bays and along Arctic glaciers, on ships built with ice-class hulls.', image_url: photo('swan-polar') },
-      { name: 'The Places in Between', blurb: 'West Africa, the Amazon Delta, Papua New Guinea. The routes most lines never print.', image_url: photo('swan-culture') },
+      { name: 'The Places in Between', blurb: 'The coast of Morocco, West Africa, the Amazon Delta. The routes most lines never print.', image_url: photo('swan-culture') },
     ],
     ships: [
       { name: 'SH Minerva', description: 'Launched in 2021 for 152 guests, with most rooms opening to a balcony.' },
@@ -195,12 +195,12 @@ export const EXPEDITION_LINES: SiteLine[] = [
       body: 'The Kimberley does not have roads where you want them. It has gorges, waterfalls, rock art older than anything you learned in school, and tides that turn the sea into a river. Coral Expeditions has been finding its way around this coast for more than 40 years. You ride out in the early cool, swim where the guide says it is wise to swim, and end the day with a cold drink on a beach that has no footprints but yours.',
     },
     benefits: [
-      { title: 'The Xplorers', description: 'Purpose-built excursion boats take you ashore comfortably, and up the rivers too.', image: photo('coral-tender') },
+      { title: 'Close to the Rock', description: 'Small ships come in where big ones cannot, then send you up the rivers in their own excursion boats.', image: photo('coral-tender') },
       { title: 'Guides From Here', description: 'They know the country, the birds and the stories, and they know when to say nothing.', image: photo('coral-guide') },
-      { title: 'Waterfall Season', description: 'In March and April the falls run at full strength. King George is the one to see.', image: photo('coral-falls') },
+      { title: 'A Cool, Quiet Room', description: 'Warm timber, a good armchair and, in some staterooms, a balcony for the last of the light.', image: photo('coral-stateroom') },
     ],
     destinations: [
-      { name: 'The Kimberley', blurb: 'Ten nights between Darwin and Broome. Horizontal light, orange cliffs and, later in the season, humpbacks heading north.', image_url: photo('coral-kimberley') },
+      { name: 'The Kimberley', blurb: 'Ten nights between Darwin and Broome. Orange cliffs, waterfalls at full strength in March and April and, later in the season, humpbacks heading north.', image_url: photo('coral-kimberley') },
       { name: 'The Reef and the Islands Beyond', blurb: 'The outer Great Barrier Reef, Raja Ampat, Papua New Guinea and the wild islands south of New Zealand.', image_url: photo('coral-reef') },
     ],
     ships: [

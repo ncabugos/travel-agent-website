@@ -197,12 +197,11 @@ The shared ship cards for these three showed a railway timetable, a museum repor
 
 ## River lines added from Virtuoso's list (Dec 2026)
 
-Nine river lines on Virtuoso's cruise page that were missing here: Tauck, Riverside, Belmond, French Country Waterways, Avalon, American Cruise Lines, Aqua Expeditions, Heritage Line, Abercrombie & Kent. Copy and photos are in `river-lines.ts`, on this site only, because `cruise_lines` is shared by every advisor. They show on `/find-cruise`, their own `/find-cruise/<slug>` page and the sitemap. If a line is added to `cruise_lines` later with the same slug, the database row wins.
+Nine river lines on Virtuoso's cruise page that were missing here: Tauck, Riverside, Belmond, French Country Waterways, Avalon, American Cruise Lines, Aqua Expeditions, Heritage Line, Abercrombie & Kent. Copy and photos are in `river-lines.ts` (read through `site-lines.ts`), on this site only, because `cruise_lines` is shared by every advisor. They show on `/find-cruise`, their own `/find-cruise/<slug>` page and the sitemap. If a line is added to `cruise_lines` later with the same slug, the database row wins.
 
 - Their pages show "What sets it apart" instead of the Virtuoso Voyages cards, because perks for these lines are not confirmed.
 - Ship counts, guest numbers and 2026 to 2028 arrivals came from each line's own site, Cruisemapper and trade news on Dec 30, 2026. Recheck the "new in 2026" and "due in 2027" ship copy each year.
 - French Country Waterways and American Cruise Lines publish small photos only. Replace them if a press kit arrives.
-- Still missing compared with Virtuoso: SeaDream, Sea Cloud, The Moorings, Atlas, Swan Hellenic, Quark, Aurora, HX, Hurtigruten, Australis, Coral, Intrepid. Migration 034 removed Sea Cloud as no longer a partner.
 
 | File in `public/sites/wine-and-wellness/cruises/river/` | Source |
 | --- | --- |
@@ -289,3 +288,123 @@ Nine river lines on Virtuoso's cruise page that were missing here: Tauck, Rivers
 | `ak-aswan.jpg` | https://cdn.sanity.io/images/bsiop5ln/production/`…`, hash starts `6e668cad` |
 | `ak-luxor.jpg` | https://cdn.sanity.io/images/bsiop5ln/production/`…`, hash starts `bb95b3bf` |
 | `ak-philae.jpg` | https://cdn.sanity.io/images/bsiop5ln/production/`…`, hash starts `91d69509` |
+
+## Yacht and expedition lines added from Virtuoso's list (Dec 2026)
+
+Twelve more lines, set up the same way as the river lines. Yachts: SeaDream, Sea Cloud, The Moorings (`yacht-lines.ts`). Expedition: Atlas, Swan Hellenic, Quark, Aurora, HX, Hurtigruten, Australis, Coral, Intrepid (`expedition-lines.ts`). `site-lines.ts` joins all three files for the pages and the sitemap.
+
+- Migration 034 removed Sea Cloud as no longer a partner. Confirm it before promoting it.
+- Recheck each year: SeaDream III, Coral Geographer moving to Indonesia (early 2028), and World Voyager, which Atlas owns and Quark charters for Antarctica.
+- Facts came from each line's own site, Virtuoso's supplier pages, Cruisemapper and trade news on Dec 30, 2026.
+- Coral Expeditions publishes few landscape photos where we can reach them. Replace the ship photo on "Close to the Rock" if a press kit arrives.
+
+| File in `public/sites/wine-and-wellness/cruises/` | Source |
+| --- | --- |
+| `yacht/seadream-hero.jpg` | https://static.seadream.com/assets/homepage/panels/marina-and-watersports.jpg |
+| `yacht/seadream-marina.jpg` | https://static.seadream.com/images/about/gallery/signature/signature_4.jpg |
+| `yacht/seadream-beds.jpg` | https://static.seadream.com/images/about/gallery/yachts/yachts_9.jpg |
+| `yacht/seadream-dining.jpg` | https://static.seadream.com/images/about/gallery/service/service_8.jpg |
+| `yacht/seadream-med.jpg` | https://static.seadream.com/images/about/gallery/yachts/yachts_4.jpg |
+| `yacht/seadream-caribbean.jpg` | https://static.seadream.com/assets/homepage/panels/service.jpg |
+| `yacht/seadream-g1.jpg` | https://static.seadream.com/images/about/gallery/yachts/yachts_7.jpg |
+| `yacht/seadream-g2.jpg` | https://static.seadream.com/images/about/gallery/signature/signature_6.jpg |
+| `yacht/seadream-g3.jpg` | https://static.seadream.com/images/about/gallery/signature/signature_8.jpg |
+| `yacht/seacloud-hero.jpg` | https://www.seacloud.com/wp-content/uploads/PHOTO-2022-10-26-20-53-02.jpg |
+| `yacht/seacloud-rigging.jpg` | https://www.seacloud.com/wp-content/uploads/Original-SCS_PE_Guests_241-1680x1120.jpg |
+| `yacht/seacloud-dining.jpg` | https://www.seacloud.com/wp-content/uploads/Original-SCS_PE_Guests_013-1680x1120.jpg |
+| `yacht/seacloud-cabin.jpg` | https://www.seacloud.com/wp-content/uploads/SeaCloudSpirit_DeLuxeLidoOutsideCabin_No406_CatC_001-min-1680x1090.jpg |
+| `yacht/seacloud-med.jpg` | https://www.seacloud.com/wp-content/uploads/SCII_SD_Italy_Portofino_001-1680x1120.jpg |
+| `yacht/seacloud-caribbean.jpg` | https://www.seacloud.com/wp-content/uploads/2021/07/SeaCloud_Kreuzfahrten_Dom.-Republik_Punta-Cana-1680x1142.jpg |
+| `yacht/seacloud-g1.jpg` | https://www.seacloud.com/wp-content/uploads/Original-SCS_ZO_042-1-1680x1152.jpg |
+| `yacht/seacloud-g2.jpg` | https://www.seacloud.com/wp-content/uploads/2021/07/SeaCloud_Kreuzfahrten_SeaCloud2_Sonnenuntergang_Vordeck-1680x1120.jpg |
+| `yacht/seacloud-g3.jpg` | https://www.seacloud.com/wp-content/uploads/PHOTO-2022-10-26-20-53-01-4.jpg |
+| `yacht/moorings-hero.jpg` | https://res.cloudinary.com/enchanting/moorings-web/2025/09/Moorings-5200-Exterior-5.jpg |
+| `yacht/moorings-crew.jpg` | https://res.cloudinary.com/enchanting/moorings-web/2023/06/TM_crewed_2400x1200px.png |
+| `yacht/moorings-food.jpg` | https://res.cloudinary.com/enchanting/moorings-web/2022/10/2015_gourmet_wraps_on_crewed_moorings_5800_2400x1200_web.jpg |
+| `yacht/moorings-deck.jpg` | https://res.cloudinary.com/enchanting/moorings-web/2022/10/crewed_5800_cocktails_served_on_flybridge_2400x1200_web.jpg |
+| `yacht/moorings-caribbean.jpg` | https://res.cloudinary.com/enchanting/moorings-web/2026/11/Hybris-TM_Bahamas-Abacos_Day-3_Setup-04_0084.jpg |
+| `yacht/moorings-med.jpg` | https://res.cloudinary.com/enchanting/moorings-web/2016/10/Med_General_Hybris-2019_TM_Corfu_Patrick_Bennett-0980_2400x1200.jpg |
+| `yacht/moorings-g1.jpg` | https://res.cloudinary.com/enchanting/moorings-web/2022/10/bvi_kamper_crewed_dinner_with_kids_moorings_5800_2400x1200_web.jpg |
+| `yacht/moorings-g2.jpg` | https://res.cloudinary.com/enchanting/moorings-web/2025/10/Food_03.jpg |
+| `yacht/moorings-g3.jpg` | https://res.cloudinary.com/enchanting/moorings-web/2026/08/TM-464PC-4.jpg |
+| `expedition/atlas-hero.jpg` | https://d1phntfht1ipwy.cloudfront.net/content/uploads/2025/02/Expeditions-hero-1.jpg |
+| `expedition/atlas-zodiac.jpg` | https://d1phntfht1ipwy.cloudfront.net/content/uploads/2024/10/ZODIAC-OPERATORS-.jpg |
+| `expedition/atlas-suite.jpg` | https://d1phntfht1ipwy.cloudfront.net/content/uploads/2023/10/Journey-Suite-hero.jpg |
+| `expedition/atlas-kayak.jpg` | https://d1phntfht1ipwy.cloudfront.net/content/uploads/2024/10/Kayak-Guides.jpg |
+| `expedition/atlas-antarctica.jpg` | https://d1phntfht1ipwy.cloudfront.net/content/uploads/2023/10/expedition-experiences-203611647_Camping.jpeg |
+| `expedition/atlas-arctic.jpg` | https://d1phntfht1ipwy.cloudfront.net/content/uploads/2024/10/AdobeStock_294843225-Geiranger-Norway.jpg |
+| `expedition/atlas-g1.jpg` | https://d1phntfht1ipwy.cloudfront.net/content/uploads/2023/09/antarctica-featured.jpg |
+| `expedition/atlas-g2.jpg` | https://d1phntfht1ipwy.cloudfront.net/content/uploads/2024/10/Waters-Edge.jpg |
+| `expedition/atlas-g3.jpg` | https://d1phntfht1ipwy.cloudfront.net/content/uploads/2023/10/AOV_WNA_APRES_SEA_IMGL543923229_RGB_150dpi_V2.jpeg |
+| `expedition/swan-hero.jpg` | https://media.swanhellenic.com/media/Antarctica%20V0626_140326_False%20Bay%20Vega%20ship%20Drone_Adam%20Laister_DJI_20260314153528_0060_D.jpg |
+| `expedition/swan-lecture.jpg` | https://media.swanhellenic.com/media/Lecture.webp |
+| `expedition/swan-lounge.jpg` | https://media.swanhellenic.com/media/sh-vega-VALPCA26-ship-20.jpg |
+| `expedition/swan-dining.jpg` | https://media.swanhellenic.com/media/sh-diana-BERLON26-ship-2.jpg |
+| `expedition/swan-polar.jpg` | https://media.swanhellenic.com/media/Antarctica_MIN08FEB2022_50.jpg |
+| `expedition/swan-culture.jpg` | https://media.swanhellenic.com/media/Agadir_SS_6378%20(1).jpg |
+| `expedition/swan-g1.jpg` | https://media.swanhellenic.com/media/Antarctica%2027%20V3525121909%20-%20Cierva%20Cove%20-%20Ship%20-%2022_12_2025%20-%20Rodolphe%20Villevieille_R5W_7867.jpg |
+| `expedition/swan-g2.jpg` | https://media.swanhellenic.com/media/Polar%20bear_130A9170-1.jpg |
+| `expedition/swan-g3.jpg` | https://media.swanhellenic.com/media/DSC09350.jpg |
+| `expedition/quark-hero.jpg` | https://res.cloudinary.com/enchanting/quark-web/2025/02/00_HERO_Antarctica-by-Helicopter_Crossing-the-Circle_Ultramarine_9B6A2856_michellesole.jpg |
+| `expedition/quark-helicopter.jpg` | https://res.cloudinary.com/enchanting/quark-web/2019/12/Canadian-Arctic_BT7I4543.jpg |
+| `expedition/quark-guides.jpg` | https://res.cloudinary.com/enchanting/quark-web/2025/04/More-Guides-Per-Guest_Staff_Interacting_4M9A3732_michellesole-2.jpg |
+| `expedition/quark-hike.jpg` | https://res.cloudinary.com/enchanting/quark-web/2024/09/bestof-davidmerronimg-1498.jpg |
+| `expedition/quark-georgia.jpg` | https://res.cloudinary.com/enchanting/quark-web/2019/08/ANT-South-Georgia.jpeg |
+| `expedition/quark-arctic.jpg` | https://res.cloudinary.com/enchanting/quark-web/2024/09/005_SpitsbergenCircumnavigation-Hero_Exterior_4M9A8371_michellesole-copy_0.jpg |
+| `expedition/quark-g1.jpg` | https://res.cloudinary.com/enchanting/quark-web/2024/09/Bestof-DavidMerronIMG_9059-min.jpg |
+| `expedition/quark-g2.jpg` | https://res.cloudinary.com/enchanting/quark-web/2024/09/Quark-Expeditions_PenguinsSlidingWater_21A7406_Credit-DaveMerron5B935D.jpg |
+| `expedition/quark-g3.jpg` | https://res.cloudinary.com/enchanting/quark-web/2019/08/ANT_Tail.jpeg |
+| `expedition/aurora-hero.jpg` | https://www.aurora-expeditions.com/getContentAsset/563a8525-0ac8-4dee-8a13-09744694a20d/8e265d97-ee24-47b6-a823-0d8b4ca7c908/The-Greg-Mortimer-in-Antarctica,-Tyson-Mayr.jpg?language=en |
+| `expedition/aurora-xbow.jpg` | https://www.aurora-expeditions.com/getContentAsset/e26d8d14-c867-47f6-b2a3-1de9e504f58a/8e265d97-ee24-47b6-a823-0d8b4ca7c908/Douglas-Mawson,-Nov-2025-2.jpg?language=en |
+| `expedition/aurora-activity.jpg` | https://www.aurora-expeditions.com/getContentAsset/9f23234e-3381-4e6a-ac26-39332b0b5d42/8e265d97-ee24-47b6-a823-0d8b4ca7c908/Kayaking-in-the-Antarctic-Peninsula,-Tyson-Mayr-min.jpg?language=en |
+| `expedition/aurora-landing.jpg` | https://www.aurora-expeditions.com/getContentAsset/dc3d32a9-74f9-4016-bd00-7971c7720c59/8e265d97-ee24-47b6-a823-0d8b4ca7c908/Passengers,-Neko-Harbour,-Antarctica,-Adrian-Wlodarczyk.jpg?language=en |
+| `expedition/aurora-antarctica.jpg` | https://www.aurora-expeditions.com/getContentAsset/e48702ad-7f04-4c6a-ac4b-394fcc66feff/8e265d97-ee24-47b6-a823-0d8b4ca7c908/Gentoo-Penguins-Neko-Harbour-Antarctica-Adrian-Wlodarczyk-scaled.jpg?language=en |
+| `expedition/aurora-arctic.jpg` | https://www.aurora-expeditions.com/getContentAsset/b9ca9693-f31b-4f0e-847b-917e77761708/8e265d97-ee24-47b6-a823-0d8b4ca7c908/Polar-Bear,-Spitsbergen,-Al-Bakker-(1).jpg?language=en |
+| `expedition/aurora-g1.jpg` | https://www.aurora-expeditions.com/getContentAsset/125d776c-4d94-4c8e-b06b-24765ed02722/8e265d97-ee24-47b6-a823-0d8b4ca7c908/Zodiac-Cruising-Antarctica-Jamie-Lafferty-scaled.jpg?language=en |
+| `expedition/aurora-g2.jpg` | https://www.aurora-expeditions.com/getContentAsset/f2bc3fb4-705a-41da-84ff-0ce4a62ef21c/8e265d97-ee24-47b6-a823-0d8b4ca7c908/Snorkelling-at-Portal-Point,-Antarctica,-Scott-Portelli.jpg?language=en |
+| `expedition/aurora-g3.jpg` | https://www.aurora-expeditions.com/getContentAsset/368fa05d-86e0-45d9-a718-f20182a63760/8e265d97-ee24-47b6-a823-0d8b4ca7c908/Dining-Room%2C-Sylvia-Earle%2C-Richard-I%27Anson.jpg?language=en |
+| `expedition/hx-hero.jpg` | https://images.eu.ctfassets.net/vy34d8u43l9r/2s9nUHQKwE5sKKBrUTLXMT/0621a24cf4f56bcdb07990f9aebc31a0/MS_Spitsbergen_-_20250620-Monacobreen-Mushamna-and-Moffen-DSC05994-byTimoHeinz.webp?q=85&w=2400&fm=jpg |
+| `expedition/hx-science.jpg` | https://images.eu.ctfassets.net/vy34d8u43l9r/NpW9X0Hfmv4nacnyfTIcQ/a470c570be794137d794999a3c82949f/Science_Center_-_MS_Fram_-_02_-_Espen_Mills.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hx-lounge.jpg` | https://images.eu.ctfassets.net/vy34d8u43l9r/5oqpLSbmTVptgU3jwwIKri/24ade24dce20e0cdbeb0f076bcd2e5a9/Explorer_Lounge_-_MS_Fram_-_09_-_Espen_Mills.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hx-hottub.jpg` | https://images.eu.ctfassets.net/vy34d8u43l9r/2hn1whdCHFlNtCTfvrcJ1P/6b17d49953dd5c2254d5d919d554a3e7/Hot-tub-MS-Fram-HGR-157985_1920-Photo_Kim_R__rmark.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hx-antarctica.jpg` | https://images.eu.ctfassets.net/vy34d8u43l9r/1gfWN67HOp4nAPspj3us1p/640094538a05a92c701cd1fa8ab51bba/.Antarctica_Lemaire_Channel_MS_Fridtjof_Nansen_HX_44945_Photo_Espen_Mills__1_.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hx-arctic.jpg` | https://images.eu.ctfassets.net/vy34d8u43l9r/45YzDVwY8kpaJCgHsb5qN7/f694cb7a1f0a84acb0a405f6fc717329/Sea_Day_Svalbard_HX_34875_Photo_Espen_Mills.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hx-g1.jpg` | https://images.eu.ctfassets.net/vy34d8u43l9r/7kx3sAd1iUzQJ9UH34nuzL/d99cd5f4f19b205e90632d1d4afae70f/MSFram_1920x1080_v2_1.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hx-g2.jpg` | https://images.eu.ctfassets.net/vy34d8u43l9r/2VT6rloaeNFPP92mFTpXaf/69625f10988217e8a7f5605aaec3fea7/HX_NorthwestPassage20250823_2888__1_.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hx-g3.jpg` | https://images.eu.ctfassets.net/vy34d8u43l9r/4sQ7fY58SeU4BXDyNGNrBo/1a1d6e61cb1ece457da2d52981de8c5b/adb546cb-cae8-4240-9c75-08d6b8e70408.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hurtigruten-hero.jpg` | https://images.ctfassets.net/7mmwp5vb96tc/48PXLBpZnHlH7qSKsdtiyf/21c93bf0a97d03e7c2e162a321c4a7f9/MAIN-HERO_MS-Finnmarken_Reine_Summer-Kayak_Drone_July24_01_1920x1080.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hurtigruten-dining.jpg` | https://images.ctfassets.net/7mmwp5vb96tc/4c5oYf5ZtRwgEC61xBBPbw/613ecf853e95d9416bd7a4aa419724f4/Dining_Trollfjord_Norway_The_North_Cape_Line_HGR_166443_Espen_Mills.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hurtigruten-ashore.jpg` | https://images.ctfassets.net/7mmwp5vb96tc/7xP2F8qOLvsZkyXxO1UK6R/17671e7e69b1006d95c9fedd473ac848/kayaking-reine-lofoten-excursion-Espen_Mills.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hurtigruten-team.jpg` | https://images.ctfassets.net/7mmwp5vb96tc/3WBZGpvh0EYZB3FLXl2Fo0/5b2cd8b1dc6636cda8ee60618cd17058/MS_Midnatsol_team_edit.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hurtigruten-lofoten.jpg` | https://images.ctfassets.net/7mmwp5vb96tc/123512/df12caf1060f498f48586e5c99203a3d/reine_lofoten_norway_hgr_161103_getty_images-2.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hurtigruten-north.jpg` | https://images.ctfassets.net/7mmwp5vb96tc/42ybLlHVA3Mc9Fkw63F3Fz/23e0bb63407a78fb09b03b8c91b65e4c/Norway_The_North_Cape_Line_HGR_166387_Photo_Espen_Mills.JPG?q=85&w=2400&fm=jpg |
+| `expedition/hurtigruten-g1.jpg` | https://images.ctfassets.net/7mmwp5vb96tc/123479/c9463804a2e47a25d7b031ca9d6eae0a/pulpit_rock_lysefjord_norway_hgr_157412_tommy_simonsen.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hurtigruten-g2.jpg` | https://images.ctfassets.net/7mmwp5vb96tc/5fyPhlQPAPLYNdUUfn6lDm/b2d13fb5bee8bf8bc973997388483f79/Senja_Norway_HGR_161113_1920_Photo_Getty_Images.jpg?q=85&w=2400&fm=jpg |
+| `expedition/hurtigruten-g3.jpg` | https://images.ctfassets.net/7mmwp5vb96tc/108347/7b515ddf741235ceef78e547afa305d6/alesund-norway-hgr-151077-photo_jan_hvizdal.jpg?q=85&w=2400&fm=jpg |
+| `expedition/australis-hero.jpg` | https://www.australis.com/wp-content/uploads/2025/02/Copia-de-_PLA6160-2_web.jpg |
+| `expedition/australis-capehorn.jpg` | https://www.australis.com/wp-content/uploads/2025/02/jme-29291_web.jpg |
+| `expedition/australis-lounge.jpg` | https://www.australis.com/wp-content/uploads/2025/02/20221110_141332_web.jpg |
+| `expedition/australis-cabin.jpg` | https://www.australis.com/wp-content/uploads/2025/02/KAT1611_web.jpg |
+| `expedition/australis-glacier.jpg` | https://www.australis.com/wp-content/uploads/2025/02/A017513-copia_web.jpg |
+| `expedition/australis-penguins.jpg` | https://www.australis.com/wp-content/uploads/2025/02/La_Isla_Magdalena_web.jpg |
+| `expedition/australis-g1.jpg` | https://www.australis.com/wp-content/uploads/2025/02/Copia-de-Alberto-Angostini-Cabo-de-Hornos_51_web.jpg |
+| `expedition/australis-g2.jpg` | https://www.australis.com/wp-content/uploads/2025/02/PLA2878_web.jpg |
+| `expedition/australis-g3.jpg` | https://www.australis.com/wp-content/uploads/2025/02/timeless-landscapes_web.jpg |
+| `expedition/coral-hero.jpg` | https://images.ctfassets.net/dh1mj5tox5rr/5gSlkSbSK7tqvNrYItCo0Z/a9eef3540b050646555f9afb311d2c6b/Image_-_hero_-_Coral_Adventurer_-_4x3.jpg?w=2400&q=85&fm=jpg |
+| `expedition/coral-tender.jpg` | https://images.ctfassets.net/dh1mj5tox5rr/1PJzB7f0zoFyP3BQRSLi7F/ad46c330491e0e5d61a303ee76bb9d29/Image_-_hero_-_Coral_Geographer_-_4x3.jpg?w=2400&q=85&fm=jpg |
+| `expedition/coral-guide.jpg` | https://images.ctfassets.net/dh1mj5tox5rr/6Ry2HGPnKLvhhkieEd7hVQ/6b48438ca9c23798db0c16ecdafe2929/Image_-_Crew_Highlight_-_Phillip_Goyma.png?w=2400&q=85&fm=jpg |
+| `expedition/coral-stateroom.jpg` | https://images.ctfassets.net/dh1mj5tox5rr/3zd2UvUim3cKbFzb6jy2y/9ef2d4dcba7041344f810206a9f57823/DSC_2743.jpg?w=2400&q=85&fm=jpg |
+| `expedition/coral-kimberley.jpg` | https://images.ctfassets.net/dh1mj5tox5rr/4naYz2KmBo2fIPH8kPmgTl/eba21eb1582085e1507ec7ba325a5783/DAY_8_MONTY_RED_CONE_06.05__27_.jpg?w=2400&q=85&fm=jpg |
+| `expedition/coral-reef.jpg` | https://images.ctfassets.net/dh1mj5tox5rr/2ovcgVG919ZjKJPtCs7ezi/97d5774bcb700cd08cac5e9f228743aa/Image_-_Hero_-_Science_and_Conservation_-_4x3.jpg?w=2400&q=85&fm=jpg |
+| `expedition/coral-g1.jpg` | https://images.ctfassets.net/dh1mj5tox5rr/2JUbxBHuQHhA7J8NTQ89gV/28e66ec066487823ff0a4672630399fa/Image_-_hero_-_Coral_Discoverer_-_4x3.jpg?w=2400&q=85&fm=jpg |
+| `expedition/coral-g2.jpg` | https://images.ctfassets.net/dh1mj5tox5rr/7yLUq9lYEGlgDBIPgu6nNb/d6c024e94d4ef2aafe9e8155353c63f5/Image_-_Crew_Highlight_-_Stella_Freund.png?w=2400&q=85&fm=jpg |
+| `expedition/coral-g3.jpg` | https://images.ctfassets.net/dh1mj5tox5rr/3iOIeYYaBQqVhqIPX3ZgV7/715c1021aba49c9eedc1bb194c1a8963/Image_-_Crew_Highlight_-_Jacob_Davies.png?w=2400&q=85&fm=jpg |
+| `expedition/intrepid-hero.jpg` | https://www.intrepidtravel.com/v3/assets/blt0de87ff52d9c34a8/blt8f1a49cc91bd4ff1/67eb0fb5ce32ac672c6050a4/Intrepid-Travel-croatia_dubrovnik_castle-fortress-sea_ss-130815833.jpg?width=2400&quality=85&format=jpg |
+| `expedition/intrepid-boat.jpg` | https://www.intrepidtravel.com/v3/assets/blt0de87ff52d9c34a8/blta1dede0ac2cb5af9/6a72b931988707ab2f5e21c0/Intrepid-Travel-croatia-adventure-cruising-aurora-boat-exterior_IMGP61-1100x735.jpg?width=2400&quality=85&format=jpg |
+| `expedition/intrepid-leader.jpg` | https://www.intrepidtravel.com/v3/assets/blt0de87ff52d9c34a8/blt3b297cb3d798086e/67ec5f7f85ddb880f068cb68/Intrepid-Travel-Croatia-Split-leader-and-local-guide-laughing.jpg?width=2400&quality=85&format=jpg |
+| `expedition/intrepid-snorkel.jpg` | https://www.intrepidtravel.com/v3/assets/blt0de87ff52d9c34a8/bltb1eaa7ff3e4cf807/681e855ba98662ce833e58c6/Intrepid-Travel-Ecuador-Galapagos-Isabela-Island-Punta-Vicente-Roca-Snorkelling-Underwater-man-swimming-with-sea-turtle.jpg?width=2400&quality=85&format=jpg |
+| `expedition/intrepid-croatia.jpg` | https://www.intrepidtravel.com/v3/assets/blt0de87ff52d9c34a8/blta16e8f0f7268df5f/6a73c9c1a3cdcb7cbbf44f63/Intrepid-Travel-Croatia-Brac-island-marina-village-buildings-boats-palms-shutterstock-720509206.jpg?width=2400&quality=85&format=jpg |
+| `expedition/intrepid-galapagos.jpg` | https://www.intrepidtravel.com/v3/assets/blt0de87ff52d9c34a8/bltb718df6454035255/67527bf33d5ac69e1bde1bef/Intrepid-Travel-Ecquador-Galapagos-Sombrero-Island-beach-landing-sea-lions-01.jpg?width=2400&quality=85&format=jpg |
+| `expedition/intrepid-g1.jpg` | https://www.intrepidtravel.com/v3/assets/blt0de87ff52d9c34a8/bltb4e835b5480e925a/67527bf519b904634c92ab8d/Intrepid-Travel-Ecquador-Galapagos-Fernandina-Island-marine-iguana-on-rock.jpg?width=2400&quality=85&format=jpg |
+| `expedition/intrepid-g2.jpg` | https://www.intrepidtravel.com/v3/assets/blt0de87ff52d9c34a8/bltb9745db1b297fb72/649cecca60f461233ad936a4/Intrepid-Travel-croatia-adventure-cruising-aurora-sundeck_IMGP6345-1100x735.jpg?width=2400&quality=85&format=jpg |
+| `expedition/intrepid-g3.jpg` | https://www.intrepidtravel.com/v3/assets/blt0de87ff52d9c34a8/bltf6e1246ab65e5a9a/6865cfe790912c2a35a812e7/Intrepid-Travel-Ecuador-Galapagos-Isabela-Island-Punta-Vicente-Roca-zodiac-excursion-group-with-leader-jacinto.jpg?width=2400&quality=85&format=jpg |
