@@ -2,7 +2,7 @@
 
 - Account: `14385e4b-7dbe-4642-88b8-1a1a0279f5d2`, t2, `bespoke_layout = wwt`
 - Domain: wineandwellnesstravel.com (live)
-- Custom: home page, nav, footer, `/find-cruise` and `/santa-barbara`. Every other page is the standard t2 page.
+- Custom: home page, nav, footer, `/find-cruise`, every `/find-cruise/<slug>` page and `/santa-barbara`. Every other page is the standard t2 page.
 - Images are shared supplier photos in `public/media/`, except the Santa Barbara page (`public/sites/wine-and-wellness/santa-barbara/`).
 - Legal pages: `public/legal/tenants/14385e4b-7dbe-4642-88b8-1a1a0279f5d2/`
 - Longer notes: `notes/flagship-redesign.md`, `notes/seo.md`
@@ -63,6 +63,23 @@ linked from the home page card.
 - Nick's rules: every box lines up, the stories stay on the four cruise types, and cruise lines carry no description. Only the four big boxes have one line. Big boxes may be sold as sponsored spots later.
 - A line that is inactive in `cruise_lines` drops off the page. A new one joins the first chapter that matches its `cruise_types`.
 - `ritz-carlton-yacht-exterior.jpg` is a 2400px copy of `public/media/cruises/ritz-carlton-yacht/EV_2023_Exterior_010.jpg`.
+
+## Cruise line pages (Dec 2026)
+
+Every `/find-cruise/<slug>` page uses one layout, `pages/cruise-line.tsx`. The shared route file branches to it when `bespoke_layout = wwt`; other advisors keep the standard t2 page. Nick asked for this because the old card grids looked generic, with Miraval and Four Seasons Yachts as references. Only layout ideas were taken.
+
+| Section | Component | Content from |
+| --- | --- | --- |
+| Destinations, panels that open | `WWT2Panels` | `destinations` |
+| Fleet, one large photo and a strip of ships | `WWT2Fleet` | `ships` |
+| Life on board, the home page card rail | `WWT2Rail` with `captionBelow` | `experiences`, then `suites` |
+| Benefits, a photo that follows the list | `WWT2Benefits` | `benefits` and `cruise-benefit-photos.ts` |
+| Voyages, ports on a line | in the page | `sample_journeys` |
+
+- Section headings change with the type of ship: `cruise-line-copy.ts`.
+- The large number beside a ship is read from its description ("95 suites", "Up to 199 guests"). No figure in the text means no number.
+- A ship without a photo shows one from the line, labelled "Pictured: <line>".
+- The offer banner shows only when there is a live promo. The footer carries the closing call to action.
 
 ## Santa Barbara page (Dec 2026)
 

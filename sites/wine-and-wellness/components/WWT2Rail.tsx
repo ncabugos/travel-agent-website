@@ -6,7 +6,10 @@ import Link from 'next/link'
 import { Reveal } from './Reveal'
 
 export interface RailCard {
-  href: string
+  /** Leave out for a card that only shows something. */
+  href?: string
+  /** Small text above the name. */
+  label?: string
   name: string
   line: string
   image: string
@@ -17,6 +20,8 @@ interface WWT2RailProps {
   id?: string
   /** Sets the section on the off-white band. */
   alt?: boolean
+  /** Puts the text under the photo, for cards with a few sentences of copy. */
+  captionBelow?: boolean
   title: string
   body: string
   link: { label: string; href: string }
@@ -24,13 +29,14 @@ interface WWT2RailProps {
 }
 
 const CARD_SIZES = '(max-width: 900px) 72vw, 24vw'
+const LARGE_CARD_SIZES = '(max-width: 900px) 82vw, 34vw'
 
 /**
  * A heading and link on the left; portrait photo cards on the right that scroll
  * sideways by swipe, trackpad, keyboard focus or the two arrow buttons. The
  * buttons hide themselves when every card already fits.
  */
-export function WWT2Rail({ id, alt, title, body, link, cards }: WWT2RailProps) {
+export function WWT2Rail({ id, alt, captionBelow, title, body, link, cards }: WWT2RailProps) {
   const trackRef = useRef<HTMLUListElement>(null)
   const [edge, setEdge] = useState({ start: true, end: true })
 
@@ -80,18 +86,35 @@ export function WWT2Rail({ id, alt, title, body, link, cards }: WWT2RailProps) {
             </div>
           )}
         </Reveal>
-        <ul ref={trackRef} className={`wwt-home-rail-track${cards.length <= 3 ? ' fit' : ''}`}>
-          {cards.map((c) => (
-            <li key={c.href}>
-              <Link href={c.href} className="wwt-home-card">
-                <Image src={c.image} alt={c.alt} fill sizes={CARD_SIZES} />
-                <span className="wwt-home-card-cap">
-                  <span className="wwt-display wwt-home-card-name">{c.name}</span>
-                  <span className="wwt-home-card-line">{c.line}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
+        <ul ref={trackRef} className={`wwt-home-rail-track${cards.length <= 3 ? ' fit' : ''}${captionBelow ? ' below' : ''}`}>
+          {cards.map((c) => {
+            const caption = (
+              <span className="wwt-home-card-cap">
+                {c.label && <span className="wwt-home-card-label">{c.label}</span>}
+                <span className="wwt-display wwt-home-card-name">{c.name}</span>
+                <span className="wwt-home-card-line">{c.line}</span>
+              </span>
+            )
+            const photo = (
+              <Image src={c.image} alt={c.alt} fill sizes={captionBelow ? LARGE_CARD_SIZES : CARD_SIZES} />
+            )
+            return (
+              <li key={c.href ?? c.name}>
+                {c.href ? (
+                  <Link href={c.href} className="wwt-home-card">
+                    {photo}
+                    {!captionBelow && caption}
+                  </Link>
+                ) : (
+                  <div className="wwt-home-card">
+                    {photo}
+                    {!captionBelow && caption}
+                  </div>
+                )}
+                {captionBelow && caption}
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import { withBenefitPhotos, withCruisePhotos } from '@/sites/wine-and-wellness/supplier-photos'
 import { getSiteLines } from '@/sites/wine-and-wellness/site-lines'
+import { CruiseLineView } from '@/sites/wine-and-wellness/pages/cruise-line'
 import { DEFAULT_CRUISE_BENEFITS, getCruiseLine, getAllCruiseLineSlugs } from '@/lib/cruise-lines'
 import { getSupplierPromo } from '@/lib/supplier-promos'
 import { getAgentProfile } from '@/lib/suppliers'
@@ -104,6 +105,21 @@ export default async function CruiseDetailPage({ params }: PageProps) {
   const benefits = withBenefitPhotos((cruise.benefits && cruise.benefits.length > 0)
     ? cruise.benefits
     : DEFAULT_CRUISE_BENEFITS, cruise.slug, agent)
+
+  if (agent?.bespoke_layout === 'wwt') {
+    return (
+      <CruiseLineView
+        agentId={agentId}
+        cruise={cruise}
+        logoUrl={heroLogoUrl}
+        gallery={gallerySlides}
+        benefits={benefits.map((b, i) => ({ ...b, image: b.image ?? benefitImage(b.title, i).src }))}
+        hasVoyagesPerks={!siteLine}
+        promo={promo}
+        posts={relatedPosts}
+      />
+    )
+  }
 
   return (
     <>
@@ -224,15 +240,13 @@ export default async function CruiseDetailPage({ params }: PageProps) {
         <div style={{ width: '100%', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', maxWidth: 680, margin: '0 auto 64px' }}>
             <span style={{ fontSize: 11, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--t2-primary)', opacity: 0.6, display: 'block', marginBottom: 16 }}>
-              {siteLine ? 'Life on Board' : 'Virtuoso Voyages'}
+              Virtuoso Voyages
             </span>
             <h2 className="t2-heading" style={{ fontSize: 'clamp(28px, 3.5vw, 42px)', marginBottom: 20 }}>
-              {siteLine ? 'What sets it apart.' : 'Benefits included on every booking.'}
+              Benefits included on every booking.
             </h2>
             <p className="t2-body t2-body-center" style={{ fontSize: 16, lineHeight: 1.85 }}>
-              {siteLine
-                ? 'The details you will remember afterward. Tell us how you like to travel, and we will match you with the right route, the right season and the right cabin.'
-                : 'As a member of Virtuoso Voyages, we are able to offer our clients exclusive benefits on every sailing — arranged before you board and confirmed directly through us.'}
+              As a member of Virtuoso Voyages, we are able to offer our clients exclusive benefits on every sailing — arranged before you board and confirmed directly through us.
             </p>
           </div>
 
@@ -332,9 +346,7 @@ export default async function CruiseDetailPage({ params }: PageProps) {
           promo={promo}
           fallback={{
             headline: `Sail With ${cruise.name}`,
-            subheading: siteLine
-              ? `Tell ${agencyName} when you would like to go, and we will find the sailing, the cabin and any perks open to you.`
-              : `Book through ${agencyName} and unlock exclusive Virtuoso benefits on every ${cruise.name} voyage — onboard credits, private receptions, and VIP treatment unavailable anywhere else.`,
+            subheading: `Book through ${agencyName} and unlock exclusive Virtuoso benefits on every ${cruise.name} voyage — onboard credits, private receptions, and VIP treatment unavailable anywhere else.`,
             cta_label: 'Plan This Cruise',
             cta_url: `${base}/contact`,
             image_url: gallerySlides[0] ?? cruise.hero_image_url ?? undefined,
@@ -439,9 +451,7 @@ export default async function CruiseDetailPage({ params }: PageProps) {
             margin: '0 auto 40px',
             lineHeight: 1.8,
           }}>
-            {siteLine
-              ? 'A conversation is the best place to start. We will talk through dates, cabins and what the days feel like, then take care of the rest.'
-              : 'Book through us and unlock exclusive Virtuoso benefits — onboard credits, private receptions, and VIP treatment unavailable elsewhere.'}
+            Book through us and unlock exclusive Virtuoso benefits — onboard credits, private receptions, and VIP treatment unavailable elsewhere.
           </p>
           <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href={`${base}/contact`} className="t2-btn t2-btn-accent">
