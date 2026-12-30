@@ -1,5 +1,5 @@
 import { withBenefitPhotos, withCruisePhotos } from '@/sites/wine-and-wellness/supplier-photos'
-import { getRiverLines } from '@/sites/wine-and-wellness/river-lines'
+import { getSiteLines } from '@/sites/wine-and-wellness/site-lines'
 import { DEFAULT_CRUISE_BENEFITS, getCruiseLine, getAllCruiseLineSlugs } from '@/lib/cruise-lines'
 import { getSupplierPromo } from '@/lib/supplier-promos'
 import { getAgentProfile } from '@/lib/suppliers'
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     getCruiseLine(cruiseSlug),
     getAgentProfile(agentId),
   ])
-  const cruise = withCruisePhotos(line, agent) ?? getRiverLines(agent).find((l) => l.slug === cruiseSlug) ?? null
+  const cruise = withCruisePhotos(line, agent) ?? getSiteLines(agent).find((l) => l.slug === cruiseSlug) ?? null
   if (!cruise || !agent) return {}
   const agencyName = agent.agency_name?.trim() || 'us'
   return buildMetadata({
@@ -81,7 +81,7 @@ export default async function CruiseDetailPage({ params }: PageProps) {
   ])
   // Lines on this site only. Their cards describe the line itself, because we
   // have not confirmed Virtuoso Voyages perks for them.
-  const siteLine = line ? undefined : getRiverLines(agent).find((l) => l.slug === cruiseSlug)
+  const siteLine = line ? undefined : getSiteLines(agent).find((l) => l.slug === cruiseSlug)
   const cruise = withCruisePhotos(line, agent) ?? siteLine
   if (!cruise) notFound()
 
@@ -231,7 +231,7 @@ export default async function CruiseDetailPage({ params }: PageProps) {
             </h2>
             <p className="t2-body t2-body-center" style={{ fontSize: 16, lineHeight: 1.85 }}>
               {siteLine
-                ? 'The details you will remember afterward. Tell us how you like to travel, and we will match you with the right river, the right season and the right cabin.'
+                ? 'The details you will remember afterward. Tell us how you like to travel, and we will match you with the right route, the right season and the right cabin.'
                 : 'As a member of Virtuoso Voyages, we are able to offer our clients exclusive benefits on every sailing — arranged before you board and confirmed directly through us.'}
             </p>
           </div>

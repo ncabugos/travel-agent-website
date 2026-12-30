@@ -6,7 +6,7 @@ import { getCruiseLines } from '@/lib/cruise-lines'
 import type { AgentProfile } from '@/lib/suppliers'
 import { templatePath } from '@/lib/tenant-paths'
 import { CRUISE_CHAPTERS, type CruiseBox } from '@/sites/wine-and-wellness/cruise-chapters'
-import { getRiverLines } from '@/sites/wine-and-wellness/river-lines'
+import { getSiteLines } from '@/sites/wine-and-wellness/site-lines'
 import { withCruisePhotos } from '@/sites/wine-and-wellness/supplier-photos'
 
 const PLACED = new Set(CRUISE_CHAPTERS.flatMap((c) => c.boxes.map((b) => b.slug)))
@@ -14,7 +14,7 @@ const PLACED = new Set(CRUISE_CHAPTERS.flatMap((c) => c.boxes.map((b) => b.slug)
 /** All cruise lines in four chapters: yacht, expedition, river, ocean. */
 export default async function FindCruiseView({ agent }: { agent: AgentProfile }) {
   const [dbLines, collections] = await Promise.all([getCruiseLines(), getCruiseCollections(agent.id)])
-  const allLines = [...getRiverLines(agent), ...dbLines]
+  const allLines = [...getSiteLines(agent), ...dbLines]
   const lines = new Map(allLines.map((line) => [line.slug, withCruisePhotos(line, agent)]))
   const base = `${templatePath('t2', agent.id)}/find-cruise`
 
