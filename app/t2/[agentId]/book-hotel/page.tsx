@@ -56,7 +56,7 @@ export default async function BookHotelPage({ params }: PageProps) {
       {/* Hero */}
       <section style={{ position: 'relative', height: 650, overflow: 'hidden' }}>
         <Image
-          src="/media/hero images/four-seasons-CapFerrat-pool-hero.jpg"
+          src="/media/hero images/amanvari-casa-grande-hero.jpg"
           alt="Hotel Programs & Directory"
           fill
           priority
