@@ -43,6 +43,9 @@ export async function submitContactForm(
   // Set by /contact?intent=advisor — a direct "connect with an advisor"
   // request from a quick-access CTA. Tags the subject line.
   const inquiryType = get('inquiry_type')
+  // The page the enquiry came from. Only sites that send it get the extra line.
+  const sourceTitle = get('source_title').replace(/\s+/g, ' ').slice(0, 200)
+  const sourcePath  = /^\/(?!\/)\S*$/.test(get('source_path')) ? get('source_path').slice(0, 300) : ''
 
   // ── Bot checks (honeypot, fill time, Turnstile) ──────────────────────
   const bot = await checkForBot(formData, 'contact')
@@ -68,6 +71,7 @@ export async function submitContactForm(
     numTrav    ? `Travelers: ${numTrav}`            : null,
     advisorPref? `Advisor preference: ${advisorPref}` : null,
     message    ? message                            : null,
+    sourcePath ? `Sent from: ${[sourceTitle, sourcePath].filter(Boolean).join(', ')}` : null,
   ].filter(Boolean).join('\n') || null
 
   // Sales pitches are kept for the record but never emailed to the advisor.
@@ -119,10 +123,12 @@ export async function submitContactForm(
       }
       let recipient = adminEmail
       let agencyName = ''
+      let siteUrl = ''
       if (agentId) {
         const agent = await getAgentProfile(agentId)
         if (agent?.email) recipient = agent.email
         if (agent?.agency_name) agencyName = agent.agency_name
+        if (agent?.custom_domain) siteUrl = `https://${agent.custom_domain}`
       }
 
       const resend = new Resend(process.env.RESEND_API_KEY)
@@ -170,6 +176,11 @@ export async function submitContactForm(
               ${vacType ? `<tr><td style="padding: 6px 0; color: #6b7280;">Vacation type</td><td style="padding: 6px 0;">${escape(vacType)}</td></tr>` : ''}
               ${numTrav ? `<tr><td style="padding: 6px 0; color: #6b7280;">Travelers</td><td style="padding: 6px 0;">${escape(numTrav)}</td></tr>` : ''}
               ${advisorPref && advisorPref !== 'No preference' ? `<tr><td style="padding: 6px 0; color: #6b7280;">Advisor pref</td><td style="padding: 6px 0;">${escape(advisorPref)}</td></tr>` : ''}
+              ${sourcePath ? `<tr><td style="padding: 6px 0; color: #6b7280;">Sent from page</td><td style="padding: 6px 0;">${
+                siteUrl
+                  ? `<a href="${escape(siteUrl + sourcePath)}" style="color: #b45309;">${escape(sourceTitle || sourcePath)}</a>`
+                  : escape(sourceTitle || sourcePath)
+              }</td></tr>` : ''}
             </table>
 
             ${message ? `

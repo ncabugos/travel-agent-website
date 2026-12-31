@@ -43,7 +43,7 @@ export async function submitSantaBarbaraForm(
     .map(b => b.filter(Boolean).join('\n'))
 
   const lead = new FormData()
-  for (const key of ['agent_id', 'first_name', 'last_name', 'email', 'phone', 'website_url', '_fill_ms', 'cf-turnstile-response']) {
+  for (const key of ['agent_id', 'first_name', 'last_name', 'email', 'phone', 'website_url', '_fill_ms', 'cf-turnstile-response', 'source_path', 'source_title']) {
     lead.set(key, get(key))
   }
   lead.set('inquiry_type', 'santa-barbara')

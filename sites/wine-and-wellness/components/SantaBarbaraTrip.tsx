@@ -1,13 +1,15 @@
 'use client'
 
 import {
-  createContext, startTransition, useActionState, useContext, useEffect, useRef, useState,
+  createContext, startTransition, useActionState, useContext, useEffect, useState,
   type FormEvent, type ReactNode,
 } from 'react'
 import { SpamFields } from '@/components/ui/SpamFields'
 import { track } from '@/lib/analytics'
 import type { ContactFormState } from '@/lib/actions/contact'
 import { submitSantaBarbaraForm } from '@/sites/wine-and-wellness/actions/santa-barbara'
+import { addEnquirySource } from '@/sites/wine-and-wellness/enquiry-source'
+import { WWT2Received } from './WWT2Received'
 import { SB_ACTIVITIES, SB_HOTEL_OTHER } from '@/sites/wine-and-wellness/santa-barbara-content'
 
 interface Trip {
@@ -71,14 +73,8 @@ export function SantaBarbaraForm({ agentId, hotels }: { agentId: string; hotels:
   const { activities, toggleActivity, hotel, setHotel } = useTrip()
   const [state, formAction, isPending] = useActionState(submitSantaBarbaraForm, initialState)
 
-  const doneRef = useRef<HTMLDivElement>(null)
-
   useEffect(() => {
-    if (!state.success) return
-    track('generate_lead', { lead_source: 'santa_barbara' })
-    // The form is much taller than the thank-you message, so bring it into view.
-    doneRef.current?.focus({ preventScroll: true })
-    doneRef.current?.scrollIntoView({ block: 'center' })
+    if (state.success) track('generate_lead', { lead_source: 'santa_barbara' })
   }, [state.success])
 
   // Submitting through `action={...}` clears the fields even when the server
@@ -86,81 +82,79 @@ export function SantaBarbaraForm({ agentId, hotels }: { agentId: string; hotels:
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
+    addEnquirySource(data)
     startTransition(() => formAction(data))
   }
 
-  if (state.success) {
-    return (
-      <div ref={doneRef} tabIndex={-1} className="wwt-sb-done" role="status">
-        <h3 className="wwt-display wwt-h2">Thank you</h3>
-        <p className="wwt-body">We have your request and will reply by email.</p>
-      </div>
-    )
-  }
-
   return (
-    <form onSubmit={onSubmit} className="wwt-sb-form">
-      <input type="hidden" name="agent_id" value={agentId} />
+    <WWT2Received
+      sent={state.success === true}
+      title="Thank you."
+      message="Your Santa Barbara request is in our hands. We will look at your dates and what you picked, then reply by email with the next steps."
+    >
+      <form onSubmit={onSubmit} className="wwt-sb-form">
+        <input type="hidden" name="agent_id" value={agentId} />
 
-      <fieldset className="wwt-sb-wide">
-        <legend>Activities</legend>
-        <div className="wwt-sb-checks">
-          {SB_ACTIVITIES.map(a => (
-            <label key={a.name}>
-              <input
-                type="checkbox"
-                name="activities"
-                value={a.name}
-                checked={activities.includes(a.name)}
-                onChange={() => toggleActivity(a.name)}
-              />
-              {a.name}
-            </label>
-          ))}
+        <fieldset className="wwt-sb-wide">
+          <legend>Activities</legend>
+          <div className="wwt-sb-checks">
+            {SB_ACTIVITIES.map(a => (
+              <label key={a.name}>
+                <input
+                  type="checkbox"
+                  name="activities"
+                  value={a.name}
+                  checked={activities.includes(a.name)}
+                  onChange={() => toggleActivity(a.name)}
+                />
+                {a.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <label className="wwt-sb-wide">
+          Hotel
+          <select name="hotel" value={hotel} onChange={e => setHotel(e.target.value)}>
+            <option value="">Select an option</option>
+            {SB_HOTEL_OTHER.map(o => <option key={o}>{o}</option>)}
+            {hotels.map(h => <option key={h}>{h}</option>)}
+          </select>
+        </label>
+
+        <label>Travel dates<input name="dates" placeholder="May 8 to 11, or flexible" /></label>
+        <label>Group size<input name="group_size" type="number" min={1} inputMode="numeric" /></label>
+        <label>First name *<input name="first_name" required autoComplete="given-name" /></label>
+        <label>Last name *<input name="last_name" required autoComplete="family-name" /></label>
+        <label>Email *<input name="email" type="email" required autoComplete="email" /></label>
+        <label>Phone<input name="phone" type="tel" autoComplete="tel" /></label>
+
+        <label className="wwt-sb-inline wwt-sb-wide">
+          <input type="checkbox" name="children" value="Yes" />
+          Children are coming
+        </label>
+
+        <label className="wwt-sb-wide">
+          Anything else?
+          <textarea name="notes" rows={4} />
+        </label>
+
+        {state.error && (
+          <p role="alert" className="wwt-sb-error wwt-sb-wide">
+            {Object.values(state.fieldErrors ?? {}).join(' ') || state.error}
+          </p>
+        )}
+
+        <div className="wwt-sb-wide">
+          <SpamFields resetKey={state} />
+          <button type="submit" className="wwt-btn solid" disabled={isPending}>
+            {isPending ? 'Sending…' : 'Send request'}
+          </button>
+          <p className="wwt-sb-small">
+            If you request an activity, we may share your details with the local company that runs it.
+          </p>
         </div>
-      </fieldset>
-
-      <label className="wwt-sb-wide">
-        Hotel
-        <select name="hotel" value={hotel} onChange={e => setHotel(e.target.value)}>
-          <option value="">Select an option</option>
-          {SB_HOTEL_OTHER.map(o => <option key={o}>{o}</option>)}
-          {hotels.map(h => <option key={h}>{h}</option>)}
-        </select>
-      </label>
-
-      <label>Travel dates<input name="dates" placeholder="May 8 to 11, or flexible" /></label>
-      <label>Group size<input name="group_size" type="number" min={1} inputMode="numeric" /></label>
-      <label>First name *<input name="first_name" required autoComplete="given-name" /></label>
-      <label>Last name *<input name="last_name" required autoComplete="family-name" /></label>
-      <label>Email *<input name="email" type="email" required autoComplete="email" /></label>
-      <label>Phone<input name="phone" type="tel" autoComplete="tel" /></label>
-
-      <label className="wwt-sb-inline wwt-sb-wide">
-        <input type="checkbox" name="children" value="Yes" />
-        Children are coming
-      </label>
-
-      <label className="wwt-sb-wide">
-        Anything else?
-        <textarea name="notes" rows={4} />
-      </label>
-
-      {state.error && (
-        <p role="alert" className="wwt-sb-error wwt-sb-wide">
-          {Object.values(state.fieldErrors ?? {}).join(' ') || state.error}
-        </p>
-      )}
-
-      <div className="wwt-sb-wide">
-        <SpamFields resetKey={state} />
-        <button type="submit" className="wwt-btn solid" disabled={isPending}>
-          {isPending ? 'Sending…' : 'Send request'}
-        </button>
-        <p className="wwt-sb-small">
-          If you request an activity, we may share your details with the local company that runs it.
-        </p>
-      </div>
-    </form>
+      </form>
+    </WWT2Received>
   )
 }

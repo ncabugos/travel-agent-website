@@ -11,6 +11,8 @@ import { createContext, useContext, type ReactNode } from 'react'
 interface T2Persona {
   /** Render the light lead-form variant site-wide (Wine & Wellness, Coast & Compass). */
   lightLeadForm: boolean
+  /** Wine & Wellness only: its own enquiry form and "Received" message. */
+  wwtEnquiry?: boolean
 }
 
 const T2PersonaContext = createContext<T2Persona>({ lightLeadForm: false })

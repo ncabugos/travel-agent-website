@@ -348,8 +348,6 @@
 .wwt2-page .wwt-sb-form :is(input, select, textarea):focus-visible { outline: 2px solid var(--wwt-ink); outline-offset: 2px; }
 .wwt2-page .wwt-sb-form button:disabled { opacity: 0.6; cursor: wait; }
 .wwt2-page .wwt-sb-error { color: #9b2c2c; margin: 0; }
-.wwt2-page .wwt-sb-done { outline: 0; margin-top: 2.2rem; padding-block: 2rem; border-block: 1px solid var(--wwt-clay); }
-.wwt2-page .wwt-sb-done p { margin: 0.6rem 0 0; }
 
 .wwt2-page .wwt-sb-faq { margin: 2rem 0 3rem; }
 .wwt2-page .wwt-sb-faq > div { padding-block: 1.3rem; border-top: 1px solid var(--wwt-clay); }
@@ -693,4 +691,41 @@
   .wwt2-page .wwt-cl-voyages ol li::before { top: 0.65rem; bottom: -0.65rem; left: 4px; right: auto; width: 1px; height: auto; }
   .wwt2-page .wwt-cl-voyages ol li:last-child::before { display: none; }
   .wwt2-page .wwt-cl-voyages ol li::after { top: 0.4rem; }
+}
+
+/* ── Enquiry form and "Received" message ─────────────────────────────────── */
+.wwt2-page .wwt-enq-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; text-align: left; }
+.wwt2-page .wwt-enq-form > * { min-width: 0; }
+.wwt2-page .wwt-enq-wide { grid-column: 1 / -1; }
+.wwt2-page .wwt-enq-form label { font-size: 0.9375rem; color: var(--wwt-ink); }
+.wwt2-page .wwt-enq-form label :is(input, textarea) {
+  display: block; width: 100%; margin-top: 0.4rem; padding: 0.8rem 0.9rem;
+  font: inherit; font-size: 1rem; color: var(--wwt-ink);
+  background: var(--wwt-paper); border: 1px solid #8a8a8a; border-radius: 0;
+}
+.wwt2-page .wwt-enq-form textarea { resize: vertical; }
+.wwt2-page .wwt-enq-form label :is(input, textarea):focus-visible { outline: 2px solid var(--wwt-ink); outline-offset: 2px; }
+.wwt2-page .wwt-enq-form button:disabled { opacity: 0.6; cursor: wait; }
+.wwt2-page .wwt-enq-error { color: #9b2c2c; margin: 0; }
+
+.wwt2-page .wwt-enq-stage { transition: opacity 350ms var(--wwt-ease), transform 350ms var(--wwt-ease); }
+.wwt2-page .wwt-enq-stage.is-leaving { opacity: 0; transform: translateY(-12px); }
+.wwt2-page .wwt-enq-received {
+  outline: 0; text-align: center; padding: clamp(3rem, 7vw, 5rem) 1.5rem;
+  background: var(--wwt-paper); border-block: 1px solid var(--wwt-clay);
+  animation: wwt-enq-in 600ms var(--wwt-ease) both;
+}
+.wwt2-page .wwt-sb-section .wwt-enq-received { margin-top: 2.2rem; }
+.wwt2-page .wwt-enq-received svg { display: block; margin: 0 auto 1.6rem; }
+.wwt2-page .wwt-enq-received :is(circle, path) { stroke-dasharray: 1; animation: wwt-enq-draw 900ms 150ms var(--wwt-ease) both; }
+.wwt2-page .wwt-enq-received path { animation-duration: 500ms; animation-delay: 800ms; }
+.wwt2-page .wwt-enq-received h3 { margin: 0.7rem 0 0; overflow-wrap: anywhere; }
+.wwt2-page .wwt-enq-received .wwt-body { max-width: 46ch; margin: 0.9rem auto 0; overflow-wrap: anywhere; }
+.wwt2-page .wwt-enq-received strong { font-weight: 500; color: var(--wwt-ink); }
+@keyframes wwt-enq-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes wwt-enq-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (max-width: 640px) { .wwt2-page .wwt-enq-form { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .wwt2-page .wwt-enq-stage { transition: none; }
+  .wwt2-page .wwt-enq-received, .wwt2-page .wwt-enq-received :is(circle, path) { animation: none; }
 }

@@ -108,7 +108,15 @@ The wellness page is `app/t2/[agentId]/experiences/page.tsx` (the `isWwt` branch
 
 Every article ends with a photo, a headline, a proof line for that type of travel and a Book now button. Copy, photos and the rules that pick the type: `booking-banners.ts`. Layout: `components/JournalBookingBanner.tsx`. It shows only when `bespoke_layout = wwt`.
 
-Book now opens `/contact?trip=<type>`, which fills in "Destination of Interest" so the enquiry email names the type of trip.
+Book now opens `/contact?trip=<type>`, which fills in "Trip or destination" so the enquiry email names the type of trip.
+
+## Enquiry forms (Dec 2026)
+
+Every form on this site uses `components/WWT2EnquiryForm.tsx`, except Santa Barbara, which has its own. Other advisors keep the shared t2 forms.
+
+- After sending, the form fades out and a "Received" message with a drawn check mark takes its place: `components/WWT2Received.tsx`. If the email fails, the form stays with everything the visitor typed.
+- Each enquiry names the page it came from, in the email ("Sent from page") and in the portal message ("Sent from:"). A form on a page reports that page. The contact page reports the page whose link was clicked, stored for the tab by `components/EnquirySourceTracker.tsx`. Someone who opens the contact page directly has no page to report.
+- "Trip or destination" fills in from the page: the hotel, cruise line or journey name, or a plain name for section pages. The list is in `enquiry-source.ts`. Add new section pages there.
 
 ## Windstar and Four Seasons jet photos (Dec 2026)
 

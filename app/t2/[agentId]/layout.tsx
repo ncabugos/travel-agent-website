@@ -9,6 +9,7 @@ import { LidoMobileNav } from '@/demos/lido-collective/components/LidoMobileNav'
 import { T2Footer } from '@/components/t2/T2Footer'
 import { WWT2Nav } from '@/sites/wine-and-wellness/components/WWT2Nav'
 import { WWT2Footer } from '@/sites/wine-and-wellness/components/WWT2Footer'
+import { EnquirySourceTracker } from '@/sites/wine-and-wellness/components/EnquirySourceTracker'
 import { RelaxuryNav } from '@/sites/relaxury/components/RelaxuryNav'
 import { RelaxuryFooter } from '@/sites/relaxury/components/RelaxuryFooter'
 import { RELAXURY, isRelaxury } from '@/sites/relaxury/content'
@@ -135,6 +136,7 @@ export default async function T2Layout({ children, params }: LayoutProps) {
         `}</style>
       )}
       {/* WWT flagship — bespoke nav on every page (home + subpages). */}
+      {isWwt2 && <EnquirySourceTracker />}
       {isWwt2 ? (
         <WWT2Nav base={`/t2/${agentId}`} agencyName={agent?.agency_name ?? 'Wine & Wellness Travel'} />
       ) : isRlx ? (
@@ -162,7 +164,7 @@ export default async function T2Layout({ children, params }: LayoutProps) {
           modules={agent?.active_modules ?? null}
         />
       )}
-      <T2PersonaProvider value={{ lightLeadForm: isWwt2 || isRlx || agentId === 'coast-compass-demo' }}>
+      <T2PersonaProvider value={{ lightLeadForm: isWwt2 || isRlx || agentId === 'coast-compass-demo', wwtEnquiry: isWwt2 }}>
         <main>{children}</main>
       </T2PersonaProvider>
       {isWwt2 ? (
