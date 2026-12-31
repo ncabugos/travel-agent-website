@@ -3,6 +3,8 @@
 import { useActionState } from 'react'
 import { submitContactForm, type ContactFormState } from '@/lib/actions/contact'
 import { SpamFields } from '@/components/ui/SpamFields'
+import { WWT2EnquiryForm } from '@/sites/wine-and-wellness/components/WWT2EnquiryForm'
+import { useT2Persona } from './T2Persona'
 
 interface Props {
   heading?: string
@@ -28,6 +30,7 @@ export function T2LeadFormLight({
 }: Props) {
   const [state, formAction, isPending] = useActionState(submitContactForm, initialState)
   const submitted = state.success === true
+  const { wwtEnquiry } = useT2Persona()
 
   return (
     <section className="t2-lead-light-section">
@@ -36,7 +39,9 @@ export function T2LeadFormLight({
         <h2 className="t2-heading t2-heading-lg t2-lead-light-heading">{heading}</h2>
         <p className="t2-lead-light-sub">{subheading}</p>
 
-        {submitted ? (
+        {wwtEnquiry ? (
+          <WWT2EnquiryForm agentId={agentId} />
+        ) : submitted ? (
           <div className="t2-lead-light-success">
             <p className="t2-lead-light-success-title">Thank You</p>
             <p className="t2-lead-light-success-body">

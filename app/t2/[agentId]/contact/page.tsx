@@ -6,6 +6,7 @@ import { JsonLd, contactPageSchema } from '@/components/seo/JsonLd'
 import Image from 'next/image'
 import RelaxuryContact from '@/sites/relaxury/pages/contact'
 import { RELAXURY, isRelaxury } from '@/sites/relaxury/content'
+import { WWT2EnquiryForm } from '@/sites/wine-and-wellness/components/WWT2EnquiryForm'
 import { tripLabel } from '@/sites/wine-and-wellness/booking-banners'
 
 interface PageProps {
@@ -36,8 +37,7 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
   const { hotel, intent, trip } = (await searchParams) ?? {}
   const advisorIntent = intent === 'advisor'
   const agent = await getAgentProfile(agentId)
-  // Set by the Book now banner on Wine & Wellness journal articles.
-  const destination = agent?.bespoke_layout === 'wwt' ? tripLabel(trip) : undefined
+  const isWwt = agent?.bespoke_layout === 'wwt'
 
   if (agent && isRelaxury(agent)) {
     return (
@@ -126,7 +126,11 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
                 ? 'Tell us how you like to travel and we’ll match you with the right specialist. We respond within 24 hours.'
                 : 'Tell us about your next dream trip and we’ll get back to you within 24 hours.'}
             </p>
-            <T2ContactForm agentId={agentId} hotel={hotel} advisorIntent={advisorIntent} destination={destination} />
+            {isWwt ? (
+              <WWT2EnquiryForm agentId={agentId} hotel={hotel} advisorIntent={advisorIntent} trip={tripLabel(trip)} replyWithin="24 hours" />
+            ) : (
+              <T2ContactForm agentId={agentId} hotel={hotel} advisorIntent={advisorIntent} />
+            )}
           </div>
         </div>
       </section>
