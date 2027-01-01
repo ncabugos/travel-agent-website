@@ -757,11 +757,20 @@
 }
 .wwt2-page .wwt-hs-film h2 { color: #fff; }
 .wwt2-page .wwt-hs-film button {
-  flex-shrink: 0; min-height: 44px; padding: 0 1.3rem; border: 1px solid rgba(255,255,255,0.8);
-  background: rgba(0,0,0,0.25); color: #fff; font: inherit; font-size: 0.875rem; cursor: pointer;
+  position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; width: 100%;
+  padding: 0; border: 0; background: none; color: #fff; cursor: pointer;
 }
-.wwt2-page .wwt-hs-film button:hover { background: #fff; color: var(--wwt-ink); }
-.wwt2-page .wwt-hs-film button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.wwt2-page .wwt-hs-film button span {
+  display: grid; place-items: center; width: clamp(68px, 7vw, 96px); aspect-ratio: 1; border: 1px solid #fff; border-radius: 50%;
+  background: rgba(0,0,0,0.18); transition: opacity 0.3s, background-color 0.3s, color 0.3s;
+}
+.wwt2-page .wwt-hs-film button svg { width: 34%; height: 34%; }
+.wwt2-page .wwt-hs-film button[data-playing='true'] span { opacity: 0; }
+.wwt2-page .wwt-hs-film button:focus-visible { outline: none; }
+.wwt2-page .wwt-hs-film button:focus-visible span { opacity: 1; outline: 2px solid #fff; outline-offset: 4px; }
+@media (hover: hover) {
+  .wwt2-page .wwt-hs-film button:hover span { opacity: 1; background: #fff; color: var(--wwt-ink); }
+}
 
 .wwt2-page .wwt-hs-review { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(2.5rem, 7vw, 7rem); align-items: start; }
 .wwt2-page .wwt-hs-review article { max-width: 68ch; font-size: 1.0625rem; line-height: 1.85; color: var(--wwt-ink-soft); }
@@ -834,7 +843,6 @@
 @media (max-width: 900px) {
   .wwt2-page .wwt-hs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
   .wwt2-page .wwt-hs-film video { height: auto; aspect-ratio: 4 / 5; }
-  .wwt2-page .wwt-hs-film > div { flex-direction: column; align-items: flex-start; }
   .wwt2-page .wwt-hs-review, .wwt2-page .wwt-hs-chapter { grid-template-columns: minmax(0, 1fr); }
   .wwt2-page .wwt-hs-review aside { position: static; }
   .wwt2-page .wwt-hs-experiences, .wwt2-page .wwt-hs-critics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -848,5 +856,5 @@
   .wwt2-page .wwt-hs-experiences, .wwt2-page .wwt-hs-critics { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wwt2-page .wwt-hs-masonry img { transition: none; }
+  .wwt2-page .wwt-hs-masonry img, .wwt2-page .wwt-hs-film button span { transition: none; }
 }
