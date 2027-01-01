@@ -15,7 +15,7 @@ Moved here 2026-12-07 from `components/t2/wwt2/`, `components/t2/wwt/`, `app/t2/
 `pages/home.tsx` was simplified so wine is one trip style among several. Sections, in order:
 
 1. Hero: full-screen photos, two-line headline low in the frame, scroll cue.
-2. Introduction: one sentence, one line, Start Planning button.
+2. Introduction ("Who we are"): heading, two short story paragraphs, a closing line, Start Planning button.
 3. Ways to travel: heading and link on the left, eight portrait cards that scroll sideways
    (Hotels, Villas, Wellness, River Cruises, Yachts, Private Jets, Safaris, Santa Barbara).
    Labels match the nav.

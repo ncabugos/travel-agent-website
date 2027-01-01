@@ -128,12 +128,22 @@ export default async function WWTHomeV2({ params }: PageProps) {
 
       <section id="intro" className="wwt-band-alt wwt-home-intro">
         <Reveal className="wwt-shell">
-          <p className="wwt-display wwt-home-intro-lede">
-            Hotels and villas, wellness resorts, wine regions, yachts, private jets and safaris.
+          <p className="wwt-eyebrow">Who we are</p>
+          <h2 className="wwt-display wwt-h2 wwt-home-intro-title">
+            The ones who know which door to knock on
+          </h2>
+          <p className="wwt-body">
+            The extraordinary rarely has a sign out front. It is the bottle a winemaker brings up
+            from the back of the cellar. The harbor only a small yacht can slip into. Breakfast on
+            the savannah, with elephants for company.
           </p>
           <p className="wwt-body">
-            Your advisor plans the trip and adds Virtuoso benefits to every stay.
+            We know where to find it, and how to get you there well: the suite or villa with the
+            right view, the private jet that gives you back a day, the wellness resort where you
+            finally exhale. As a Virtuoso member agency, we add the quiet extras too, like
+            breakfast each morning and a hotel that welcomes you by name.
           </p>
+          <p className="wwt-display wwt-home-intro-close">Tell us where. We know the way.</p>
           <Link href={`${base}/contact`} className="wwt-btn solid">
             Start Planning
           </Link>
@@ -178,11 +188,12 @@ export default async function WWTHomeV2({ params }: PageProps) {
         .wwt2-page main { padding-top: 0; }
 
         .wwt-home-intro { padding-block: clamp(4rem, 8vw, 7rem); text-align: center; scroll-margin-top: 4rem; }
-        .wwt2-page .wwt-home-intro-lede {
+        .wwt2-page .wwt-home-intro-title { max-width: 26ch; margin: 1.2rem auto 2rem; text-wrap: balance; }
+        .wwt2-page .wwt-home-intro .wwt-body { margin: 0 auto 1.2rem; max-width: 58ch; line-height: 1.75; text-wrap: balance; }
+        .wwt2-page .wwt-home-intro-close {
           font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.35;
-          max-width: 30ch; margin: 0 auto;
+          margin: 2rem auto 2.4rem; text-wrap: balance;
         }
-        .wwt2-page .wwt-home-intro .wwt-body { margin: 1.4rem auto 2.4rem; max-width: 46ch; }
       `}</style>
     </>
   )
