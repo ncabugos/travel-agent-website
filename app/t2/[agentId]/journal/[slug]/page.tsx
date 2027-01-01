@@ -7,6 +7,8 @@ import { getAgentProfile } from '@/lib/suppliers'
 import { buildMetadata } from '@/lib/seo'
 import { JsonLd, articleSchema, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { JournalBookingBanner } from '@/sites/wine-and-wellness/components/JournalBookingBanner'
+import { getHotelShowcase } from '@/sites/wine-and-wellness/hotel-showcases'
+import { HotelShowcaseView } from '@/sites/wine-and-wellness/pages/hotel-showcase'
 import type { GalleryImage } from '@/types/index'
 import type { Metadata } from 'next'
 
@@ -80,6 +82,23 @@ export default async function T2JournalPostPage({ params }: PageProps) {
         ]),
       ]
     : []
+
+  const showcase = agent?.bespoke_layout === 'wwt' ? getHotelShowcase(post.slug) : undefined
+  if (agent && showcase) {
+    return (
+      <>
+        <JsonLd data={articleSchemas} />
+        <HotelShowcaseView
+          agent={agent}
+          post={post}
+          bodyHtml={renderedBody}
+          hotel={showcase}
+          morePosts={otherPosts}
+          base={agent.custom_domain ? '' : base}
+        />
+      </>
+    )
+  }
 
   return (
     <main style={{ background: 'var(--t2-bg)' }}>

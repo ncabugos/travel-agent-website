@@ -4,20 +4,25 @@ import type { BlogPost } from '@/types/index'
 import { BOOKING_BANNERS, tripTypeForPost } from '../booking-banners'
 
 /** "Book now" banner at the end of a journal article. Copy: ../booking-banners.ts */
-export function JournalBookingBanner({ post, base }: { post: BlogPost; base: string }) {
+export function JournalBookingBanner({ post, base, hotel }: {
+  post: BlogPost
+  base: string
+  /** On a hotel showcase: that hotel's photo, and its name in the contact form. */
+  hotel?: { name: string; image: string; alt: string }
+}) {
   const type = tripTypeForPost(post)
   const banner = BOOKING_BANNERS[type]
 
   return (
     <aside className="wwt2-book" aria-label="Book this type of trip">
       <div className="wwt2-book-photo">
-        <Image src={banner.image} alt={banner.alt} fill sizes="(max-width: 700px) 100vw, 320px" />
+        <Image src={hotel?.image ?? banner.image} alt={hotel?.alt ?? banner.alt} fill sizes="(max-width: 700px) 100vw, 320px" />
       </div>
       <div className="wwt2-book-panel">
         <h2 className="wwt-display wwt-h2 wwt2-book-title">{banner.headline}</h2>
         <p className="wwt-body wwt2-book-proof">{banner.proof}</p>
         <Link
-          href={`${base}/contact?trip=${type}`}
+          href={`${base}/contact?${hotel ? `hotel=${encodeURIComponent(hotel.name)}` : `trip=${type}`}`}
           className="wwt-btn solid"
           data-event="journal_book_now"
           data-prop-trip={type}
