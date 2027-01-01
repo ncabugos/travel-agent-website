@@ -9,6 +9,7 @@ import { featureAllowed, tierAllows, type Tier } from '@/lib/tier-features'
 import { canonicalUrl } from '@/lib/seo'
 import { bespokeBlocksSection, isRelaxury } from '@/sites/relaxury/content'
 import { RELAXURY_DESTINATIONS } from '@/sites/relaxury/destinations'
+import { WWT_DESTINATIONS } from '@/sites/wine-and-wellness/destinations'
 import { SB_HOTELS, SB_PATH, SB_UPDATED } from '@/sites/wine-and-wellness/santa-barbara-content'
 
 export const dynamic = 'force-dynamic'
@@ -76,6 +77,9 @@ export async function GET(_req: Request, { params }: RouteContext) {
     urls.push({ loc: canonicalUrl(agent, SB_PATH), lastmod: SB_UPDATED.iso, changefreq: 'monthly', priority: 0.8 })
     for (const hotel of SB_HOTELS) {
       urls.push({ loc: canonicalUrl(agent, `hotels/${hotel.slug}`), changefreq: 'monthly', priority: 0.6 })
+    }
+    for (const d of WWT_DESTINATIONS) {
+      urls.push({ loc: canonicalUrl(agent, `destinations/${d.slug}`), lastmod: d.updated.iso, changefreq: 'monthly', priority: 0.8 })
     }
   }
 

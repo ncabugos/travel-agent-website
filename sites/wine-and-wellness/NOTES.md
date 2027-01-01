@@ -82,6 +82,27 @@ Every `/find-cruise/<slug>` page uses one layout, `pages/cruise-line.tsx`. The s
 - A ship without a photo shows one from the line, labelled "Pictured: <line>".
 - The offer banner shows only when there is a live promo. The footer carries the closing call to action.
 
+## Destination pages (Jan 2027)
+
+`/destinations/italy` and `/destinations/tuscany`. One template
+(`pages/destination.tsx`); all copy, photos and settings are in `destinations.ts`.
+Add an entry there and the page, sitemap and enquiry form pick it up. There is no
+`/destinations` index page or menu link yet.
+
+- **Hotel list** ("All 186 hotels in Italy") is live from `luxury_hotels`, grouped by
+  the areas in `destinations.ts`. City wins over region, because two Sardinia hotels
+  are filed under `Toscana` and three hotels have no region. The list only reads
+  Italian hotels for now: change the `getHotels` call before adding another country.
+- **Villas**: `senese-italy` and `villa-pamina-italy` have broken photos at onefinestay,
+  and a few villas share one photo, so they are not featured.
+- **Photos** are the hotels' own, so a photo next to an activity shows the hotel, not
+  the activity. Truffle hunting and pasta making still need real ones.
+- **Experiences** are worded as "on request". No partner is named until one is confirmed.
+- Facts to recheck each year: Venice day visitor fee (cda.ve.it), ETIAS, hotel seasons,
+  Aman at Sea's first sailing. Sources: visittuscany.com (harvest, truffle fair),
+  rosewoodhotels.com, borgosantopietro.com, Trainline and Rail Europe (train times),
+  travelerstoday.com (Venice 2027), cruiseindustrynews.com (Amangati).
+
 ## Santa Barbara page (Dec 2026)
 
 Goal: activity leads that Nick forwards to Gold Coast Adventure Co., and bookings for local hotels. Plan: `tasks/santa-barbara-page.md`.

@@ -25,8 +25,8 @@ const SECTION_TOPICS: Record<string, string> = {
   '/santa-barbara': 'Santa Barbara',
 }
 
-// On these pages the heading is the name of a hotel, cruise line or journey.
-const NAMED_PAGE = /^\/(hotels|book-hotel|find-cruise|private-jets|safaris)\/./
+// On these pages the heading is the name of a hotel, cruise line, journey or destination.
+const NAMED_PAGE = /^\/(hotels|book-hotel|find-cruise|private-jets|safaris|destinations)\/./
 
 /** Drops the platform prefix, so paths match the live domain. */
 const sitePath = (pathname: string) => pathname.replace(/^\/t2\/[^/]+/, '').replace(/\/+$/, '') || '/'
