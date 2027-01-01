@@ -189,7 +189,7 @@ export default async function WWTHomeV2({ params }: PageProps) {
 
         .wwt-home-intro { padding-block: clamp(4rem, 8vw, 7rem); text-align: center; scroll-margin-top: 4rem; }
         .wwt2-page .wwt-home-intro-title { max-width: 26ch; margin: 1.2rem auto 2rem; text-wrap: balance; }
-        .wwt2-page .wwt-home-intro .wwt-body { margin: 0 auto 1.2rem; max-width: 58ch; line-height: 1.75; text-wrap: pretty; }
+        .wwt2-page .wwt-home-intro .wwt-body { margin: 0 auto 1.2rem; max-width: 58ch; line-height: 1.75; text-wrap: balance; }
         .wwt2-page .wwt-home-intro-close {
           font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.35;
           margin: 2rem auto 2.4rem; text-wrap: balance;
