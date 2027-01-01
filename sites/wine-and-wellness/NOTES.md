@@ -455,3 +455,63 @@ Twelve more lines, set up the same way as the river lines. Yachts: SeaDream, Sea
 | `expedition/intrepid-g1.jpg` | https://www.intrepidtravel.com/v3/assets/blt0de87ff52d9c34a8/bltb4e835b5480e925a/67527bf519b904634c92ab8d/Intrepid-Travel-Ecquador-Galapagos-Fernandina-Island-marine-iguana-on-rock.jpg?width=2400&quality=85&format=jpg |
 | `expedition/intrepid-g2.jpg` | https://www.intrepidtravel.com/v3/assets/blt0de87ff52d9c34a8/bltb9745db1b297fb72/649cecca60f461233ad936a4/Intrepid-Travel-croatia-adventure-cruising-aurora-sundeck_IMGP6345-1100x735.jpg?width=2400&quality=85&format=jpg |
 | `expedition/intrepid-g3.jpg` | https://www.intrepidtravel.com/v3/assets/blt0de87ff52d9c34a8/bltf6e1246ab65e5a9a/6865cfe790912c2a35a812e7/Intrepid-Travel-Ecuador-Galapagos-Isabela-Island-Punta-Vicente-Roca-zodiac-excursion-group-with-leader-jacinto.jpg?width=2400&quality=85&format=jpg |
+
+## Hotel showcases (Jan 2027)
+
+A journal article about one hotel, with its own layout: film, rooms, dining, experiences, masonry gallery, history, critics, Rosewood Elite (or other program) benefits and questions. Layout: `pages/hotel-showcase.tsx`, `components/WWT2Film.tsx`, `components/WWT2Masonry.tsx` and `.wwt-hs-*` in `styles.css`.
+
+To add a hotel:
+
+1. Write the review as a normal journal article. Title, excerpt, cover, SEO fields and the review text all come from there.
+2. Copy `hotel-showcases/rosewood-miramar-beach.ts`, change the content, and add it to the list in `hotel-showcases/index.ts` under the article's slug. Without an entry the article uses the standard layout.
+3. Put photos in `public/sites/wine-and-wellness/hotels/<hotel>/` and a short silent film (mp4, under about 5 MB) in `public/media/wine-and-wellness/`. An mp4 anywhere else returns a 404 on the custom domain, because `middleware.ts` only skips `/media/` and image files.
+4. Keep the counts: four facts, experiences and critics in threes, four gallery columns with the same mix of upright and wide photos. The columns then end level.
+
+Paraphrase reviews and link to them. Don't write that Nick stayed somewhere unless he says so.
+
+Rosewood Miramar Beach facts were checked January 1, 2027. Sources: rosewoodhotels.com (press releases of May 7 and June 22, 2026, dining, pools, experiences and awards pages), caruso.com, Forbes Travel Guide, MICHELIN Guide, Time Out (October 2024), Business Insider (February 2025), Fodor's, Sunset (September 2026, rates), Santa Barbara Vintage Photography, Santa Barbara Independent, Santa Barbara Magazine and Haute Residence (history), Noozhawk (building plans). Room counts differ between sources (152 to 161); 152 is the hotel's own 2026 figure. Elite benefits match the Rosewood Elite row in `hotel_programs`.
+
+Photos come from Rosewood's own image library, `https://picasso.rosewoodhotelgroup.com/transform/<id>/<name>`. The film is the hero video on the hotel's home page, with the sound removed. `hero-from-the-water.jpg` is a crop of the same photo as `gallery-swim-raft.jpg`.
+
+| File in `public/sites/wine-and-wellness/hotels/rosewood-miramar-beach/` | Source |
+| --- | --- |
+| `cover-beach-houses.jpg` | `2cc7e2f9-d043-4c3c-9302-8a361a9341c3/RWSBM_Global_3-0_Brand-com_Assets_Experience_Beach_Sup_1-1` |
+| `room-beach-house.jpg` | `597d981b-59c9-4423-9a0f-66371084cf5b/RWSBM_3-0_Brand-com_Assets_Beach-House-King` |
+| `room-garden-bungalow.jpg` | `5be1bdf0-ff2e-4008-bc10-0aacc1179b73/RWSBM_3-0_Brand-com_Assets_Accommodations_Garden-Bungalow_Patio` |
+| `room-lanai.jpg` | `66bc5e3b-d0df-4983-b280-36e6a2b15617/RWSBM_3-0_Brand-com_Assets_Accommodations_LanaiKing_Room` |
+| `room-manor-house.jpg` | `e168e36e-7d02-4b6d-b06a-3ab68dfd2f1e/RWSBM_3-0_Brand-com_Assets_Accommodations_MiramarSuite_Room` |
+| `dining-carusos.jpg` | `91ccc786-e185-44cb-ba48-ea4b863f47ff/RWSBM_3-0_Brand-com_Assets_Dining_Carusos_06` |
+| `dining-ama-sushi.jpg` | `113ac33c-d897-4d7e-9d0b-dde6ad5d093e/RWSBM_3-0_Brand-com_Assets_Facilities_Interior_AMASushi` |
+| `dining-revere-room.jpg` | `dc75ebe3-674a-4f5c-931a-a1a42bc56f85/RWSBM_3-0_Brand-com_Assets_Facilities_Interior_TheRevereRoom_DiningRoom` |
+| `dining-manor-bar.jpg` | `8447e12b-2d4c-459e-a41b-76a52df96f18/RWSBM_3-0_Brand-com_Assets_Facilities_Interior_TheManorBar` |
+| `dining-beach-bar.jpg` | `4dc287d9-c028-432a-b65b-a94722024e44/RWSBM_3-0_Brand-com_Assets_Facilities_Exterior_MiramarBeachBar` |
+| `dining-frontemare.jpg` | `8317af03-1140-42af-a97d-1a0c2f0cfb2c/RWSBM_3-0_Brand-com_Assets_Facilities_Food-and-beverage_Dining_FronteMare_SeanBertrand_2` |
+| `experience-sapore-di-stelle.jpg` | `ac03516d-ba0f-4b23-a511-0ab961fb2234/RWSBM_3-0_Brand-com_Assets_Experiences_BeachDinners_BlakeBronstad_1` |
+| `experience-surf.jpg` | `0d018616-3440-4350-9cb1-3118be596cee/RWSBM_3-0_Brand-com_Assets_Resort_Exterior_Beachfront` |
+| `experience-sense-spa.jpg` | `e34e80f8-68c1-457f-b44c-2ce95ad4c752/RWSBM_3-0_Brand-com_Assets_Spa_PlungePool_1` |
+| `experience-beekeeping.jpg` | `20fc1089-4bb7-4efa-8f92-a17e55665db3/RWSBM_3-0_Brand-com_Assets_Experiences_Bees_miramarbees` |
+| `experience-book-concierge.jpg` | `cc7111f6-d035-4047-abca-e50d7df7e077/RWSBM_Facilities_Interior_TheStudy` |
+| `experience-explorers.jpg` | `c63d351f-bc6e-4d9f-bff2-dee084f1a371/RWSBM_3-0_Brand-com_Assets_Experiences_Lifestyle_FamilyBeach_BlakeBronstad_2` |
+| `history-manor-foyer.jpg` | `1938e8e4-ff67-4992-be47-abd730d3c1eb/RWSBM_Facilities_ManorHouseGrandFoyer-2` |
+| `history-carusos-sunset.jpg` | `fc19bc6c-657f-44b0-b962-44b82627fe29/RWSBM_Global_3-0_Brand-com_Assets_3-0_Brand-com_Assets_Facilities_Interior_Caruso-s_DiningRoom` |
+| `elite-breakfast.jpg` | `0aa56b52-b4ab-4172-ba54-c73f22fc1111/RWSBM_3-0_Brand-com_Assets_Dining_RevereRoom_Dishes-5` |
+| `elite-upgrade.jpg` | `7ada22a6-c9f0-4f80-aee1-17feb0ede641/RWSBM_3-0_Brand-com_Assets_Accomodations_AmbassadorSuite_NEW-5` |
+| `elite-welcome.jpg` | `41eaff3d-1d5a-42d9-a445-e659cbd8175b/RWSBM_3-0_Brand-com_Assets_Associate_F-B` |
+| `miramar-jolly.jpg` | `a781134b-64a4-491e-8a52-a3013d1ff2f3/RWSBM_3-0_Brand-com_Assets_Resort_Exterior_FontDrive_Jolly` |
+| `elite-bungalow-suite.jpg` | `3d1a6efe-d45d-4b89-8378-dad158395bc9/RWSBM_3-0_Brand-com_Assets_Accommodations_GardenBungalowSuite_Room` |
+| `elite-spa.jpg` | `023e90bf-3e63-4023-acee-c500fcdced66/RWSBM_3-0_Brand-com_Assets_Facilities_Wellness_HotStone_BlakeBronstad_1` |
+| `gallery-beach-umbrellas.jpg` | `ad8e4342-eff1-49e3-8dd8-567868a05620/RWSBM_BeachHouse-5` |
+| `gallery-cabana-pool.jpg` | `bc985f63-ab0a-47fb-a9aa-fc189b28ef88/RWSBM_3-0_Brand-com_Assets_Facilities_Wellness_PoolandBeach_CabanaPool` |
+| `gallery-revere-table.jpg` | `42a76806-65f4-4ab4-95c5-0a1b54da96cb/RWSBM_F-B_Dining_Revere-1` |
+| `gallery-great-lawn.jpg` | `8005e577-e950-4798-bff0-610766049e0b/_3-0_Brand-com_Assets_Facilities_Exterior_GreatLawn_1` |
+| `gallery-carusos-dish.jpg` | `0f56c70c-ff60-495f-b43b-f9a74458e652/RWSBM_Global_3-0_Brand-com_Assets_Dining_Carusos_09` |
+| `gallery-terrace.jpg` | `23e1c657-10bc-410a-bc1c-bddb8a074a91/RWSBM_3-0_Brand-com_Assets_Accommodations_BeachHouse_Terrace_King_Patio_1` |
+| `gallery-discovery-green.jpg` | `b5721aed-3e7f-4e2c-961b-d9a9fa17eb16/RWSBM_Rebrand_DiscoveryGreen_25-1` |
+| `gallery-swim-raft.jpg` | `58a65d92-9971-4579-b293-62be137a64ec/RWSBM_3-0_Brand-com_Assets_Facilities_Beachfront_Destination` |
+| `gallery-evening-sky.jpg` | `a62f32eb-25d0-44ac-8770-f23c2bf4dfe3/RWSBM_Facilities_Beachfront_Destination` |
+| `gallery-ama-garden.jpg` | `11544d07-5dbc-46b1-8dc2-f57a6c98fb9a/RWSBM_3-0_Brand-com_Assets_Facilities_Exterior_AMASushi` |
+| `gallery-sashimi.jpg` | `08ce7e3e-c330-4bde-a774-e371f940dead/RWSBM_AMASushi_FoodandBeverage_1-age_1` |
+| `gallery-sunset.jpg` | `e196ec7f-012f-454a-a5e5-629355fdfd71/RWSBM_Destination_Beach_2` |
+| `gallery-wine-cellar.jpg` | `4a1e2ba5-cef6-4f94-8ca5-dc779c4da222/RWSBM_FoodandBeverage_WineCellar-13` |
+| `gallery-pasta.jpg` | `ba7f3379-70c0-4b1d-9646-fbc2f5ee677d/RWSBM_Experiences_Caruso-s_Menu` |
+| `gallery-manor-pool.jpg` | `aac26056-6c82-42e7-9475-81562edb9d1e/RWSBM_3-0_Brand-com_Assets_Facilities_Exterior_ManorPool` |
