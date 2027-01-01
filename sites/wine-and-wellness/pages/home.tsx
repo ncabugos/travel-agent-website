@@ -115,7 +115,7 @@ export default async function WWTHomeV2({ params }: PageProps) {
   return (
     <>
       <WWT2Hero
-        headline="Luxury travel,"
+        headline="Extraordinary experiences,"
         headlineItalic="personally planned."
         images={[
           '/media/hero%20images/four-seasons-taormina-pool-hero.jpg',
