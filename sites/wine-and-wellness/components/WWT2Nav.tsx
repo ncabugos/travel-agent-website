@@ -63,11 +63,19 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
   // Same groups and labels as WWT2Footer; keep the two in sync.
   const groups: NavGroup[] = [
     {
+      title: 'Destinations',
+      links: [
+        { label: 'Italy', href: `${base}/destinations/italy` },
+        { label: 'Tuscany', href: `${base}/destinations/tuscany` },
+        { label: 'Santa Barbara', href: `${base}/santa-barbara` },
+        { label: 'All Destinations', href: `${base}/destinations` },
+      ],
+    },
+    {
       title: 'Stays',
       links: [
         { label: 'Hotels', href: `${base}/book-hotel` },
         { label: 'Villas', href: `${base}/book-villa` },
-        { label: 'Santa Barbara', href: `${base}/santa-barbara` },
       ],
     },
     {
@@ -254,8 +262,8 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
         .wwt2-overlay.is-open { opacity: 1; visibility: visible; }
         .wwt2-overlay-nav {
           max-width: var(--wwt-max); margin: 0 auto;
-          display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 3rem clamp(1.5rem, 4vw, 4rem);
+          display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 3rem clamp(1.25rem, 2.4vw, 2.5rem);
         }
         .wwt2-overlay-group {
           border-top: 1px solid rgba(255,255,255,0.18);
@@ -274,7 +282,7 @@ export function WWT2Nav({ base, agencyName }: WWT2NavProps) {
         .wwt2-overlay-link {
           display: inline-block; padding: 0.3rem 0;
           font-family: var(--wwt-serif); font-weight: 300;
-          font-size: clamp(1.6rem, 2.4vw, 2.25rem); line-height: 1.2;
+          font-size: clamp(1.5rem, 1.85vw, 1.9rem); line-height: 1.2;
           color: var(--wwt-on-night); text-decoration: none;
           background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
           transition: background-size 400ms var(--wwt-ease);

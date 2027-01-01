@@ -7,6 +7,7 @@ export async function GET(req: NextRequest) {
   const country  = url.searchParams.get('country')  ?? ''
   const vibe     = url.searchParams.get('vibe')     ?? ''
   const brand    = url.searchParams.get('brand')    ?? ''
+  const region   = url.searchParams.get('region')   ?? ''
   const page     = Number(url.searchParams.get('page')     ?? '1')
   const pageSize = Number(url.searchParams.get('pageSize') ?? '12')
 
@@ -15,6 +16,7 @@ export async function GET(req: NextRequest) {
     country: country || undefined,
     vibe:    vibe    || undefined,
     brand:   brand   || undefined,
+    regions: region  ? [region] : undefined,
     page,
     pageSize,
   })

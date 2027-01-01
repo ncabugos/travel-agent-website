@@ -1,11 +1,14 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 
 interface FinderGroup {
   id: string
   label: string
+  /** A photo and a few sentences above the list. */
+  intro?: { line: string; image: string; alt: string }
   hotels: { href: string; name: string; town: string }[]
 }
 
@@ -17,7 +20,7 @@ const FIRST = 12
  * list, and a `#hotels-<area>` link elsewhere on the page opens that area.
  * All areas are in the HTML, so search engines can follow every link.
  */
-export function WWT2HotelFinder({ title, body, groups }: { title: string; body: string; groups: FinderGroup[] }) {
+export function WWT2HotelFinder({ title, body, groups, itemsLabel = 'Hotels' }: { title: string; body: string; groups: FinderGroup[]; itemsLabel?: string }) {
   const [active, setActive] = useState(groups[0]?.id)
   const [all, setAll] = useState(false)
   const count = groups.find(g => g.id === active)?.hotels.length ?? 0
@@ -60,10 +63,16 @@ export function WWT2HotelFinder({ title, body, groups }: { title: string; body: 
           ))}
         </div>
         <div>
+          {groups.map(g => g.intro && (
+            <div key={g.id} hidden={g.id !== active} className="wwt-dst-region">
+              <div><Image src={g.intro.image} alt={g.intro.alt} fill sizes="(max-width: 900px) 100vw, 60vw" /></div>
+              <p className="wwt-body">{g.intro.line}</p>
+            </div>
+          ))}
           {groups.map(g => (
-            <ul key={g.id} hidden={g.id !== active} aria-label={`Hotels: ${g.label}`}>
+            <ul key={g.id} hidden={g.id !== active} aria-label={`${itemsLabel}: ${g.label}`}>
               {g.hotels.map((h, i) => (
-                <li key={h.href} hidden={!all && i >= FIRST}>
+                <li key={h.href + h.name} hidden={!all && i >= FIRST}>
                   <Link href={h.href} prefetch={false}>
                     <span className="wwt-display">{h.name}</span>
                     <span>{h.town}</span>

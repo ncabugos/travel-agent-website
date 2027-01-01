@@ -106,6 +106,7 @@ export default async function WwtDestinationPage({ agent, dest }: { agent: Agent
           faqSchema(dest.faqs),
           breadcrumbSchema(agent, [
             { name: 'Home', path: '' },
+            { name: 'Destinations', path: 'destinations' },
             ...(dest.parent ? [{ name: dest.parent.name, path: `destinations/${dest.parent.slug}` }] : []),
             { name: dest.name, path },
           ]),
@@ -116,13 +117,17 @@ export default async function WwtDestinationPage({ agent, dest }: { agent: Agent
         <Image src={dest.hero.image} alt={dest.hero.alt} fill priority sizes="100vw" />
         <div className="wwt-shell wwt-cl-hero-copy">
           <div>
-            {dest.parent && (
-              <nav aria-label="Breadcrumb" className="wwt-dst-crumbs">
-                <Link href={`${base}/destinations/${dest.parent.slug}`}>{dest.parent.name}</Link>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">{dest.name}</span>
-              </nav>
-            )}
+            <nav aria-label="Breadcrumb" className="wwt-dst-crumbs">
+              <Link href={`${base}/destinations`}>Destinations</Link>
+              <span aria-hidden="true">/</span>
+              {dest.parent && (
+                <>
+                  <Link href={`${base}/destinations/${dest.parent.slug}`}>{dest.parent.name}</Link>
+                  <span aria-hidden="true">/</span>
+                </>
+              )}
+              <span aria-current="page">{dest.name}</span>
+            </nav>
             <h1 className="wwt-display">{dest.name}</h1>
             <p className="wwt-display italic">{dest.hero.line}</p>
           </div>

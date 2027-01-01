@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import Link from 'next/link'
 import type { LuxuryHotel } from '@/lib/hotels'
 import { HotelCardImage } from '@/components/t2/HotelCardImage'
@@ -23,12 +23,30 @@ export function FindHotelClient({ agentId, countries, vibes, brands }: FindHotel
   const [country,  setCountry]  = useState('')
   const [vibe,     setVibe]     = useState('')
   const [brand,    setBrand]    = useState('')
+  /** A state, only ever set by a link (?region=Hawaii). */
+  const [region,   setRegion]   = useState('')
   const [pageSize, setPageSize] = useState(12)
   const [page,     setPage]     = useState(1)
 
   const base = `/t2/${agentId}`
 
+  // A link can open the directory filtered: ?country=, ?region= or ?search=.
+  useEffect(() => {
+    const link = new URLSearchParams(window.location.search)
+    const [c, r, s] = ['country', 'region', 'search'].map(k => link.get(k) ?? '')
+    if (!c && !r && !s) return
+    const raf = requestAnimationFrame(() => {
+      setCountry(c); setRegion(r); setSearch(s)
+      document.getElementById('hotel-directory')?.scrollIntoView()
+    })
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
+  // Only the newest request may fill the list; an older one can answer last.
+  const latest = useRef(0)
+
   const fetchHotels = useCallback(async (p: number, append: boolean) => {
+    const request = ++latest.current
     if (append) setLoadingMore(true)
     else setLoading(true)
 
@@ -37,18 +55,20 @@ export function FindHotelClient({ agentId, countries, vibes, brands }: FindHotel
     if (country) params.set('country', country)
     if (vibe)    params.set('vibe',    vibe)
     if (brand)   params.set('brand',   brand)
+    if (region)  params.set('region',  region)
     params.set('page',     String(p))
     params.set('pageSize', String(pageSize))
 
     const res = await fetch(`/api/hotels?${params}`)
     if (res.ok) {
       const data = await res.json()
+      if (request !== latest.current) return
       setHotels(prev => append ? [...prev, ...data.hotels] : data.hotels)
       setTotal(data.total)
     }
     if (append) setLoadingMore(false)
     else setLoading(false)
-  }, [search, country, vibe, brand, pageSize])
+  }, [search, country, vibe, brand, region, pageSize])
 
   // Reset + fetch when filters or pageSize change
   useEffect(() => {
@@ -56,7 +76,7 @@ export function FindHotelClient({ agentId, countries, vibes, brands }: FindHotel
     setHotels([])
     const t = setTimeout(() => fetchHotels(1, false), search ? 350 : 0)
     return () => clearTimeout(t)
-  }, [search, country, vibe, brand, pageSize])
+  }, [search, country, vibe, brand, region, pageSize])
 
   // Load More: fetch next page and append
   function loadMore() {
@@ -68,7 +88,7 @@ export function FindHotelClient({ agentId, countries, vibes, brands }: FindHotel
   const hasMore = hotels.length < total
 
   function resetFilters() {
-    setSearch(''); setCountry(''); setVibe(''); setBrand('')
+    setSearch(''); setCountry(''); setVibe(''); setBrand(''); setRegion('')
   }
 
   return (
@@ -92,6 +112,7 @@ export function FindHotelClient({ agentId, countries, vibes, brands }: FindHotel
         {/* Country */}
         <select value={country} onChange={e => { setCountry(e.target.value); setPage(1) }} style={selectStyle}>
           <option value="">All Countries</option>
+          {country && !countries.includes(country) && <option value={country}>{country}</option>}
           {countries.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
 
@@ -107,7 +128,7 @@ export function FindHotelClient({ agentId, countries, vibes, brands }: FindHotel
           {brands.map(b => <option key={b} value={b}>{b}</option>)}
         </select>
 
-        {!!(search || country || vibe || brand) && (
+        {!!(search || country || vibe || brand || region) && (
           <button onClick={resetFilters} style={{
             fontFamily: 'var(--t2-font-sans)', fontSize: 11, letterSpacing: '0.1em',
             textTransform: 'uppercase', padding: '10px 20px', border: '1px solid var(--t2-border)',
@@ -126,7 +147,7 @@ export function FindHotelClient({ agentId, countries, vibes, brands }: FindHotel
       }}>
         {loading
           ? 'Searching…'
-          : `Showing ${hotels.length.toLocaleString()} of ${total.toLocaleString()} ${total === 1 ? 'Hotel' : 'Hotels'}`
+          : `Showing ${hotels.length.toLocaleString()} of ${total.toLocaleString()} ${total === 1 ? 'Hotel' : 'Hotels'}${region ? ` in ${region}` : ''}`
         }
       </p>
 

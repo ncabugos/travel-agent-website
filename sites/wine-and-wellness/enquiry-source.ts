@@ -43,7 +43,9 @@ function pageHeading(): string {
 function currentPage(): EnquirySource {
   const path = sitePath(window.location.pathname)
   const title = path === '/' ? 'Home page' : document.title.split(' | ')[0]
-  return { path, title, topic: SECTION_TOPICS[path] ?? (NAMED_PAGE.test(path) ? pageHeading() || title : '') }
+  // A search on the Destinations page that found nothing goes with the enquiry.
+  const typed = path === '/destinations' ? document.querySelector<HTMLInputElement>('#wwt-dst-search')?.value.trim() : ''
+  return { path, title, topic: typed || (SECTION_TOPICS[path] ?? (NAMED_PAGE.test(path) ? pageHeading() || title : '')) }
 }
 
 /** Call when a link to the contact page is clicked. */

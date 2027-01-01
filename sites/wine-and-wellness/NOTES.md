@@ -86,8 +86,7 @@ Every `/find-cruise/<slug>` page uses one layout, `pages/cruise-line.tsx`. The s
 
 `/destinations/italy` and `/destinations/tuscany`. One template
 (`pages/destination.tsx`); all copy, photos and settings are in `destinations.ts`.
-Add an entry there and the page, sitemap and enquiry form pick it up. There is no
-`/destinations` index page or menu link yet.
+Add an entry there and the page, sitemap and enquiry form pick it up.
 
 - **Hotel list** ("All 186 hotels in Italy") is live from `luxury_hotels`, grouped by
   the areas in `destinations.ts`. City wins over region, because two Sardinia hotels
@@ -102,6 +101,22 @@ Add an entry there and the page, sitemap and enquiry form pick it up. There is n
   Aman at Sea's first sailing. Sources: visittuscany.com (harvest, truffle fair),
   rosewoodhotels.com, borgosantopietro.com, Trainline and Rail Europe (train times),
   travelerstoday.com (Venice 2027), cruiseindustrynews.com (Amangati).
+
+## Destinations page (Jan 2027)
+
+`/destinations`: `pages/destinations.tsx`, with copy, photos and groupings in `destinations-index.ts`.
+
+- **Search** matches guides, the areas inside them, every country and US state, then
+  hotels through `/api/hotels`. Other spellings are in `ALIASES`. Text that finds
+  nothing is carried into "Trip or destination" on the enquiry form.
+- **Trip styles**: each has 3, 6 or 9 places so the rows of three fill.
+- **Regions**: counts are live. A country added to `luxury_hotels` must be added to
+  `REGIONS` too, or it only shows through search of its hotels.
+- A place without a guide opens the hotel directory filtered: `/book-hotel?country=`,
+  `?region=` (US states) or `?search=`. The directory is shared by all t2 sites; without
+  one of those in the link it behaves as before.
+- **When a guide is added**: set `guide` in `PLACES` and `REGIONS`, and add it to the
+  menu and footer.
 
 ## Santa Barbara page (Dec 2026)
 

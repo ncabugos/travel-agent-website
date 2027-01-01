@@ -11,7 +11,7 @@
 import type { LuxuryHotel } from '@/lib/hotels'
 
 /** A hotel's own photo, from the shared hotel list. */
-const hotelPhoto = (slug: string) =>
+export const hotelPhoto = (slug: string) =>
   `https://zcllngvctqthvqaupxyt.supabase.co/storage/v1/object/public/hotel-covers/${slug}.jpg`
 
 export interface HotelArea {
