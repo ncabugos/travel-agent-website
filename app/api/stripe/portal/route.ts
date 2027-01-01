@@ -5,9 +5,9 @@ import { createClient } from '@/lib/supabase/server'
 export async function POST(request: Request) {
   try {
     const supabase = await createClient()
-    const { data: { session } } = await supabase.auth.getSession()
+    const { data: { user } } = await supabase.auth.getUser()
 
-    if (!session) {
+    if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     const { data: agent } = await (supabase
       .from('agents') as any)
       .select('stripe_customer_id')
-      .eq('email', session.user.email ?? '')
+      .eq('email', user.email ?? '')
       .single()
 
     if (!agent?.stripe_customer_id) {

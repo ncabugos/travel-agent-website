@@ -12,14 +12,14 @@ export const dynamic = 'force-dynamic'
 
 export default async function AgentDashboardPage() {
   const supabase = await createClient()
-  const { data: { session } } = await supabase.auth.getSession()
+  const { data: { user } } = await supabase.auth.getUser()
 
-  if (!session) redirect('/agent-portal/login')
+  if (!user) redirect('/agent-portal/login')
 
   const { data: agentRaw } = await supabase
     .from('agents')
     .select('*')
-    .eq('email', session.user.email ?? '')
+    .eq('email', user.email ?? '')
     .single()
 
   const agent = agentRaw as Record<string, any> | null
@@ -31,7 +31,7 @@ export default async function AgentDashboardPage() {
         <PageContent>
           <Card>
             <p style={{ color: '#6b7280', fontSize: '14px' }}>
-              Your email ({session.user.email}) is not linked to an agent account.
+              Your email ({user.email}) is not linked to an agent account.
               Contact your administrator for access.
             </p>
           </Card>

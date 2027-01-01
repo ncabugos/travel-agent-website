@@ -7,9 +7,9 @@ import { revalidateTenantSites } from '@/lib/revalidate-tenant-sites'
 export async function PUT(request: Request) {
   try {
     const supabase = await createClient()
-    const { data: { session } } = await supabase.auth.getSession()
+    const { data: { user } } = await supabase.auth.getUser()
 
-    if (!session) {
+    if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
@@ -19,7 +19,7 @@ export async function PUT(request: Request) {
     const { data: agent } = await (supabase
       .from('agents') as any)
       .select('id, email, agency_name, full_name, template, bespoke_layout')
-      .eq('email', session.user.email ?? '')
+      .eq('email', user.email ?? '')
       .single()
 
     if (!agent) {

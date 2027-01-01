@@ -10,14 +10,14 @@ export const dynamic = 'force-dynamic'
 export default async function AgentEditPostPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const supabaseAuth = await createServerClient()
-  const { data: { session } } = await supabaseAuth.auth.getSession()
-  if (!session) redirect('/agent-portal/login')
+  const { data: { user } } = await supabaseAuth.auth.getUser()
+  if (!user) redirect('/agent-portal/login')
 
   const supabaseService = createServiceClient()
   const { data: agentRaw } = await supabaseService
     .from('agents')
     .select('*')
-    .eq('email', session.user.email ?? '')
+    .eq('email', user.email ?? '')
     .single()
 
   const agent = agentRaw as { id: string; full_name: string; agency_name: string } | null

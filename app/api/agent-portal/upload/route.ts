@@ -20,8 +20,8 @@ const EXT: Record<string, string> = {
 
 export async function POST(req: NextRequest) {
   const supabase = await createClient()
-  const { data: { session } } = await supabase.auth.getSession()
-  if (!session?.user.email) {
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user?.email) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: agent } = await (admin.from('agents') as any)
     .select('id')
-    .eq('email', session.user.email)
+    .eq('email', user.email)
     .maybeSingle()
   if (!agent?.id) {
     return NextResponse.json({ error: 'No agent record linked to this email.' }, { status: 403 })

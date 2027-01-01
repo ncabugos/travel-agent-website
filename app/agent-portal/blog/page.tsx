@@ -7,13 +7,13 @@ export const dynamic = 'force-dynamic'
 
 export default async function AgentBlogPage() {
   const supabaseAuth = await createServerClient()
-  const { data: { session } } = await supabaseAuth.auth.getSession()
+  const { data: { user } } = await supabaseAuth.auth.getUser()
 
   const supabaseService = createServiceClient()
   const { data: agentRaw } = await supabaseService
     .from('agents')
     .select('*')
-    .eq('email', session?.user.email ?? '')
+    .eq('email', user?.email ?? '')
     .single()
   const agent = agentRaw as { id: string } | null
 

@@ -31,13 +31,13 @@ const PRICING = {
 
 export default async function AgentBillingPage() {
   const supabase = await createClient()
-  const { data: { session } } = await supabase.auth.getSession()
-  if (!session) redirect('/agent-portal/login')
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) redirect('/agent-portal/login')
 
   const { data: agentData } = await supabase
     .from('agents')
     .select('*')
-    .eq('email', session.user.email ?? '')
+    .eq('email', user.email ?? '')
     .single()
 
   const agent = agentData as Record<string, unknown> | null
