@@ -16,6 +16,13 @@ interface PageProps {
  */
 const STYLES: { label: string; path: string; line: string; image: string; alt: string }[] = [
   {
+    label: 'Destinations',
+    path: 'destinations',
+    line: 'Know the feeling but not the place? Begin here.',
+    image: '/media/cruises/explora-journeys/explora-amalfi.jpg',
+    alt: 'The Amalfi Coast from the water, with a white town under the cliffs',
+  },
+  {
     label: 'Hotels',
     path: 'book-hotel',
     line: 'Hotels and resorts booked with Virtuoso benefits.',
@@ -105,7 +112,7 @@ const SAFARIS: { slug: string; name: string; line: string; image: string; alt: s
 /**
  * Wine & Wellness Travel home page: hero, a short introduction, the trip
  * styles, safaris, Virtuoso benefits and the journal. The closing call to
- * action and footer render from the layout. Wine is one style among eight.
+ * action and footer render from the layout. Wine is one style among many.
  */
 export default async function WWTHomeV2({ params }: PageProps) {
   const { agentId } = await params

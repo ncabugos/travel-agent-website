@@ -78,6 +78,7 @@ export async function GET(_req: Request, { params }: RouteContext) {
     for (const hotel of SB_HOTELS) {
       urls.push({ loc: canonicalUrl(agent, `hotels/${hotel.slug}`), changefreq: 'monthly', priority: 0.6 })
     }
+    urls.push({ loc: canonicalUrl(agent, 'destinations'), changefreq: 'monthly', priority: 0.9 })
     for (const d of WWT_DESTINATIONS) {
       urls.push({ loc: canonicalUrl(agent, `destinations/${d.slug}`), lastmod: d.updated.iso, changefreq: 'monthly', priority: 0.8 })
     }

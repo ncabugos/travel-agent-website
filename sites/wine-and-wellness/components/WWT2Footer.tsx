@@ -16,7 +16,7 @@ interface WWT2FooterProps {
 /**
  * Closing CTA + quiet footer. A full-bleed serene image carries a final
  * invitation; the footer beneath stays restrained — the Virtuoso mark with the
- * host-agency line, and the index grouped into Stays / Journeys / Connect.
+ * host-agency line, and the index grouped into Destinations / Stays / Cruises / Journeys / Connect.
  *
  * Deliberately no email or phone: every enquiry routes through the contact form
  * so the advisor's personal address and number stay off the public site.
@@ -32,11 +32,19 @@ export function WWT2Footer({
 
   const groups = [
     {
+      title: 'Destinations',
+      links: [
+        { label: 'Italy', href: `${base}/destinations/italy` },
+        { label: 'Tuscany', href: `${base}/destinations/tuscany` },
+        { label: 'Santa Barbara', href: `${base}/santa-barbara` },
+        { label: 'All Destinations', href: `${base}/destinations` },
+      ],
+    },
+    {
       title: 'Stays',
       links: [
         { label: 'Hotels', href: `${base}/book-hotel` },
         { label: 'Villas', href: `${base}/book-villa` },
-        { label: 'Santa Barbara', href: `${base}/santa-barbara` },
       ],
     },
     {
@@ -206,7 +214,7 @@ export function WWT2Footer({
         /* Source PNG is grey for light grounds — knock it to white on the night band. */
         .wwt2-foot-virtuoso { display: block; width: 112px; height: auto; filter: brightness(0) invert(1); opacity: 0.85; }
         .wwt2-foot-aff { font-family: var(--wwt-sans); font-weight: 300; font-size: 0.85rem; color: rgba(255,255,255,0.6); margin: 0.9rem 0 0; max-width: 17ch; }
-        .wwt2-foot-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+        .wwt2-foot-nav { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: clamp(1.25rem, 2vw, 2.5rem); }
         .wwt2-foot-col { display: flex; flex-direction: column; gap: 0.85rem; }
         .wwt2-foot-col-title {
           font-family: var(--wwt-sans); font-size: 0.8rem; font-weight: 500;
@@ -229,13 +237,8 @@ export function WWT2Footer({
         .wwt2-foot-base-link { color: inherit; text-decoration: none; transition: color 300ms var(--wwt-ease); }
         .wwt2-foot-base-link:hover { color: var(--wwt-on-night); }
 
-        /* Four columns still fit beside the brand here; stacking would clip the CTA above. */
-        @media (max-width: 1099px) {
-          .wwt2-foot-nav { grid-template-columns: repeat(4, auto); justify-content: space-between; }
-        }
         @media (max-width: 899px) {
           .wwt2-foot-grid { grid-template-columns: 1fr; gap: 2.4rem; }
-          .wwt2-foot-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
         @media (max-width: 600px) {
           .wwt2-foot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.2rem; }
