@@ -42,10 +42,11 @@ export interface WwtDestination {
     /** `area` links to that group in the hotel list; `page` links to another destination. */
     places: { name: string; blurb: string; image: string; area?: string; page?: string }[]
   }
-  hotels: { title: string; body: string; picks: { slug: string; area: string; body: string; goodFor: string }[] }
+  /** `name` replaces the name in the hotel list, such as one in capitals. */
+  hotels: { title: string; body: string; picks: { slug: string; name?: string; area: string; body: string; goodFor: string }[] }
   areas: HotelArea[]
-  /** `label` is the jump link, "Villas" if left out. `noun` finishes "Ask about this", "villa" if left out. */
-  villas: { label?: string; noun?: string; title: string; body: string; picks: { slug: string; body: string }[] }
+  /** `label` is the jump link, "Villas" if left out. `noun` finishes "Ask about this", "villa" if left out. Leave the section out if `villas` has none there. */
+  villas?: { label?: string; noun?: string; title: string; body: string; picks: { slug: string; body: string }[] }
   /** `label` is the jump link, "By sea" if left out. */
   sea?: { label?: string; title: string; body: string; lines: { slug: string; name: string; line: string; image: string; alt: string }[] }
   experiences: { title: string; body: string; items: { title: string; description: string; image: string }[] }
@@ -103,6 +104,18 @@ const FRANCE_AREAS: HotelArea[] = [
   { id: 'riviera', label: 'The Riviera', regions: ["Provence-Alpes-Cote d'Azur"] },
   { id: 'alps', label: 'The Alps', regions: ['Rhone-Alpes'] },
   { id: 'more', label: 'Corsica & Languedoc' },
+]
+
+const GREECE_AREAS: HotelArea[] = [
+  { id: 'athens', label: 'Athens & its riviera', regions: ['Attiki'] },
+  { id: 'santorini', label: 'Santorini', cities: ['Santorini', 'Oía'] },
+  { id: 'mykonos', label: 'Mykonos', cities: ['Mykonos'] },
+  { id: 'cyclades', label: 'Paros, Milos & Kea', regions: ['Notio Aigaio'] },
+  { id: 'crete', label: 'Crete', regions: ['Crete'], cities: ['Hersonissos, Crete'] },
+  // Mystrás is filed under Ipiros.
+  { id: 'peloponnese', label: 'Peloponnese', regions: ['Peloponnisos'], cities: ['Mystrás'] },
+  { id: 'ionian', label: 'Corfu & Zakynthos', regions: ['Ionian Islands'] },
+  { id: 'more', label: 'Halkidiki' },
 ]
 
 const ITALY: WwtDestination = {
@@ -609,7 +622,180 @@ const FRANCE: WwtDestination = {
   ],
 }
 
-export const WWT_DESTINATIONS: WwtDestination[] = [ITALY, TUSCANY, FRANCE]
+const GREECE: WwtDestination = {
+  slug: 'greece',
+  name: 'Greece',
+  country: 'Greece',
+  seoTitle: 'Greece Luxury Travel: Islands, Hotels & When to Go',
+  seoDescription:
+    'Plan a luxury trip to Greece: Athens, Santorini, Mykonos, Crete and quieter islands, with the hotels we would choose, yacht cruises and the best time to go.',
+  updated: { label: 'January 2027', iso: '2027-01-02' },
+  hero: {
+    image: hotelPhoto('grace-hotel-santorini-auberge-collection-greece'),
+    alt: 'White houses and pools on the Santorini cliff at sunset',
+    line: 'The sea is the main road. Take the slow lane.',
+    text: 'The ferry horn sounds, the ropes come in, and the last island gets smaller behind you. Ahead there is another white village, another table by the water, and a plate of something that was swimming this morning.',
+  },
+  intro: {
+    heading: 'Fewer islands, longer lunches',
+    body: 'The best first trip to Greece is ten to twelve days: two nights in Athens, then two islands, or one island and the Peloponnese. Go in late May, June or September, when the sea is warm enough to swim and the lanes have room in them. Three islands in a week looks good on a map. In real life it is mostly packing.',
+  },
+  facts: [
+    { label: 'Best months', value: 'Late May, June, September' },
+    { label: 'Time to allow', value: '10 to 12 days' },
+    { label: 'Getting around', value: 'Short flights, fast ferries or a yacht' },
+    { label: 'Good for', value: 'The sea, food, wine and ruins' },
+  ],
+  where: {
+    title: 'Where to go in Greece',
+    body: 'Every island thinks it is the best one, and each has a point. Here is what they are really like, so you can pick yours.',
+    places: [
+      {
+        name: 'Athens', area: 'athens', image: hotelPhoto('the-dolli-at-acropolis-greece'),
+        blurb: 'Most people give it one hurried day. Give it two. Climb to the Acropolis early, eat your way through the old market streets, then drive half an hour to the coast and swim before dinner.',
+      },
+      {
+        name: 'Santorini', area: 'santorini', image: '/media/cruises/crystal/crystal-santorini-yachting.jpg',
+        blurb: 'A volcano blew the middle out of this island and left the best balcony in the Mediterranean. The day crowds come for the sunset. You stay for the mornings, when the cliff path is almost yours.',
+      },
+      {
+        name: 'Mykonos', area: 'mykonos', image: hotelPhoto('mykonos-blu-a-grecotel-resort-to-live-greece'),
+        blurb: 'Yes, there is a party, and it is a good one. There are also quiet coves, a maze of white lanes, and a short boat ride to Delos, where the Greeks said Apollo was born.',
+      },
+      {
+        name: 'Paros & Milos', area: 'cyclades', image: hotelPhoto('domes-white-coast-milos-greece'),
+        blurb: 'The islands your Greek friends go to. Paros has fishing harbors and marble villages. Milos has white rock that looks like the moon, and coves you can only reach by boat.',
+      },
+      {
+        name: 'Crete', area: 'crete', image: hotelPhoto('amirandes-a-grecotel-resort-to-live-greece'),
+        blurb: 'Big enough to be its own country, and it cooks like one. Gorges, Minoan palaces, old Venetian harbors, and a glass of raki at the end of the meal whether you asked for it or not.',
+      },
+      {
+        name: 'Peloponnese', area: 'peloponnese', image: hotelPhoto('kinsterna-hotel-greece'),
+        blurb: 'Olympia, Sparta and Mycenae are all here, among olive groves and vineyards. You need no ferry, only a car and a few days. This is the Greece people wish they had known about sooner.',
+      },
+    ],
+  },
+  hotels: {
+    title: 'Where we would stay in Greece',
+    body: 'Six hotels, from the edge of a volcano to the foot of a mountain. Put two or three together and you have a trip.',
+    picks: [
+      {
+        slug: 'four-seasons-astir-palace-hotel-athens-greece', area: 'Athens Riviera',
+        body: 'Ruins in the morning, a swim by lunch. This pine-covered headland in Vouliagmeni is about half an hour from the center, and Pelagos, its seafood restaurant, has a Michelin star.',
+        goodFor: 'landing softly, and families',
+      },
+      {
+        slug: 'canaves-epitome-greece', area: 'Oia, Santorini',
+        body: 'Just outside Oia, above the fishing harbor of Ammoudi, so you get the sunset without the crowd that comes to watch it. Family-run, with private pools and walls of dark volcanic stone.',
+        goodFor: 'honeymoons and big anniversaries',
+      },
+      {
+        slug: 'cali-mykonos-greece', area: 'Mykonos',
+        body: 'Forty rooms on a hillside above Kalafatis, far from the noise. The pool runs 130 meters along the slope, there is a private beach below, and a boat can collect you from the dock.',
+        goodFor: 'Mykonos with the volume turned down',
+      },
+      {
+        slug: 'phaea-blue-elounda-crete-greece', area: 'Elounda, Crete',
+        body: 'Bungalows and suites on the water, looking across to the old island fortress of Spinalonga. Many have their own heated pool, and the welcome is the Cretan kind, which usually involves food.',
+        goodFor: 'a slow week by the sea',
+      },
+      {
+        slug: 'amanzoe-greece', area: 'Porto Heli, Peloponnese',
+        body: 'A hilltop of marble columns and olive trees, with 38 pavilions that each have a pool. The beach club sits in its own bay, and Athens is two and a half hours by car or 25 minutes by helicopter.',
+        goodFor: 'privacy, space and silence',
+      },
+      {
+        slug: 'euphoria-retreat-greece', name: 'Euphoria Retreat', area: 'Mystras, Peloponnese',
+        body: 'A wellness retreat at the foot of Mount Taygetus, beside the ruins of a Byzantine city. The spa fills four floors, phones stay at the door, and the cooking is light enough that you sleep like a child.',
+        goodFor: 'a real reset, for adults',
+      },
+    ],
+  },
+  areas: GREECE_AREAS,
+  sea: {
+    title: 'See Greece from the water',
+    body: 'This is the country that small ships were made for. You go to sleep off one island and wake up beside the next, and nobody has to watch the ferry board.',
+    lines: [
+      {
+        slug: 'windstar', name: 'Windstar', image: '/sites/wine-and-wellness/cruises/windstar-wind-surf-santorini.jpg',
+        line: 'Wind Surf spends summer 2027 in Greece, staying late in Santorini and Mykonos, with a second route to islands few ships call at.', alt: 'The sailing yacht Wind Surf off Santorini at sunset',
+      },
+      {
+        slug: 'star-clippers', name: 'Star Clippers', image: '/sites/wine-and-wellness/cruises/star-clippers-star-flyer.jpg',
+        line: 'A true tall ship, with sails overhead and ropes underfoot. In 2027 Star Flyer sails from Athens to islands such as Sifnos and Patmos.', alt: 'The tall ship Star Flyer under full sail',
+      },
+      {
+        slug: 'ritz-carlton-yacht', name: 'The Ritz-Carlton Yacht Collection', image: '/sites/wine-and-wellness/cruises/ritz-carlton-yacht-exterior.jpg',
+        line: 'Short on time? Ilma has a four-night round trip from Athens in May 2027, calling at Mykonos, Ephesus and Patmos.', alt: 'A Ritz-Carlton yacht at sea',
+      },
+      {
+        slug: 'four-seasons-yachts', name: 'Four Seasons Yachts', image: '/media/cruises/four_seasons_yacht/FSY_YachtExterior_sideview.webp',
+        line: 'Four Seasons I loops out of Athens to Santorini, Naxos, Folegandros and Hydra, with a day given over to swimming off the back.', alt: 'The yacht Four Seasons I in a blue bay',
+      },
+    ],
+  },
+  experiences: {
+    title: 'Days you will talk about later',
+    body: 'Pick the one that made you lean in. We match it to the right person on the island and arrange it on request.',
+    items: [
+      { title: 'Taste wine grown in a volcano', description: 'On Santorini the vines are woven into low baskets to hide from the wind. The white they make, Assyrtiko, tastes of lemon and salt, and it is even better looking at the field it came from.', image: hotelPhoto('vedema-a-luxury-collection-resort-santorini-greece') },
+      { title: 'Take a boat for the day', description: 'Swim in the coves, float in the warm water by the volcano, and eat grilled fish on deck. Come back as the cliffs turn pink, with salt in your hair.', image: hotelPhoto('canaves-oia-suites-greece') },
+      { title: 'Climb the Acropolis with someone who knows it', description: 'Entry is by timed ticket, so we aim for the first hours of the day. A good guide puts the color back on the marble and the people back in the story.', image: hotelPhoto('hotel-grande-bretagne-a-luxury-collection-hotel-athens-greece') },
+      { title: 'Cook in a Cretan kitchen', description: 'Pick greens, roll vine leaves, and use more olive oil than you thought was legal. Lunch is whatever you made, and it takes all afternoon.', image: hotelPhoto('st-nicolas-bay-resort-hotel-villas-greece') },
+      { title: 'Rest the way the ancients did', description: 'The Greeks were building healing centers long before anyone said wellness. Steam, soak and walk in the mountains of the Peloponnese until your shoulders drop.', image: hotelPhoto('manna-greece') },
+    ],
+  },
+  year: {
+    title: 'The Greek year',
+    body: 'The islands wake up in spring and go to sleep in fall. The mainland never really stops.',
+    rows: [
+      { name: 'The islands', note: 'Most island hotels close for the winter', spans: [[5, 10]] },
+      { name: 'Swimming', note: 'Still lovely in September', spans: [[6, 10]] },
+      { name: 'Athens & ancient sites', note: 'Warm days without the summer heat', spans: [[3, 5], [10, 11]] },
+      { name: 'Greek Easter', note: 'Candles, bells and roast lamb. In 2027 it falls on May 2', spans: [[4, 5]] },
+      { name: 'Wine harvest', note: 'Santorini picks in August, the mainland follows', spans: [[8, 9]] },
+      { name: 'Olive harvest', note: 'Crete, from about the middle of November', spans: [[11, 1]] },
+    ],
+  },
+  posts: ['luxury-yacht-cruises-compared', 'best-wellness-resorts-in-the-world', 'luxury-travel-trends-2027'],
+  faqs: [
+    {
+      q: 'What is the best time to visit Greece?',
+      a: 'Late May, June and September. The sea is good for swimming, the hotels are open, and the famous places are easier to enjoy. July and August are hot, busy and windy in the Cyclades. Spring and fall suit Athens and the ancient sites.',
+    },
+    {
+      q: 'How many days do you need in Greece?',
+      a: 'Ten to twelve days for a first trip: two nights in Athens and four or so on each of two islands. With a week, choose Athens and one island.',
+    },
+    {
+      q: 'Should we choose Santorini or Mykonos?',
+      a: 'Santorini for the view, the wine and a romantic few days. Mykonos for beaches, restaurants and a night out. Fast ferries link the two in season. If neither sounds like you, look at Paros, Milos or Crete.',
+    },
+    {
+      q: 'Is it better to fly or take the ferry between islands?',
+      a: 'From Athens, fly to Santorini in about 45 minutes, or take a fast ferry in about five hours. Mykonos is two and a half to four hours by fast ferry. Strong summer winds can delay or cancel boats, so we never plan a ferry on the day of your flight home.',
+    },
+    {
+      q: 'Which Greek island is best for families?',
+      a: 'Crete. The beaches are long, the food is easy, and there is plenty to do when everyone has had enough sun. The Athens Riviera and the Peloponnese also work well, because you can drive there from the airport.',
+    },
+    {
+      q: 'Can you arrange a private villa or yacht in Greece?',
+      a: 'Yes, on request. Tell us how many of you there are, your dates and how you like to spend the day. Many of the hotels on this page also have villas with their own pool, so you can have the space and still order breakfast.',
+    },
+    {
+      q: 'Do US travelers need a visa or ETIAS for Greece?',
+      a: 'US passport holders do not need a visa for a vacation of up to 90 days. ETIAS, the new online travel permit, had no confirmed start date as of December 2026, though Europe plans to begin in 2027. Fingerprints and a photo are now taken at the border, so allow extra time when you land. We check the rules again before you travel.',
+    },
+    {
+      q: 'What do we get when we book Greece through you?',
+      a: 'One person who knows the whole trip. At many of the hotels here we can add benefits such as daily breakfast for two, a hotel credit, and an upgrade when a better room is free. What applies depends on the hotel and your dates, and we confirm it before you book.',
+    },
+  ],
+}
+
+export const WWT_DESTINATIONS: WwtDestination[] = [ITALY, TUSCANY, FRANCE, GREECE]
 
 export function getWwtDestination(slug: string): WwtDestination | null {
   return WWT_DESTINATIONS.find(d => d.slug === slug) ?? null

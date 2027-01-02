@@ -69,14 +69,14 @@ export const PLACES: Place[] = [
     image: '/media/hero images/four-seasons-CapFerrat_garden-hero.jpg', alt: 'A garden path down to the sea at Cap Ferrat',
   },
   {
+    name: 'Greece', guide: 'destinations/greece', styles: ['wine', 'sea', 'culture'],
+    line: 'White villages above dark blue water. The best way between them is by boat.',
+    image: hotelPhoto('grace-hotel-santorini-auberge-collection-greece'), alt: 'Terraces on the Santorini cliff at sunset',
+  },
+  {
     name: 'Santa Barbara', guide: 'santa-barbara', styles: ['wine', 'sea'],
     line: 'Mountains behind you, the Pacific in front, and wine country over the hill.',
     image: '/sites/wine-and-wellness/santa-barbara/hero.jpg', alt: 'Santa Barbara coastline and Stearns Wharf from the air',
-  },
-  {
-    name: 'Greece', country: 'Greece', styles: ['wine', 'sea', 'culture'],
-    line: 'White villages above dark blue water. The best way between them is by boat.',
-    image: hotelPhoto('grace-hotel-santorini-auberge-collection-greece'), alt: 'Terraces on the Santorini cliff at sunset',
   },
   {
     name: 'Portugal', country: 'Portugal', styles: ['wine', 'wellness', 'culture'],
@@ -139,6 +139,7 @@ export const REGIONS: Region[] = [
       { name: 'Italy', path: 'destinations/italy', note: 'Our guide' },
       { name: 'Tuscany', path: 'destinations/tuscany', note: 'Our guide' },
       { name: 'France', path: 'destinations/france', note: 'Our guide' },
+      { name: 'Greece', path: 'destinations/greece', note: 'Our guide' },
     ],
     countries: [
       'Italy', 'France', 'United Kingdom', 'Spain', 'Greece', 'Switzerland', 'Portugal', 'Germany', 'Ireland', 'Turkey', 'Austria',
