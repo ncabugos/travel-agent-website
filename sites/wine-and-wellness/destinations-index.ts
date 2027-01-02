@@ -64,14 +64,14 @@ export const PLACES: Place[] = [
     image: '/media/hotel-programs/como-hotels/Como-hero-tuscany-2200.jpg', alt: 'A stone castle among cypress trees in Tuscany',
   },
   {
+    name: 'France', guide: 'destinations/france', styles: ['wine', 'culture', 'villas'],
+    line: 'Champagne cellars, a Paris morning, then the pine-scented south.',
+    image: '/media/hero images/four-seasons-CapFerrat_garden-hero.jpg', alt: 'A garden path down to the sea at Cap Ferrat',
+  },
+  {
     name: 'Santa Barbara', guide: 'santa-barbara', styles: ['wine', 'sea'],
     line: 'Mountains behind you, the Pacific in front, and wine country over the hill.',
     image: '/sites/wine-and-wellness/santa-barbara/hero.jpg', alt: 'Santa Barbara coastline and Stearns Wharf from the air',
-  },
-  {
-    name: 'France', country: 'France', styles: ['wine', 'culture', 'villas'],
-    line: 'Champagne cellars, a Paris morning, then the pine-scented south.',
-    image: '/media/hero images/four-seasons-CapFerrat_garden-hero.jpg', alt: 'A garden path down to the sea at Cap Ferrat',
   },
   {
     name: 'Greece', country: 'Greece', styles: ['wine', 'sea', 'culture'],
@@ -138,6 +138,7 @@ export const REGIONS: Region[] = [
     guides: [
       { name: 'Italy', path: 'destinations/italy', note: 'Our guide' },
       { name: 'Tuscany', path: 'destinations/tuscany', note: 'Our guide' },
+      { name: 'France', path: 'destinations/france', note: 'Our guide' },
     ],
     countries: [
       'Italy', 'France', 'United Kingdom', 'Spain', 'Greece', 'Switzerland', 'Portugal', 'Germany', 'Ireland', 'Turkey', 'Austria',
