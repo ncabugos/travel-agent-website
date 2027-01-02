@@ -84,7 +84,7 @@ Every `/find-cruise/<slug>` page uses one layout, `pages/cruise-line.tsx`. The s
 
 ## Destination pages (Jan 2027)
 
-`/destinations/italy`, `/destinations/tuscany` and `/destinations/france`. One template
+`/destinations/italy`, `/destinations/tuscany`, `/destinations/france` and `/destinations/greece`. One template
 (`pages/destination.tsx`); all copy, photos and settings are in `destinations.ts`.
 Add an entry there and the page, sitemap and enquiry form pick it up.
 
@@ -97,6 +97,7 @@ Add an entry there and the page, sitemap and enquiry form pick it up.
 - **Villas**: `senese-italy` and `villa-pamina-italy` have broken photos at onefinestay,
   and a few villas share one photo, so they are not featured.
   The villa list for France is all Paris apartments, so that section says so.
+  There are no Greek villas in the list, so Greece leaves the section out.
 - **Photos** are the hotels' own, so a photo next to an activity shows the hotel, not
   the activity. Truffle hunting and pasta making still need real ones.
 - **Experiences** are worded as "on request". No partner is named until one is confirmed.
@@ -106,7 +107,11 @@ Add an entry there and the page, sitemap and enquiry form pick it up.
   travelerstoday.com (Venice 2027), cruiseindustrynews.com (Amangati). France:
   thetrainline.com and viamo.net (train times), connexionfrance.com (lavender), france.fr
   (harvest), perfectlyprovence.co (truffle market), guide.michelin.com (stars, rooms),
-  luxurytraveladvisor.com (Le Ponant 2027).
+  luxurytraveladvisor.com (Le Ponant 2027). Greece: athenstourism.org (ferries), visitgreece.gr
+  (Santorini wine), lonelyplanet.com and ricksteves.com (seasons), officeholidays.com (Easter,
+  changes every year), aman.com, guide.michelin.com, and for 2027 sailings luxurytraveladvisor.com
+  (Windstar), cruiseindustrynews.com (Star Clippers), prnewswire.com (Ritz-Carlton),
+  fourseasonsyachts.com.
 
 ## Destinations page (Jan 2027)
 

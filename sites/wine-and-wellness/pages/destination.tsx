@@ -32,7 +32,7 @@ export default async function WwtDestinationPage({ agent, dest }: { agent: Agent
   const path = `destinations/${dest.slug}`
   const [{ hotels: countryHotels }, villaRows, allPosts] = await Promise.all([
     getHotels({ country: dest.country, pageSize: 500 }),
-    Promise.all(dest.villas.picks.map(v => getVilla(v.slug))),
+    Promise.all((dest.villas?.picks ?? []).map(v => getVilla(v.slug))),
     getBlogPosts(agent.id),
   ])
 
@@ -44,13 +44,13 @@ export default async function WwtDestinationPage({ agent, dest }: { agent: Agent
     const perks = await getHotelPerks(agent, row)
     return {
       ...pick,
-      name: row.name,
+      name: pick.name ?? row.name,
       image: row.cover_image_url,
       // "Hotel Credit (Rooms)" and "Hotel Credit (Suites)" are one benefit here.
       benefits: [...new Set(perks?.benefits.map(b => b.title.replace(/ \(.*/, '')).filter(t => HEADLINE_PERK.test(t)))],
     }
   }))).filter(h => h !== null)
-  const villas = dest.villas.picks.flatMap((v, i) => {
+  const villas = (dest.villas?.picks ?? []).flatMap((v, i) => {
     const row = villaRows[i]
     return row ? [{ ...row, body: v.body }] : []
   })
@@ -70,7 +70,7 @@ export default async function WwtDestinationPage({ agent, dest }: { agent: Agent
   const jumps = [
     ['where', 'Where to go'],
     ['stay', 'Hotels'],
-    ['villas', dest.villas.label ?? 'Villas'],
+    ...(dest.villas ? [['villas', dest.villas.label ?? 'Villas']] : []),
     ...(dest.sea ? [['sea', dest.sea.label ?? 'By sea']] : []),
     ['experiences', 'Experiences'],
     ['when', 'When to go'],
@@ -206,7 +206,7 @@ export default async function WwtDestinationPage({ agent, dest }: { agent: Agent
         />
       )}
 
-      {villas.length > 0 && (
+      {dest.villas && villas.length > 0 && (
         <section id="villas" className={`wwt-sb-section${dest.sea ? ' wwt-band-alt' : ''}`}>
           <div className="wwt-shell wwt-cl-head">
             <h2 className="wwt-display wwt-h1">{dest.villas.title}</h2>
@@ -223,7 +223,7 @@ export default async function WwtDestinationPage({ agent, dest }: { agent: Agent
                 <p className="wwt-body">{v.body}</p>
                 <p className="wwt-sb-small">{v.bedrooms} bedrooms, sleeps {v.max_guests}.</p>
                 <Link href={`${base}/contact?hotel=${encodeURIComponent(v.name)}`} className="wwt-link" aria-label={`Ask about ${v.name}`}>
-                  Ask about this {dest.villas.noun ?? 'villa'}
+                  Ask about this {dest.villas?.noun ?? 'villa'}
                 </Link>
               </li>
             ))}
