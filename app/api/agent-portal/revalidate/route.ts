@@ -11,8 +11,8 @@ import { revalidateTenantSites } from '@/lib/revalidate-tenant-sites'
  */
 export async function POST() {
   const auth = await createServerClient()
-  const { data: { session } } = await auth.auth.getSession()
-  if (!session) {
+  const { data: { user } } = await auth.auth.getUser()
+  if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

@@ -176,8 +176,9 @@ export async function middleware(request: NextRequest) {
     }
   )
 
-  // Refresh session (important for SSR)
-  const { data: { session } } = await supabase.auth.getSession()
+  // Refresh the session and verify it with Supabase Auth. getSession() only
+  // reads the cookie and must not be trusted for access decisions.
+  const { data: { user } } = await supabase.auth.getUser()
 
   // ── Admin routes (gated except for the public auth pages) ────────────────
   const isPublicAdminPath =
@@ -185,7 +186,7 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith('/admin/forgot-password') ||
     pathname.startsWith('/admin/reset-password')
   if (pathname.startsWith('/admin') && !isPublicAdminPath) {
-    if (!session) {
+    if (!user) {
       const loginUrl = new URL('/admin/login', request.url)
       loginUrl.searchParams.set('from', pathname)
       return NextResponse.redirect(loginUrl)
@@ -198,7 +199,7 @@ export async function middleware(request: NextRequest) {
       { auth: { autoRefreshToken: false, persistSession: false } }
     )
 
-    const email = session.user.email ?? ''
+    const email = user.email ?? ''
     const cached = adminRoleCache.get(email)
     let role = cached && Date.now() - cached.at < ADMIN_ROLE_CACHE_TTL ? cached.role : undefined
     if (role === undefined) {
@@ -224,7 +225,7 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith('/agent-portal/login') ||
     pathname.startsWith('/agent-portal/register')
   if (pathname.startsWith('/agent-portal') && !isPublicAgentPath) {
-    if (!session) {
+    if (!user) {
       return NextResponse.redirect(new URL('/agent-portal/login', request.url))
     }
   }

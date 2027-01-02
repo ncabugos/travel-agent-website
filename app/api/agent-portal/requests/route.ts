@@ -4,14 +4,14 @@ import { createServiceClient } from '@/lib/supabase/service'
 
 export async function GET() {
   const supabaseAuth = await createServerClient()
-  const { data: { session } } = await supabaseAuth.auth.getSession()
-  if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const { data: { user } } = await supabaseAuth.auth.getUser()
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const supabaseService = createServiceClient()
   const { data: agentRaw } = await supabaseService
     .from('agents')
     .select('id')
-    .eq('email', session.user.email ?? '')
+    .eq('email', user.email ?? '')
     .single()
   const agent = agentRaw as { id: string } | null
   if (!agent) return NextResponse.json({ error: 'Agent not found' }, { status: 404 })
@@ -31,16 +31,16 @@ export async function POST(request: Request) {
 
   // Get authenticated user
   const supabaseAuth = await createServerClient()
-  const { data: { session } } = await supabaseAuth.auth.getSession()
+  const { data: { user } } = await supabaseAuth.auth.getUser()
 
-  if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   // Find corresponding agent
   const supabaseService = createServiceClient()
   const { data: agentRaw } = await supabaseService
     .from('agents')
     .select('*')
-    .eq('email', session.user.email ?? '')
+    .eq('email', user.email ?? '')
     .single()
   const agent = agentRaw as { id: string; full_name: string; agency_name: string } | null
 
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
       advisorName:  agent.full_name,
       agencyName:   agent.agency_name,
       agentId:      agent.id,
-      advisorEmail: session.user.email ?? '',
+      advisorEmail: user.email ?? '',
       subject,
       description:  description || null,
     })

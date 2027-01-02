@@ -17,8 +17,8 @@ import { revalidateTenantSites } from '@/lib/revalidate-tenant-sites'
  */
 export async function POST(request: Request) {
   const auth = await createServerClient()
-  const { data: { session } } = await auth.auth.getSession()
-  if (!session?.user.email) {
+  const { data: { user } } = await auth.auth.getUser()
+  if (!user?.email) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: agent } = await (admin.from('agents') as any)
     .select('id')
-    .eq('email', session.user.email)
+    .eq('email', user.email)
     .maybeSingle()
 
   if (!agent?.id) {

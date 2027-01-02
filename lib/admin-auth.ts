@@ -13,14 +13,14 @@ export async function getCurrentSuperAdmin(): Promise<
   | null
 > {
   const auth = await createServerClient()
-  const { data: { session } } = await auth.auth.getSession()
-  if (!session?.user.email) return null
+  const { data: { user } } = await auth.auth.getUser()
+  if (!user?.email) return null
 
   const admin = createServiceClient()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data } = await (admin.from('agents') as any)
     .select('id, email, role')
-    .eq('email', session.user.email)
+    .eq('email', user.email)
     .maybeSingle()
 
   if (!data || data.role !== 'super_admin') return null

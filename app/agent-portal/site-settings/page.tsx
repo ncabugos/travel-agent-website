@@ -16,14 +16,14 @@ export const dynamic = 'force-dynamic'
  */
 export default async function SiteSettingsPage() {
   const supabase = await createServerClient()
-  const { data: { session } } = await supabase.auth.getSession()
+  const { data: { user } } = await supabase.auth.getUser()
 
   // Resolve the agent by session email (middleware has already blocked
   // unauthed access, but handle the edge case anyway).
   const { data: agentRaw } = await supabase
     .from('agents')
     .select('id, template')
-    .eq('email', session?.user.email ?? '')
+    .eq('email', user?.email ?? '')
     .maybeSingle()
   const agent = agentRaw as { id: string; template: string | null } | null
   // The frontend template has no cruise pages for these to appear on.

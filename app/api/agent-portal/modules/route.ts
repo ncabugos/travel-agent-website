@@ -33,14 +33,14 @@ interface AgentRow {
 
 async function getAgentForSession(): Promise<AgentRow | null> {
   const supabaseAuth = await createServerClient()
-  const { data: { session } } = await supabaseAuth.auth.getSession()
-  if (!session) return null
+  const { data: { user } } = await supabaseAuth.auth.getUser()
+  if (!user) return null
 
   const supabaseService = createServiceClient()
   const { data } = await supabaseService
     .from('agents')
     .select('id, tier, active_modules, stripe_subscription_id')
-    .eq('email', session.user.email ?? '')
+    .eq('email', user.email ?? '')
     .single()
   return (data as AgentRow | null) ?? null
 }
