@@ -36,6 +36,7 @@ export function WWT2Footer({
       links: [
         { label: 'Italy', href: `${base}/destinations/italy` },
         { label: 'Tuscany', href: `${base}/destinations/tuscany` },
+        { label: 'France', href: `${base}/destinations/france` },
         { label: 'Santa Barbara', href: `${base}/santa-barbara` },
         { label: 'All Destinations', href: `${base}/destinations` },
       ],

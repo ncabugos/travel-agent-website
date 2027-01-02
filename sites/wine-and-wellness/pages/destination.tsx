@@ -30,16 +30,16 @@ const spanText = ([from, to]: [number, number]) =>
 export default async function WwtDestinationPage({ agent, dest }: { agent: AgentProfile; dest: WwtDestination }) {
   const base = tenantBase(agent)
   const path = `destinations/${dest.slug}`
-  const [{ hotels: italy }, villaRows, allPosts] = await Promise.all([
-    getHotels({ country: 'Italy', pageSize: 500 }),
+  const [{ hotels: countryHotels }, villaRows, allPosts] = await Promise.all([
+    getHotels({ country: dest.country, pageSize: 500 }),
     Promise.all(dest.villas.picks.map(v => getVilla(v.slug))),
     getBlogPosts(agent.id),
   ])
 
-  const areas = destinationHotels(dest, italy).filter(a => a.hotels.length > 0)
+  const areas = destinationHotels(dest, countryHotels).filter(a => a.hotels.length > 0)
   const total = areas.reduce((n, a) => n + a.hotels.length, 0)
   const picks = (await Promise.all(dest.hotels.picks.map(async pick => {
-    const row = italy.find(h => h.slug === pick.slug)
+    const row = countryHotels.find(h => h.slug === pick.slug)
     if (!row) return null
     const perks = await getHotelPerks(agent, row)
     return {
@@ -70,8 +70,8 @@ export default async function WwtDestinationPage({ agent, dest }: { agent: Agent
   const jumps = [
     ['where', 'Where to go'],
     ['stay', 'Hotels'],
-    ['villas', 'Villas'],
-    ...(dest.sea ? [['sea', 'By sea']] : []),
+    ['villas', dest.villas.label ?? 'Villas'],
+    ...(dest.sea ? [['sea', dest.sea.label ?? 'By sea']] : []),
     ['experiences', 'Experiences'],
     ['when', 'When to go'],
     ['questions', 'Questions'],
@@ -223,7 +223,7 @@ export default async function WwtDestinationPage({ agent, dest }: { agent: Agent
                 <p className="wwt-body">{v.body}</p>
                 <p className="wwt-sb-small">{v.bedrooms} bedrooms, sleeps {v.max_guests}.</p>
                 <Link href={`${base}/contact?hotel=${encodeURIComponent(v.name)}`} className="wwt-link" aria-label={`Ask about ${v.name}`}>
-                  Ask about this villa
+                  Ask about this {dest.villas.noun ?? 'villa'}
                 </Link>
               </li>
             ))}

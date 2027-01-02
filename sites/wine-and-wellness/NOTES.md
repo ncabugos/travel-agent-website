@@ -84,23 +84,29 @@ Every `/find-cruise/<slug>` page uses one layout, `pages/cruise-line.tsx`. The s
 
 ## Destination pages (Jan 2027)
 
-`/destinations/italy` and `/destinations/tuscany`. One template
+`/destinations/italy`, `/destinations/tuscany` and `/destinations/france`. One template
 (`pages/destination.tsx`); all copy, photos and settings are in `destinations.ts`.
 Add an entry there and the page, sitemap and enquiry form pick it up.
 
 - **Hotel list** ("All 186 hotels in Italy") is live from `luxury_hotels`, grouped by
   the areas in `destinations.ts`. City wins over region, because two Sardinia hotels
-  are filed under `Toscana` and three hotels have no region. The list only reads
-  Italian hotels for now: change the `getHotels` call before adding another country.
+  are filed under `Toscana` and three hotels have no region. `country` decides
+  which hotels are read. A place inside a country, like Tuscany, sets `parent` and uses
+  the area of its parent with the same id. Two Provence hotels (Gargas, Mane) are filed
+  under `Midi-Pyrenees`, so Provence is listed by city.
 - **Villas**: `senese-italy` and `villa-pamina-italy` have broken photos at onefinestay,
   and a few villas share one photo, so they are not featured.
+  The villa list for France is all Paris apartments, so that section says so.
 - **Photos** are the hotels' own, so a photo next to an activity shows the hotel, not
   the activity. Truffle hunting and pasta making still need real ones.
 - **Experiences** are worded as "on request". No partner is named until one is confirmed.
 - Facts to recheck each year: Venice day visitor fee (cda.ve.it), ETIAS, hotel seasons,
   Aman at Sea's first sailing. Sources: visittuscany.com (harvest, truffle fair),
   rosewoodhotels.com, borgosantopietro.com, Trainline and Rail Europe (train times),
-  travelerstoday.com (Venice 2027), cruiseindustrynews.com (Amangati).
+  travelerstoday.com (Venice 2027), cruiseindustrynews.com (Amangati). France:
+  thetrainline.com and viamo.net (train times), connexionfrance.com (lavender), france.fr
+  (harvest), perfectlyprovence.co (truffle market), guide.michelin.com (stars, rooms),
+  luxurytraveladvisor.com (Le Ponant 2027).
 
 ## Destinations page (Jan 2027)
 
